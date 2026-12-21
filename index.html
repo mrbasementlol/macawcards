@@ -685,10 +685,10 @@ body.nopat .pk-name .pk-ic::after{display:none}
 .art-pk{aspect-ratio:1/1}.art-pk{filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}.art-pk .art-i{inset:8%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .pk-name:hover .art-pk .art-i{transform:scale(1.07) translateY(-2%)}
 .art-sp{aspect-ratio:4/3}.art-sp .art-i{inset:6% 18% 0;image-rendering:pixelated;background-size:inherit}
-.art-crop{aspect-ratio:4/3}.art-crop .cc{position:absolute;left:-12%;width:124%;aspect-ratio:63/88;top:0;transform:translateY(-16%)}
+.art-crop{aspect-ratio:4/3}.art-crop .cc{position:absolute;left:-12%;width:124%;aspect-ratio:63/88;top:0;transform:translateY(-15%)}.art-crop.old .cc{transform:translateY(-20%)}
 .art-crop.fa .cc{left:-14%;width:128%;transform:translateY(-11%)}
 .art-crop .cc .pkspr{position:absolute;inset:0}
-.pk-name:hover .art-crop .cc{transform:translateY(-16%) scale(1.04)}.pk-name:hover .art-crop.fa .cc{transform:translateY(-11%) scale(1.04)}
+.pk-name:hover .art-crop .cc{transform:translateY(-15%) scale(1.04)}.pk-name:hover .art-crop.old .cc{transform:translateY(-20%) scale(1.04)}.pk-name:hover .art-crop.fa .cc{transform:translateY(-11%) scale(1.04)}
 .art-crop .cc{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .art-crop::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -24px 24px -18px rgba(0,0,0,.25);pointer-events:none}
 .art-oh{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--tc,#d62b2b) 18%,var(--paper)),var(--paper) 75%)}.art-oh .art-i{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 20%}.pk-name:hover .art-oh .art-i{transform:scale(1.06)}
@@ -696,6 +696,13 @@ body.nopat .pk-name .pk-ic::after{display:none}
 .art-an{aspect-ratio:4/3;background:#222}.art-an .art-i{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pk-name:hover .art-an .art-i{transform:scale(1.05)}
 .pk-hart .art-an{box-shadow:0 14px 30px rgba(0,0,0,.4);border:4px solid rgba(255,255,255,.85);transform:rotate(3deg)}
 .pk-clgen .pk-gh{font-size:1.15rem}
+.ap-list{list-style:none;margin:10px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.ap-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);background:var(--paper)}
+.ap-row.off{opacity:.55}.ap-row.off .ap-t b{text-decoration:line-through}
+.ap-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 .85rem var(--fn);flex:none}
+.ap-t{flex:1;display:flex;flex-direction:column}.ap-t small{color:var(--mute);font-size:.8rem}
+.ap-b{display:flex;gap:6px;align-items:center}.ap-b .btn{min-width:36px;min-height:36px}.ap-b .btn[disabled]{opacity:.3}
+.ap-sw{position:relative;display:inline-block;width:42px;height:24px}.ap-sw input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}.ap-sw span{position:absolute;inset:0;border-radius:999px;background:#c8ccd6;transition:background .2s;pointer-events:none}.ap-sw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.ap-sw input:checked+span{background:#1d9a5b}.ap-sw input:checked+span::after{transform:translateX(18px)}.ap-sw input:focus-visible+span{outline:2px solid var(--link);outline-offset:2px}
 .art-none{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#e9edf5,#cfd8ea)}.art-none b{font-family:var(--fh);font-size:2.2rem;color:#6a7899}
 /* hero art */
 .pk-hart{position:absolute;right:10px;top:-6px;width:230px;z-index:2;pointer-events:none}
@@ -2054,7 +2061,7 @@ function artHTML(e,big){
   return `<span class="art art-sp${big?" big":""}" role="img" aria-label="${esc(e.name)} game sprite"><span class="art-i" data-bg="background-image:url(pk/art/clsp.webp);background-size:1600% ${R*100}%;background-position:${(c/15*100).toFixed(3)}% ${R>1?(r/(R-1)*100).toFixed(3):0}%"></span></span>`}
  const c=(e.thumb&&PKBY[e.thumb]&&PKBY[e.thumb].pks?PKBY[e.thumb]:null)||PKBY[e.m.find(id=>PKBY[id].pks)||e.c.find(id=>PKBY[id].pks)];
  if(!c)return `<span class="art art-none${big?" big":""}" aria-hidden="true"><b>${esc(e.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2))}</b></span>`;
- return `<span class="art art-crop${isFA(c)?" fa":""}${big?" big":""}" role="img" aria-label="${esc(e.name)}, from ${esc(c.setLabel)}"><span class="cc"><span class="spr pkspr" data-bg="${pkStyle(c)}"></span></span></span>`}
+ return `<span class="art art-crop${isFA(c)?" fa":String(c.sdate||"")<"2003"?" old":""}${big?" big":""}" role="img" aria-label="${esc(e.name)}, from ${esc(c.setLabel)}"><span class="cc"><span class="spr pkspr" data-bg="${pkStyle(c)}"></span></span></span>`}
 
 // ---------- settings: extra options
 Object.assign(SETDEF,{accent:"",look:"standard",secThemes:true,pkColors:true,headFont:"bricolage",bodyFont:"manrope",textPct:100,radius:"round",thumbSize:"m",cardSize:"m",anim:true,tilt:true,holo:true,patterns:true,trThumb:"sprite",notes:true,notesHide:false});
@@ -2411,6 +2418,58 @@ function classArt(e,g){const sp=CLGEN()[e.name];const cell=sp&&sp[g];
  if(cell!=null){const c=cell%16,r=Math.floor(cell/16),R=(PKD&&PKD.clspRows)||1;return `<span class="art art-sp" role="img" aria-label="${esc(e.name)}, Generation ${g} sprite"><span class="art-i" data-bg="background-image:url(pk/art/clsp.webp);background-size:1600% ${R*100}%;background-position:${(c/15*100).toFixed(3)}% ${R>1?(r/(R-1)*100).toFixed(3):0}%"></span></span>`}
  const ids=[...e.m,...e.c].filter(id=>PKBY[id]&&PKBY[id].dg==g&&PKBY[id].pks);const c=ids.map(id=>PKBY[id]).sort((a,b)=>(b.val||0)-(a.val||0))[0];
  if(!c)return artHTML(e);return `<span class="art art-crop${isFA(c)?" fa":""}" role="img" aria-label="${esc(e.name)}, from ${esc(c.setLabel)}"><span class="cc"><span class="spr pkspr" data-bg="${pkStyle(c)}"></span></span></span>`}
+
+// ===== tools7.js: picture priority settings (Masters art → sprite → other art → basic base card) =====
+Object.assign(SETDEF,{artOrder:"masters,sprite,other,card",artOff:"",cardPick:"base",pkArt:"official"});
+for(const k of ["artOrder","artOff","cardPick","pkArt"])if(!(k in SET))SET[k]=SETDEF[k];
+const ARTSRC={masters:["Pokémon Masters artwork","Official character art from Pokémon Masters EX (210 characters)"],sprite:["In-game sprite","Pixel sprite from the main games (Gen 1–5)"],other:["Other official art","Game artwork and anime images, where I found them"],card:["Card picture","Art cropped from one of their cards"]};
+const artOrder=()=>{const o=String(SET.artOrder||SETDEF.artOrder).split(",").filter(k=>ARTSRC[k]);for(const k of Object.keys(ARTSRC))if(!o.includes(k))o.push(k);return o};
+const artOn=k=>k=="card"||!String(SET.artOff||"").split(",").includes(k);
+// ---- which card to show
+const BASERAR=new Set(["Common","Uncommon","Rare","Rare Holo","Holo Rare","Promo","","None"]);
+const isBaseCard=c=>c&&c.pks&&!isFA(c)&&BASERAR.has(c.prarity||"");
+let ENTCARD=null,ENTCARDK="";
+function entCards(){const k=SET.cardPick+"|"+PKENT.pk.length+"|"+PKENT.tr.length;if(ENTCARD&&ENTCARDK==k)return ENTCARD;ENTCARDK=k;ENTCARD={};
+ const by=SET.cardPick,dt=c=>c.sdate||"9999";
+ const rank=ids=>{let L=ids.map(id=>PKBY[id]).filter(c=>c&&c.pks);
+  if(by=="base"){const b=L.filter(isBaseCard);const en=b.filter(c=>c.l=="en");L=(en.length?en:b.length?b:L).sort((x,y)=>dt(x).localeCompare(dt(y)))}
+  else if(by=="value")L.sort((x,y)=>(y.val||0)-(x.val||0)||dt(x).localeCompare(dt(y)));
+  else if(by=="newest")L.sort((x,y)=>dt(y).localeCompare(dt(x)));
+  else L.sort((x,y)=>dt(x).localeCompare(dt(y)));return L};
+ const ents=[...PKENT.tr.map(e=>{const own=e.m.filter(id=>/[STIDL]/.test(PKBY[id]&&PKBY[id].sub||""));return [e,[...rank(own),...rank(e.m.filter(id=>!own.includes(id))),...rank(e.c)]]}),...PKENT.pk.map(e=>{const own=e.m.filter(id=>PKBY[id]&&PKBY[id].sub=="P");return [e,[...rank(own),...rank(e.m.filter(id=>!own.includes(id))),...rank(e.c)]]})];
+ const used=new Set(),usedN=new Set();
+ ents.sort((a,b)=>(a[0].kind=="pk")-(b[0].kind=="pk")||a[1].length-b[1].length).forEach(([e,L])=>{
+  let c=L.find(x=>!used.has(x.id)&&!usedN.has(x.player.toLowerCase()))||L.find(x=>!used.has(x.id))||L[0];if(c){used.add(c.id);usedN.add(c.player.toLowerCase());ENTCARD[e.slug]=c}});
+ return ENTCARD}
+function cardCropHTML(e,c,big){if(!c)return `<span class="art art-none${big?" big":""}" aria-hidden="true"><b>${esc(e.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2))}</b></span>`;
+ return `<span class="art art-crop${isFA(c)?" fa":String(c.sdate||"")<"2003"?" old":""}${big?" big":""}" role="img" aria-label="${esc(e.name)}, from ${esc(c.setLabel)}"><span class="cc"><span class="spr pkspr" data-bg="${pkStyle(c)}"></span></span></span>`}
+const _artHTML5=artHTML;
+artHTML=function(e,big){if(!e)return "";
+ if(e.kind=="pk"){if(SET.pkArt=="card")return cardCropHTML(e,entCards()[e.slug],big);return _artHTML5(e,big)}
+ for(const src of artOrder()){if(!artOn(src))continue;
+  if(src=="masters"&&e.oa!=null)return _artHTML5({...e,an:null},big);
+  if(src=="sprite"&&e.tsp!=null){const c=e.tsp%16,r=Math.floor(e.tsp/16),R=(PKD&&PKD.clspRows)||1;return `<span class="art art-sp${big?" big":""}" role="img" aria-label="${esc(e.name)} game sprite"><span class="art-i" data-bg="background-image:url(pk/art/clsp.webp);background-size:1600% ${R*100}%;background-position:${(c/15*100).toFixed(3)}% ${R>1?(r/(R-1)*100).toFixed(3):0}%"></span></span>`}
+  if(src=="other"&&e.an!=null)return _artHTML5({...e,oa:null},big);
+  if(src=="card")return cardCropHTML(e,entCards()[e.slug],big)}
+ return cardCropHTML(e,entCards()[e.slug],big)};
+// trainer classes: that generation's sprite, else that generation's basic card
+classArt=function(e,g){const sp=CLGEN()[e.name];const cell=sp&&sp[g];const ord=artOrder().filter(artOn);
+ if(cell!=null&&ord.indexOf("sprite")<ord.indexOf("card")){const c=cell%16,r=Math.floor(cell/16),R=(PKD&&PKD.clspRows)||1;return `<span class="art art-sp" role="img" aria-label="${esc(e.name)}, Generation ${g} sprite"><span class="art-i" data-bg="background-image:url(pk/art/clsp.webp);background-size:1600% ${R*100}%;background-position:${(c/15*100).toFixed(3)}% ${R>1?(r/(R-1)*100).toFixed(3):0}%"></span></span>`}
+ const L=[...e.m,...e.c].map(id=>PKBY[id]).filter(c=>c&&c.dg==g&&c.pks);const b=L.filter(isBaseCard);const pool=SET.cardPick=="base"&&b.length?b:L;
+ const c=pool.sort((x,y)=>SET.cardPick=="value"?(y.val||0)-(x.val||0):SET.cardPick=="newest"?String(y.sdate).localeCompare(String(x.sdate)):String(x.sdate).localeCompare(String(y.sdate)))[0];
+ return c?cardCropHTML(e,c):artHTML(e)};
+// ---- settings: drop the old trainer-picture row, add the picture-priority section
+SETINFO.forEach(g=>{g[1]=g[1].filter(it=>it[0]!="trThumb")});
+function artPrioHTML(){const o=artOrder();return `<section class="set-g art-prio"><h2>Character pictures</h2><p class="st">Each trainer shows the first picture it has, going down this list. Turn a source off to skip it. The card picture is always the last resort.</p><ol class="ap-list">${o.map((k,i)=>`<li class="ap-row${artOn(k)?"":" off"}"><span class="ap-n">${i+1}</span><span class="ap-t"><b>${ARTSRC[k][0]}</b><small>${ARTSRC[k][1]}</small></span><span class="ap-b">${k!="card"?`<label class="ap-sw"><input type="checkbox" data-apon="${k}"${artOn(k)?" checked":""} aria-label="Use ${ARTSRC[k][0]}"><span></span></label>`:""}<button class="btn sm" data-apmv="${k}:-1"${i==0?" disabled":""} aria-label="Move ${ARTSRC[k][0]} up">↑</button><button class="btn sm" data-apmv="${k}:1"${i==o.length-1?" disabled":""} aria-label="Move ${ARTSRC[k][0]} down">↓</button></span></li>`).join("")}</ol>
+ <label class="set-row"><span><b>Which card to use</b><small>For card pictures</small></span><select data-set="cardPick"><option value="base"${SET.cardPick=="base"?" selected":""}>Basic base card (no art rares)</option><option value="oldest"${SET.cardPick=="oldest"?" selected":""}>Oldest card, any rarity</option><option value="newest"${SET.cardPick=="newest"?" selected":""}>Newest card</option><option value="value"${SET.cardPick=="value"?" selected":""}>Most valuable card</option></select></label>
+ <label class="set-row"><span><b>Pokémon pictures</b></span><select data-set="pkArt"><option value="official"${SET.pkArt!="card"?" selected":""}>Official artwork</option><option value="card"${SET.pkArt=="card"?" selected":""}>Their basic base card</option></select></label>
+ <p><button class="btn sm" data-apreset>Reset to default order</button></p></section>`}
+const _settingsView7=settingsView;
+settingsView=function(){const h=_settingsView7();let i=h.indexOf('<section class="set-g"><h2>Fonts');if(i<0)i=h.indexOf('<section class="set-g"><h2>Data');return i<0?h+artPrioHTML():h.slice(0,i)+artPrioHTML()+h.slice(i)};
+document.addEventListener("click",e=>{const m=e.target.closest("[data-apmv]");if(m){const [k,d]=m.dataset.apmv.split(":");const o=artOrder(),i=o.indexOf(k),j=i+ +d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];SET.artOrder=o.join(",");saveSET();ENTCARD=null;render();setTimeout(()=>{const b=document.querySelector(`[data-apmv="${k}:${d}"]`);(b&&!b.disabled?b:document.querySelector(`[data-apmv^="${k}:"]:not([disabled])`))?.focus()},0);return}
+ if(e.target.closest("[data-apreset]")){SET.artOrder=SETDEF.artOrder;SET.artOff="";SET.cardPick="base";SET.pkArt="official";saveSET();ENTCARD=null;render()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.apon){const off=new Set(String(SET.artOff||"").split(",").filter(Boolean));t.checked?off.delete(t.dataset.apon):off.add(t.dataset.apon);SET.artOff=[...off].join(",");saveSET();render()}
+ if(t.dataset&&(t.dataset.set=="cardPick"))ENTCARD=null},true);
 
 $("bkSave").addEventListener("click",()=>{const data={app:"my-card-collections",v:1,saved:new Date().toISOString(),copies:OWN,custom:CUST,binders:BD,cart:CART};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
