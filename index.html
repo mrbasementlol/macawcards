@@ -395,6 +395,61 @@ body[data-col=pokemon],body[data-col=trainers]{--c1:#2a4b9b;--c2:#14275a;--acc:#
 .pk-ct .st{color:var(--mute);font-size:12px}
 .pk-ca{display:flex;gap:6px;margin-top:auto}
 
+
+.pk-badge.lang.ex{background:#c2185b;color:#fff;font-weight:800}
+.pk-ca .tobind,.card .row .tobind{padding:4px 8px;display:inline-flex;align-items:center}
+.dlg .pic .btn[data-tobind]{display:inline-flex;gap:6px;align-items:center;width:max-content}
+/* binder picker */
+.bp-wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-start}.bp-l{flex:1 1 260px;min-width:0}.bp-r{flex:0 1 380px}.bp-msg{margin:12px 0 0}.bp-dlg{width:100%}
+.bp-card{display:flex;gap:12px;align-items:center;margin:6px 0 10px}
+.bp-th{position:relative;width:54px;aspect-ratio:63/88;border-radius:6px;overflow:hidden;flex:none;background:var(--line)}
+.bp-th .bd-blank .bp{font-size:8px}.bp-th .bd-blank .bt,.bp-th .bd-blank .bnp,.bp-pk .bd-blank .bt,.bp-pk .bd-blank .bnp{display:none}.bp-th .bd-blank .bn2,.bp-pk .bd-blank .bn2{font-size:11px}.bp-pk .bd-blank .bp{font-size:9px}
+.bp-many{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.bp-ctl{align-items:flex-end;flex-wrap:wrap;gap:10px}
+.bp-ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.bp-nav{display:flex;gap:8px;align-items:center;margin:12px 0 8px;flex-wrap:wrap}
+.bp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:linear-gradient(#efe9dc,#e3dccb);padding:10px;border-radius:10px;max-width:380px}
+.bp-pk{aspect-ratio:63/88;border:2px dashed #b8ae98;border-radius:6px;background:rgba(255,255,255,.55);padding:0;overflow:hidden;cursor:pointer;position:relative;color:#5b5240;font:600 12px system-ui}
+.bp-pk.full{border-style:solid;border-color:#9b917a}
+.bp-pk>.bd-photo,.bp-pk>.bd-blank{width:100%;height:100%}
+.bp-pk.full>*{opacity:.85}
+.bp-pk.sel{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--c1)}
+.bp-pk:focus-visible{outline:3px solid var(--c1)}
+.bp-note{display:block;padding:4px;font-size:10px;line-height:1.2;background:#fff7c2;height:100%}
+.bp-n{opacity:.6}
+/* multi-select */
+body.selm article.card,body.selm article.pk-card{cursor:pointer;position:relative}
+body.selm article.card::after,body.selm article.pk-card::after{content:"";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:6px;border:2px solid #fff;background:rgba(0,0,0,.35);box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:3}
+body.selm article.sel{outline:3px solid var(--acc);outline-offset:2px}
+body.selm article.sel::after{background:var(--c1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/18px no-repeat}
+.selbar{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:calc(100vw - 190px)}
+.selbar .btn{display:inline-flex;gap:5px;align-items:center}
+/* assistant */
+.botbtn{position:fixed;right:16px;bottom:16px;z-index:41;border:0;border-radius:999px;padding:12px 18px;font:700 15px Barlow,system-ui;background:var(--acc);color:var(--accink);box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+.bot{position:fixed;right:16px;bottom:72px;z-index:42;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 100px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.35);overflow:hidden}
+.bot[hidden]{display:none}
+.bot header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--c1);color:#fff}
+.bot header .st{color:rgba(255,255,255,.75);font-size:12px}.bot header .x{margin-left:auto;position:static;color:#fff;background:none;border:0;font-size:24px;cursor:pointer}
+.bot-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.bm{max-width:92%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.bm.u{align-self:flex-end;background:var(--c1);color:#fff;border-bottom-right-radius:4px}
+.bm.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bm p{margin:0 0 6px}.bm p:last-child{margin:0}
+.bm ul{margin:4px 0;padding-left:18px}.bt-help li{font-family:ui-monospace,monospace;font-size:12.5px}
+.bm-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bm-a .btn{display:inline-flex;gap:5px;align-items:center}
+.bm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}
+.bm-th{aspect-ratio:63/88;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper);cursor:pointer;font-size:8px;opacity:.7}
+.bm-th.own{opacity:1;outline:2px solid #2e9d5b}
+.bm-th>.spr,.bm-th>*{width:100%;height:100%;display:block}
+.bm-stats{margin:4px 0;padding-left:20px}.bm-stats li{margin:2px 0}
+.bot-sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font:500 12.5px Barlow,system-ui;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--c1)}
+.bot-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.bot-f textarea{flex:1;resize:none;font:15px Barlow,system-ui;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.dots::after{content:"…";animation:dd 1s steps(3,end) infinite}@keyframes dd{0%{content:"."}50%{content:".."}100%{content:"..."}}
+@media (max-width:640px){.selbar{left:8px;right:8px;bottom:72px;max-width:none}.botbtn{right:10px;bottom:10px}}
+#toast[hidden]{display:none!important}
 .bkbar{margin-top:30px}.bkbar p{margin:4px 0}.bkl{cursor:pointer}
 </style>
 </head>
@@ -563,11 +618,11 @@ const valHTML=c=>c.val==null?`<span class="val none">—</span>`:`<span class="v
 function cardHTML(c){const n=nOwn(c.id),f=faceArt(c),want=OWN[c.id]?.want&&!n;
  return `<article class="card r-${c.rar}${n?" own":""}"><button class="open" data-open="${esc(c.id)}" aria-label="Open ${esc(c.player)} #${esc(c.num)}"><div class="face${f.ph?" ph":""}">${f.html}<div class="tier">${esc(c.tier)}</div><div class="no">#${esc(c.num)}</div><div class="pr">${c.pr?runTxt(c.pr):c.sp?"SP":"—"}</div>${n?`<div class="cnt">×${n}</div>`:want?`<div class="cnt wnt">Want</div>`:""}</div>
  <div class="body"><div class="pl">${esc(c.player)}</div><div class="st">${esc(c.setLabel)} · #${esc(c.num)}</div>${c.desc?`<div class="ds">${esc(c.desc)}</div>`:""}</div></button>
- <div class="body" style="padding-top:0"><div class="row">${valHTML(c)}${n?`<button class="btn on sm" data-open="${esc(c.id)}">✓ Owned ×${n}</button>`:`<button class="btn sm" data-quick="${esc(c.id)}">+ Owned</button>`}<button class="btn sm cartq${inCart(c.id,"base")?" on":""}" data-cart="${esc(c.id)}" data-ck="base" aria-label="${inCart(c.id,"base")?"Remove from cart":"Add to cart"}: ${esc(c.player)} #${esc(c.num)}" title="${inCart(c.id,"base")?"In your cart":"Add to cart"}">${CARTICO}</button></div></div>
+ <div class="body" style="padding-top:0"><div class="row">${valHTML(c)}${n?`<button class="btn on sm" data-open="${esc(c.id)}">✓ Owned ×${n}</button>`:`<button class="btn sm" data-quick="${esc(c.id)}">+ Owned</button>`}<button class="btn sm cartq${inCart(c.id,"base")?" on":""}" data-cart="${esc(c.id)}" data-ck="base" aria-label="${inCart(c.id,"base")?"Remove from cart":"Add to cart"}: ${esc(c.player)} #${esc(c.num)}" title="${inCart(c.id,"base")?"In your cart":"Add to cart"}">${CARTICO}</button>${pkCa(c.id)}</div></div>
  <div class="lnk">${c.photo?`<a href="${c.photo}" target="_blank" rel="noopener">Photo</a>`:""}<a href="${c.pg}" target="_blank" rel="noopener">${c.pgLive?"Price guide":"Find price"}</a><a href="${c.ebaySold||c.ebay}" target="_blank" rel="noopener">eBay</a></div></article>`}
 
 // views
-function nav(cur){$("nav").innerHTML=`<a class="brand" href="#home">My Card Collections</a>`+[["home","Home"],...colOrder().map(k=>[k,k=="warriors"?"Warriors":COLS[k].name]),["pokemon","Pokémon"],["binders","Binder Pages"],["mine","My Collection"]].map(([k,t])=>`<a href="#${k}"${k==cur||(k=="pokemon"&&cur=="trainers")?' aria-current="page"':""}>${esc(t)}</a>`).join("")+cartBtnHTML(cur)+`<button class="btn on addbtn" data-addcard="${COLS[cur]?cur:""}">+ Add card</button>`}
+function nav(cur){$("nav").innerHTML=`<a class="brand" href="#home">My Card Collections</a>`+[["home","Home"],...colOrder().map(k=>[k,k=="warriors"?"Warriors":COLS[k].name]),["pokemon","Pokémon"],["binders","Binder Pages"],["mine","My Collection"]].map(([k,t])=>`<a href="#${k}"${k==cur||(k=="pokemon"&&(cur=="trainers"||cur=="exclusives"))?' aria-current="page"':""}>${esc(t)}</a>`).join("")+cartBtnHTML(cur)+`<button class="btn on addbtn" data-addcard="${COLS[cur]?cur:""}">+ Add card</button>`}
 function tileArt(k,C){if(k=="warriors")return `<svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[0,1,2,3].map(i=>`<g transform="translate(${40+i*90},0)"><path d="M0 0h60v92l-30 16-30-16z" fill="${C.c2}" stroke="${C.acc}" stroke-width="2"/><text x="30" y="44" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="22" fill="${C.acc}">${[2015,2017,2018,2022][i]}</text></g>`).join("")}</svg>`;
  if(k=="binder")return `<svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[0,1,2].map(r=>[0,1,2,3,4].map(i=>`<rect x="${28+i*72}" y="${14+r*44}" width="60" height="38" rx="4" fill="#fff" fill-opacity="${.08+((i+r)%3)*.06}" stroke="${C.acc}" stroke-opacity=".35"/>`).join("")).join("")}</svg>`;
  const ini=C.name.split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase();return `<svg viewBox="0 0 400 140" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><circle cx="330" cy="70" r="90" fill="none" stroke="${C.acc}" stroke-opacity=".35" stroke-width="18"/><path d="M0 110 Q200 60 400 110 V140 H0z" fill="${C.c2}"/><text x="24" y="70" font-family="Barlow Condensed" font-weight="800" font-size="46" fill="${C.acc}">${esc(ini)}</text></svg>`}
@@ -626,7 +681,7 @@ function drawDlg(){
  const ver=vs.map(p=>{const cs=e.v[p.k]||[];return `<section class="ver${cs.length?" has":""}"><div class="vh"><b>${esc(p.n)}</b><span class="pr2">${p.pr?runTxt(p.pr):p.k=="base"?(c.sp?"Short print":"Unnumbered"):"Print run unconfirmed"}</span>${cs.length?`<span class="btn on sm" style="pointer-events:none">×${cs.length}</span>`:""}<span class="sp"></span>${p.k.startsWith("x-")&&!cs.length?`<button class="btn sm" data-rmpar="${esc(p.k)}">Remove</button>`:""}<button class="btn sm cartv${inCart(c.id,p.k)?" on":""}" data-cart="${esc(c.id)}" data-ck="${esc(p.k)}">${inCart(c.id,p.k)?"✓ In cart":CARTICO+" Add to cart"}</button><button class="btn sm pri" data-add="${esc(p.k)}">+ Add copy</button></div>${cs.map((cp,i)=>`<div class="cp" data-k="${esc(p.k)}" data-cid="${esc(cp.id)}"><span class="n">#${i+1}</span><label>Grade<select data-f="g">${GRADES.map(g=>`<option${g==cp.g?" selected":""}>${g}</option>`).join("")}</select></label><label>Serial<input data-f="s" value="${esc(cp.s)}" placeholder="${p.pr&&p.pr>1?"12/"+p.pr:"—"}"></label><label>Paid<input data-f="p" inputmode="decimal" value="${cp.p??""}" placeholder="$0.00"></label><label>Acquired<input data-f="d" type="date" value="${esc(cp.d||"")}"></label><label class="wide">Note<input data-f="n" value="${esc(cp.n)}" placeholder="e.g. eBay, pack pull"></label><button class="del" data-del="1" aria-label="Remove copy ${i+1}">×</button></div>`).join("")}</section>`}).join("");
  const cc=c.custom?CUST.cards[c.id]:null;
  const custBox=cc?`<details class="cust"><summary>Card details, collections and value</summary><div class="addp" style="border:0;margin-top:6px;padding-top:0"><label>My value ($)<input id="myv" inputmode="decimal" value="${cc.my??""}" placeholder="${cc.est!=null?"AI est. "+cc.est:"$"}" style="width:9em"></label></div><fieldset class="where"><legend>In these collections</legend>${colOrder().map(k=>`<label class="tog"><input type="checkbox" data-incol="${esc(k)}"${cc.cols.includes(k)?" checked":""}> ${esc(COLS[k].name)}</label>`).join("")}</fieldset><p><button class="btn sm" data-delcard="${esc(c.id)}">Delete this card</button></p></details>`:"";
- $("dlg").innerHTML=`<div class="dlg r-${c.rar}"><button class="x" id="xclose" aria-label="Close">×</button><div class="pic"><div class="big">${f.ph?f.html:c.needsPhoto?'<span style="font-size:20px">Photo coming</span>':"#"+esc(c.num)}</div><div style="display:flex;flex-direction:column;gap:6px;font-size:14px">${c.photo?`<a href="${c.photo}" target="_blank" rel="noopener">Full-size photo</a>`:""}<a href="${c.pg}" target="_blank" rel="noopener">${c.pgLive?"Price guide":"Find price"}</a><a href="${c.ebaySold||c.ebay}" target="_blank" rel="noopener">${c.ebaySold?"eBay sold prices":"Search eBay"}</a></div></div>
+ $("dlg").innerHTML=`<div class="dlg r-${c.rar}"><button class="x" id="xclose" aria-label="Close">×</button><div class="pic"><div class="big">${f.ph?f.html:c.needsPhoto?'<span style="font-size:20px">Photo coming</span>':"#"+esc(c.num)}</div><div style="display:flex;flex-direction:column;gap:6px;font-size:14px">${c.photo?`<a href="${c.photo}" target="_blank" rel="noopener">Full-size photo</a>`:""}<a href="${c.pg}" target="_blank" rel="noopener">${c.pgLive?"Price guide":"Find price"}</a><a href="${c.ebaySold||c.ebay}" target="_blank" rel="noopener">${c.ebaySold?"eBay sold prices":"Search eBay"}</a><button class="btn sm" data-tobind="${esc(c.id)}">${BINDICO} Add to binder</button></div></div>
  <div class="info"><div class="st">${esc([...c.cols.map(k=>COLS[k]?.name||(k=="pokemon"?"Pokémon":"")).filter(Boolean),c.setLabel].join(" · "))} · #${esc(c.num)}</div><h2>${esc(c.player)}</h2><div class="st" style="margin-top:4px">${esc(c.tier)}${c.pr?" · "+runTxt(c.pr):""} · ${c.val==null?"No value yet":(c.valEst?"AI est. ~":"Est. ")+money(c.val)}</div>${c.desc?`<p style="margin:8px 0 0">${esc(c.desc)}</p>`:""}${c.note?`<p class="st" style="margin:4px 0 0">${esc(c.note)}</p>`:""}${c.needsPhoto?`<p class="st" style="margin:4px 0 0">Waiting for a web photo: tell Claude “find photos” in chat.</p>`:""}
  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px"><strong>${n?`You own ${n} cop${n==1?"y":"ies"}`:e.want?"On your want list":"You don't own this card yet"}</strong><label class="tog"><input type="checkbox" id="only"${DLG.only?" checked":""}${n?"":" disabled"}> Show only what I own</label></div>
  ${ver||`<div class="empty" style="margin-top:10px">Nothing owned yet. Untick the box to see every version.</div>`}
@@ -689,11 +744,11 @@ async function loadImg(file){if(!file)return;if(!/^image\//.test(file.type)){ADD
 
 // router
 let VIEW="home";
-function route(){const h=location.hash.slice(1);if(h=="pokemon"||h=="trainers"||h.startsWith("pk-")||h.startsWith("tr-")){const nv=h.startsWith("pk-")||h=="pokemon"?"pokemon":"trainers",ne=/^(pk|tr)-/.test(h)?h:null;if(ne!=PKE){PKUI.page=1;PKUI.kind="all";PKUI.form="all"}if($("dlg").open)$("dlg").close();if(nv!=VIEW)PKUI.q="";VIEW=nv;PKE=ne;render();scrollTo(0,0);return}
+function route(){const h=location.hash.slice(1);if(h=="exclusives"){if($("dlg").open)$("dlg").close();VIEW="exclusives";PKE=null;render();scrollTo(0,0);return}if(h=="pokemon"||h=="trainers"||h.startsWith("pk-")||h.startsWith("tr-")){const nv=h.startsWith("pk-")||h=="pokemon"?"pokemon":"trainers",ne=/^(pk|tr)-/.test(h)?h:null;if(ne!=PKE){PKUI.page=1;PKUI.kind="all";PKUI.form="all"}if($("dlg").open)$("dlg").close();if(nv!=VIEW)PKUI.q="";VIEW=nv;PKE=ne;render();scrollTo(0,0);return}
  if(h=="binders"||h.startsWith("bk-")){VIEW="binders";BCUR=h.startsWith("bk-")?h.slice(3):null;if($("dlg").open&&PK)$("dlg").close();if(typeof BUI!="undefined"&&BUI.move&&BUI.move.b!=BCUR)BUI.move=null}else VIEW=COLS[h]||h=="mine"||h=="cart"?h:"home";render();if(VIEW=="binders")scrollTo(0,0)}
 function render(){document.body.dataset.col=COLS[VIEW]?.custom?"custom":VIEW;const C=COLS[VIEW];if(C){document.body.style.setProperty("--c1",C.c1);document.body.style.setProperty("--c2",C.c2);document.body.style.setProperty("--acc",C.acc)}else{document.body.style.removeProperty("--c1");document.body.style.removeProperty("--c2");document.body.style.removeProperty("--acc")}
  nav(VIEW);
- if(VIEW=="home")$("app").innerHTML=home();else if(VIEW=="binders")$("app").innerHTML=bindersView();else if(VIEW=="pokemon"||VIEW=="trainers"){$("app").innerHTML=pkView(VIEW,PKE);pkLazy()}else if(VIEW=="cart")$("app").innerHTML=cartView();else if(VIEW=="mine"){$("app").innerHTML=mine();fillMine()}else{$("app").innerHTML=coll(VIEW);if($("out"))fillColl(VIEW)}
+ if(VIEW=="home")$("app").innerHTML=home();else if(VIEW=="binders")$("app").innerHTML=bindersView();else if(VIEW=="pokemon"||VIEW=="trainers"||VIEW=="exclusives"){$("app").innerHTML=pkView(VIEW,PKE);pkLazy()}else if(VIEW=="cart")$("app").innerHTML=cartView();else if(VIEW=="mine"){$("app").innerHTML=mine();fillMine()}else{$("app").innerHTML=coll(VIEW);if($("out"))fillColl(VIEW)}
  setSave(docRef?"Saved":"")}
 function refresh(){const y=scrollY,q=document.activeElement&&document.activeElement.id=="q";render();if(q)$("q").focus();scrollTo(0,y)}
 
@@ -801,10 +856,10 @@ function drawPocket(){const b=curB();if(!b||!PK){$("dlg").close();return}const x
  else{const m=PK.mode||"card";const tabs=`<div class="bd-tabs" role="tablist"><button role="tab" aria-selected="${m=="card"}" data-bact="tabcard">Card</button><button role="tab" aria-selected="${m=="note"}" data-bact="tabnote">Note</button></div>`;
   if(m=="note")h=`${hd}<h2>${x?"Replace with a note":"Fill this pocket"}</h2>${tabs}${noteForm(x&&x.t||"",x&&x.k||0)}<div class="acts bd-acts"><button class="btn pri" data-bact="savenote">Put note in pocket</button>${x?`<button class="btn" data-bact="back">Cancel</button>`:""}</div>`;
   else if(PK.pick&&BYID[PK.pick]){const c=BYID[PK.pick],ps=pars(c),o=owned(c.id);h=`${hd}<h2>${esc(c.player)}</h2><div class="bd-pkview"><div class="bd-pkimg"><div class="bd-card big${o?" own":" need"}">${cardFace(c,true)}</div></div><div class="bd-pkinfo"><p><b>${esc(c.setLabel)} #${esc(c.num)}</b><br>${esc(c.tier||"")}</p><p class="st">${o?"✓ In your collection":"Not owned yet: it'll show as a card you need."}</p>${ps.length>1?`<label>Version<select id="bpar">${ps.map(p=>`<option value="${esc(p.k)}">${esc(p.n)}${p.pr?" "+runTxt(p.pr):""}</option>`).join("")}</select></label>`:""}<div class="acts bd-acts"><button class="btn pri" data-bact="place">Put in pocket</button><button class="btn" data-bact="unpick">Back to search</button></div></div></div>`}
-  else h=`${hd}<h2>${x?"Replace this pocket":"Fill this pocket"}</h2>${tabs}<div class="ctl bd-srch"><input type="search" id="bq" placeholder="Search player, set, number, insert…" value="${esc(PK.q)}" aria-label="Search cards"><select id="bcol" aria-label="Collection"><option value="all">All collections</option>${colOrder().map(k=>`<option value="${k}"${PK.col==k?" selected":""}>${esc(COLS[k].name)}</option>`).join("")}</select><label class="bd-fade"><input type="checkbox" id="bown"${PK.own?" checked":""}> Owned only</label></div><div id="bres" class="bd-res"></div>${x?`<div class="acts"><button class="btn" data-bact="back">Cancel</button></div>`:""}`}
+  else h=`${hd}<h2>${x?"Replace this pocket":"Fill this pocket"}</h2>${tabs}<div class="ctl bd-srch"><input type="search" id="bq" placeholder="Search player, set, number, insert…" value="${esc(PK.q)}" aria-label="Search cards"><select id="bcol" aria-label="Collection"><option value="all">All collections</option>${colOrder().map(k=>`<option value="${k}"${PK.col==k?" selected":""}>${esc(COLS[k].name)}</option>`).join("")}<option value="pokemon"${PK.col=="pokemon"?" selected":""}>Pokémon</option></select><label class="bd-fade"><input type="checkbox" id="bown"${PK.own?" checked":""}> Owned only</label></div><div id="bres" class="bd-res"></div>${x?`<div class="acts"><button class="btn" data-bact="back">Cancel</button></div>`:""}`}
  $("dlg").innerHTML=`<div class="addw bd-dlg">${h}</div>`;if($("bres"))fillRes();const f=$("bq")||$("bnote");if(f&&!matchMedia("(pointer:coarse)").matches)f.focus()}
 function noteForm(t,k){return `<label>Note text<textarea id="bnote" maxlength="160" rows="3" placeholder="e.g. Saving for the Gold /10 · Chasing PSA 10 · Roma 23-24 starts here">${esc(t)}</textarea></label><fieldset class="bd-sw"><legend>Paper</legend>${NOTECOL.map(([n,c],i)=>`<label><input type="radio" name="bnk" value="${i}"${i==k?" checked":""}><span style="background:${c}"></span>${n}</label>`).join("")}</fieldset>`}
-function fillRes(){const el=$("bres");if(!el)return;const toks=PK.q.toLowerCase().split(/\s+/).filter(Boolean);let cs=CARDS.filter(c=>(PK.col=="all"||inCol(c,PK.col))&&(!PK.own||owned(c.id)));
+function fillRes(){const el=$("bres");if(!el)return;const toks=PK.q.toLowerCase().split(/\s+/).filter(Boolean);let cs=(PK.col=="pokemon"?[]:CARDS).concat((PK.col=="all"&&toks.length)||PK.col=="pokemon"?Object.values(PKBY):[]).filter(c=>(PK.col=="all"||PK.col=="pokemon"||inCol(c,PK.col))&&(!PK.own||owned(c.id)));
  if(toks.length)cs=cs.filter(c=>{const h=(c.player+" "+c.setLabel+" "+c.num+" #"+c.num+" "+(c.tier||"")+" "+(c.desc||"")+" "+(c.team||"")+" "+c.cols.map(k=>COLS[k]?COLS[k].name:"").join(" ")).toLowerCase();return toks.every(t=>h.includes(t))});
  const n=cs.length;cs=cs.slice(0,80);
  el.innerHTML=n?`<p class="st">${n>80?`Showing 80 of ${n}. Type more to narrow it down.`:`${n} card${n==1?"":"s"}`}</p><div class="bd-resg">${cs.map(c=>{const o=owned(c.id),f=faceArt(c);return `<button class="bd-ri" data-bpick="${esc(c.id)}"><span class="bd-rth${f.ph?"":" r-"+c.rar}">${f.ph?f.html:`<em>#${esc(c.num)}</em>`}</span><span class="bd-rt"><b>${esc(c.player)}</b><span>${esc(c.setLabel)} · #${esc(c.num)}</span><span class="st">${esc(c.tier||"")}</span><span class="${o?"bd-o":"bd-n"}">${o?"✓ Owned":"Not owned"}</span></span></button>`}).join("")}</div>`:`<p class="st">No cards match. Only cards already in your collections can go in a pocket; add new ones with “+ Add card” first.</p>`}
@@ -888,6 +943,7 @@ const entOwn=e=>[...e.m,...e.c].filter(id=>owned(id)).length;
 function pkView(kind,eslug){
  if(!PKD){pkLoad().then(()=>{if(VIEW==kind)render()}).catch(()=>{$("app").querySelector(".pk-loading")&&( $("app").querySelector(".pk-loading").textContent="Couldn't load the Pokémon data. Reload to try again.")});
   return pkHead(kind)+`<main class="band"><div class="wrap"><p class="pk-loading">Loading every card…</p></div></main>`}
+ if(kind=="exclusives")return pkExcl();
  if(eslug){const e=PKENT.by[eslug];if(e)return pkEntity(e)}
  return pkIndex(kind)}
 const CNTS={most:(a,b)=>(b.m.length+b.c.length)-(a.m.length+a.c.length),least:(a,b)=>(a.m.length+a.c.length)-(b.m.length+b.c.length),mostc:(a,b)=>b.c.length-a.c.length,leastc:(a,b)=>a.c.length-b.c.length};
@@ -898,7 +954,7 @@ function pkAbout(e){const isP=e.kind=="pk";const first=[...e.m,...e.c].map(id=>P
  let title,desc,games;
  if(isP){[title,desc,games]=e.meta;title=title||"";games=games||[]}else{const b=e.bio;title=b[0]||ROLES[e.role]||"";desc=b[2]||"";games=(b[1]||"").split(/\s+/).filter(Boolean)}
  return `<section class="pk-about">${title?`<p class="pk-title">${esc(title)}</p>`:""}${desc?`<p class="pk-desc">${esc(desc)}${isP&&desc?` <small>— Pokédex entry</small>`:""}</p>`:(!isP?`<p class="pk-desc">No write-up yet for this character.</p>`:"")}<p class="pk-gl"><b>${isP?"Main-series games with a Pokédex entry":"Games"}:</b> ${gameChips(games)}</p>${first?`<p class="pk-first">First English card: ${esc(first.player)} · ${esc(first.setLabel)} (${esc(first.sdate.slice(0,4))})</p>`:""}</section>`}
-function pkHead(kind){return `<header class="hero band pk-hero"><div class="wrap"><h1>Pokémon <b>Cards</b></h1><p>Every English card, plus Japanese and Chinese cards that never came out in English. Tap a name to see every card it's on, including art cameos.</p><div class="pk-tabs" role="tablist"><a role="tab" href="#pokemon" aria-selected="${kind=="pokemon"}">Pokémon</a><a role="tab" href="#trainers" aria-selected="${kind=="trainers"}">Trainers &amp; characters</a></div></div></header>`}
+function pkHead(kind,extra){return `<header class="hero band pk-hero"><div class="wrap"><h1>Pokémon <b>Cards</b></h1><p>Every English card, plus Japanese and Chinese cards that never came out in English. Tap a name to see every card it's on, including art cameos.</p><div class="pk-tabs" role="tablist"><a role="tab" href="#pokemon" aria-selected="${kind=="pokemon"}">Pokémon</a><a role="tab" href="#trainers" aria-selected="${kind=="trainers"}">Trainers &amp; characters</a><a role="tab" href="#exclusives" aria-selected="${kind=="exclusives"}">JP / CN exclusives</a></div>${extra||""}</div></header>`}
 function pkIndex(kind){const isP=kind=="pokemon";let L=isP?PKENT.pk:PKENT.tr;const q=PKUI.q.trim().toLowerCase();
  if(isP&&PKUI.gen!="all")L=L.filter(e=>genOf(e.dex)==+PKUI.gen);
  if(!isP&&PKUI.reg!="all")L=L.filter(e=>e.grp==PKUI.reg);
@@ -922,15 +978,15 @@ function pkEntity(e){const isP=e.kind=="pk";let ids=[...e.m.map(id=>[id,0]),...e
  const forms=isP?[...new Set(e.m.map(id=>PKBY[id].fm).filter(Boolean))]:[];
  if(PKUI.kind!="all")ids=ids.filter(([id,cm])=>cm==(PKUI.kind=="cameo"?1:0));
  if(PKUI.form!="all"&&isP)ids=ids.filter(([id,cm])=>!cm&&(PKUI.form=="std"?!PKBY[id].fm:PKBY[id].fm==PKUI.form));
- if(PKUI.lang!="all")ids=ids.filter(([id])=>(PKUI.lang=="en")==(PKBY[id].l=="en"));
+ if(PKUI.lang=="excl")ids=ids.filter(([id])=>isExcl(PKBY[id]));else if(PKUI.lang!="all")ids=ids.filter(([id])=>(PKUI.lang=="en")==(PKBY[id].l=="en"));
  if(PKUI.ownf!="all")ids=ids.filter(([id])=>owned(id)==(PKUI.ownf=="own"));
  const dk=c=>(c.sdate||"9999")+c.setLabel+String(c.num).padStart(5,"0");
  ids.sort((a,b)=>{const A=PKBY[a[0]],B=PKBY[b[0]];return PKUI.csort=="new"?dk(B).localeCompare(dk(A)):PKUI.csort=="az"?A.player.localeCompare(B.player)||dk(A).localeCompare(dk(B)):dk(A).localeCompare(dk(B))});
  const all=e.m.length+e.c.length,o=entOwn(e),shown=ids.slice(0,PKUI.page*60);
  const back=isP?"pokemon":"trainers";
  return `<header class="hero band pk-hero"><div class="wrap"><a class="btn sm pk-back" href="#${back}">← All ${isP?"Pokémon":"trainers"}</a><h1 style="margin-top:12px">${isP?`<small class="pk-dex">#${String(e.dex).padStart(4,"0")}</small> `:""}${esc(e.name)}</h1><p>${isP?`Gen ${genOf(e.dex)}`:esc(e.reg||"")}${isP||e.reg?" · ":""}${e.m.length} card${e.m.length==1?"":"s"} named for ${isP?"this Pokémon":"them"} · ${e.c.length} cameo${e.c.length==1?"":"s"} in the artwork</p>${pkAbout(e)}${statHTML([["Cards",all],["Owned",`${o} <small>of ${all}</small>`],["Complete",all?Math.round(o/all*100)+"%":"—"]])}</div></header>
- <div class="bar band"><div class="wrap"><div class="ctl"><div class="seg" role="group" aria-label="Card type">${[["all","All"],["main","Named"],["cameo","Cameos"]].map(([k,t])=>`<button data-pkf="kind" data-v="${k}" aria-pressed="${PKUI.kind==k}">${t}</button>`).join("")}</div><div class="seg" role="group" aria-label="Owned filter">${[["all","All"],["own","Owned"],["miss","Missing"]].map(([k,t])=>`<button data-pkf="ownf" data-v="${k}" aria-pressed="${PKUI.ownf==k}">${t}</button>`).join("")}</div>${forms.length?`<select id="pkform" aria-label="Form"><option value="all">All forms</option><option value="std"${PKUI.form=="std"?" selected":""}>Standard</option>${forms.map(f=>`<option${PKUI.form==f?" selected":""}>${esc(f)}</option>`).join("")}</select>`:""}<select id="pklang" aria-label="Language"><option value="all">All languages</option><option value="en"${PKUI.lang=="en"?" selected":""}>English</option><option value="other"${PKUI.lang=="other"?" selected":""}>Japanese / Chinese</option></select><select id="pkcsort" aria-label="Sort"><option value="old"${PKUI.csort=="old"?" selected":""}>Oldest first</option><option value="new"${PKUI.csort=="new"?" selected":""}>Newest first</option><option value="az"${PKUI.csort=="az"?" selected":""}>Card name</option></select></div><p class="st" style="margin:6px 0 0">${ids.length} shown</p></div></div>
- <main class="band"><div class="wrap"><div class="pk-grid">${shown.map(([id,cm])=>{const c=PKBY[id],n=nOwn(id);return `<article class="pk-card${n?" own":""}"><button class="pk-open" data-open="${esc(id)}" aria-label="Open ${esc(c.player)}, ${esc(c.setLabel)} #${esc(c.num)}">${pkThumb(c)}${cm?`<span class="pk-badge">Cameo</span>`:""}${c.l!="en"?`<span class="pk-badge lang">${c.l=="ja"?"JP":c.l=="zh"?"CN":"Other"}</span>`:""}</button><div class="pk-ct"><b>${esc(c.player)}</b><span>${esc(c.setLabel)} · #${esc(c.num)}</span><span class="st">${esc((c.sdate||"").slice(0,4))}</span></div><div class="pk-ca">${n?`<span class="btn on sm" style="pointer-events:none">✓ ${n}</span>`:`<button class="btn sm" data-quick="${esc(id)}">+ Owned</button>`}<button class="btn sm cartq${inCart(id,"base")?" on":""}" data-cart="${esc(id)}" data-ck="base" aria-label="Add to cart: ${esc(c.player)}">${CARTICO}</button></div></article>`}).join("")||`<p>No cards match these filters.</p>`}</div>${ids.length>shown.length?`<p style="text-align:center;margin-top:18px"><button class="btn" data-pkmore="1">Show more (${ids.length-shown.length} left)</button></p>`:""}</div></main>`}
+ <div class="bar band"><div class="wrap"><div class="ctl"><div class="seg" role="group" aria-label="Card type">${[["all","All"],["main","Named"],["cameo","Cameos"]].map(([k,t])=>`<button data-pkf="kind" data-v="${k}" aria-pressed="${PKUI.kind==k}">${t}</button>`).join("")}</div><div class="seg" role="group" aria-label="Owned filter">${[["all","All"],["own","Owned"],["miss","Missing"]].map(([k,t])=>`<button data-pkf="ownf" data-v="${k}" aria-pressed="${PKUI.ownf==k}">${t}</button>`).join("")}</div>${forms.length?`<select id="pkform" aria-label="Form"><option value="all">All forms</option><option value="std"${PKUI.form=="std"?" selected":""}>Standard</option>${forms.map(f=>`<option${PKUI.form==f?" selected":""}>${esc(f)}</option>`).join("")}</select>`:""}<select id="pklang" aria-label="Language"><option value="all">All languages</option><option value="en"${PKUI.lang=="en"?" selected":""}>English</option><option value="other"${PKUI.lang=="other"?" selected":""}>Japanese / Chinese</option><option value="excl"${PKUI.lang=="excl"?" selected":""}>JP / CN exclusives only</option></select><select id="pkcsort" aria-label="Sort"><option value="old"${PKUI.csort=="old"?" selected":""}>Oldest first</option><option value="new"${PKUI.csort=="new"?" selected":""}>Newest first</option><option value="az"${PKUI.csort=="az"?" selected":""}>Card name</option></select></div><p class="st" style="margin:6px 0 0">${ids.length} shown</p></div></div>
+ <main class="band"><div class="wrap"><div class="pk-grid">${shown.map(([id,cm])=>pkTile(id,cm)).join("")||`<p>No cards match these filters.</p>`}</div>${ids.length>shown.length?`<p style="text-align:center;margin-top:18px"><button class="btn" data-pkmore="1">Show more (${ids.length-shown.length} left)</button></p>`:""}</div></main>`}
 document.addEventListener("input",e=>{if(e.target.id=="pkq"){PKUI.q=e.target.value;clearTimeout(pkIndex._t);pkIndex._t=setTimeout(()=>{const pos=e.target.selectionStart;render();const q=$("pkq");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},180)}});
 document.addEventListener("change",e=>{const t=e.target;const m={pkgen:"gen",pkreg:"reg",pksort:"sort",pktsort:"tsort",pkform:"form",pklang:"lang",pkcsort:"csort"};if(m[t.id]){PKUI[m[t.id]]=t.value;PKUI.page=1;render()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pkf]");if(b){PKUI[b.dataset.pkf]=b.dataset.v;PKUI.page=1;render();return}if(e.target.closest("[data-pkmore]")){PKUI.page++;const y=scrollY;render();scrollTo(0,y)}});
@@ -983,6 +1039,284 @@ document.addEventListener("click",e=>{const t=e.target;
 document.addEventListener("click",e=>{if(e.target.id=="xclose2")$("dlg").close()});
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset.cf)return;const li=t.closest("[data-ck]");if(!li)return;const [id,k]=li.dataset.ck.split("|");const x=CART.items.find(x=>x.id==id&&x.k==k)||CART.later.find(x=>x.id==id&&x.k==k);if(!x)return;
  if(t.dataset.cf=="q")x.q=+t.value||1;else{const v=parseFloat(String(t.value).replace(/[$,\s]/g,""));x.p=isFinite(v)&&v>=0?Math.round(v*100)/100:null}saveCart();if(VIEW=="cart"){const y=scrollY;render();scrollTo(0,y)}});
+
+// ===== tools.js: exclusives, add-to-binder, multi-select, assistant =====
+const isExcl=c=>!!(c&&c.pk&&c.id.startsWith("pk-j-"));
+const langBadge=c=>!c||c.l=="en"?"":`<span class="pk-badge lang${isExcl(c)?" ex":""}">${c.l=="ja"?"JP":c.l=="zh"?"CN":"Other"}${isExcl(c)?" exclusive":""}</span>`;
+const BINDICO=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="15" height="18" rx="2"/><path d="M8 3v18M12 9h4M12 13h4"/></svg>`;
+const pkCa=id=>{const c=BYID[id];return `<button class="btn sm tobind" data-tobind="${esc(id)}" aria-label="Add to binder: ${esc(c?c.player:"")}" title="Add to binder">${BINDICO}</button>`};
+function pkTile(id,cm){const c=PKBY[id],n=nOwn(id);return `<article class="pk-card${n?" own":""}"><button class="pk-open" data-open="${esc(id)}" aria-label="Open ${esc(c.player)}, ${esc(c.setLabel)} #${esc(c.num)}">${pkThumb(c)}${cm?`<span class="pk-badge">Cameo</span>`:""}${langBadge(c)}</button><div class="pk-ct"><b>${esc(c.player)}</b><span>${esc(c.setLabel)} · #${esc(c.num)}</span><span class="st">${esc((c.sdate||"").slice(0,4))}</span></div><div class="pk-ca">${n?`<span class="btn on sm" style="pointer-events:none">✓ ${n}</span>`:`<button class="btn sm" data-quick="${esc(id)}">+ Owned</button>`}<button class="btn sm cartq${inCart(id,"base")?" on":""}" data-cart="${esc(id)}" data-ck="base" aria-label="Add to cart: ${esc(c.player)}">${CARTICO}</button>${pkCa(id)}</div></article>`}
+
+// ---------- exclusives browse page
+const EXUI={q:"",lang:"all",set:"all",ownf:"all",sort:"old",page:1};
+function pkExcl(){const all=Object.values(PKBY).filter(isExcl);const q=EXUI.q.trim().toLowerCase();
+ const sets=[...new Set(all.map(c=>c.setLabel))].sort();
+ let L=all.filter(c=>(EXUI.lang=="all"||c.l==EXUI.lang)&&(EXUI.set=="all"||c.setLabel==EXUI.set)&&(EXUI.ownf=="all"||owned(c.id)==(EXUI.ownf=="own"))&&(!q||(c.player+" "+c.setLabel+" "+c.num+" "+(c.artist||"")).toLowerCase().includes(q)));
+ const dk=c=>(c.sdate||"9999")+c.setLabel+String(c.num).padStart(5,"0");
+ L.sort((a,b)=>EXUI.sort=="new"?dk(b).localeCompare(dk(a)):EXUI.sort=="az"?a.player.localeCompare(b.player)||dk(a).localeCompare(dk(b)):EXUI.sort=="dex"?(PKDEX()[a.id]||9999)-(PKDEX()[b.id]||9999)||dk(a).localeCompare(dk(b)):dk(a).localeCompare(dk(b)));
+ const o=all.filter(c=>owned(c.id)).length,shown=L.slice(0,EXUI.page*60),nj=all.filter(c=>c.l=="ja").length;
+ return pkHead("exclusives",`<p style="margin:18px 0 0;max-width:80ch">Cards only released in Japanese or Chinese, with no English version of the same artwork. Chinese prints are listed instead of Japanese when both exist.</p>${statHTML([["Exclusives",all.length],["Japanese",nj],["Chinese",all.length-nj],["Owned",`${o} <small>of ${all.length}</small>`]])}`)+`<div class="bar band"><div class="wrap"><div class="ctl"><input type="search" id="exq" placeholder="Search a Pokémon, set or artist…" value="${esc(EXUI.q)}" aria-label="Search exclusives"><select id="exlang" aria-label="Language"><option value="all">JP + CN</option><option value="ja"${EXUI.lang=="ja"?" selected":""}>Japanese only</option><option value="zh"${EXUI.lang=="zh"?" selected":""}>Chinese only</option></select><select id="exset" aria-label="Set"><option value="all">All sets</option>${sets.map(s=>`<option${EXUI.set==s?" selected":""}>${esc(s)}</option>`).join("")}</select><div class="seg" role="group" aria-label="Owned filter">${[["all","All"],["own","Owned"],["miss","Missing"]].map(([k,t])=>`<button data-exf="${k}" aria-pressed="${EXUI.ownf==k}">${t}</button>`).join("")}</div><select id="exsort" aria-label="Sort"><option value="old">Oldest first</option><option value="new"${EXUI.sort=="new"?" selected":""}>Newest first</option><option value="dex"${EXUI.sort=="dex"?" selected":""}>Dex order</option><option value="az"${EXUI.sort=="az"?" selected":""}>Name A–Z</option></select></div><p class="st" style="margin:6px 0 0">${L.length} shown</p></div></div>
+ <main class="band"><div class="wrap"><div class="pk-grid">${shown.map(c=>pkTile(c.id,0)).join("")||`<p>No exclusives match.</p>`}</div>${L.length>shown.length?`<p style="text-align:center;margin-top:18px"><button class="btn" data-exmore="1">Show more (${L.length-shown.length} left)</button></p>`:""}</div></main>`}
+let _pkdex=null;function PKDEX(){if(_pkdex)return _pkdex;_pkdex={};PKENT.pk.forEach(e=>{e.m.forEach(id=>{if(!(id in _pkdex))_pkdex[id]=e.dex});e.c.forEach(id=>{if(!(id in _pkdex))_pkdex[id]=e.dex})});return _pkdex}
+document.addEventListener("input",e=>{if(e.target.id=="exq"){EXUI.q=e.target.value;EXUI.page=1;clearTimeout(pkExcl._t);pkExcl._t=setTimeout(()=>{const pos=e.target.selectionStart;render();const q=$("exq");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},200)}});
+document.addEventListener("change",e=>{const m={exlang:"lang",exset:"set",exsort:"sort"};if(m[e.target.id]){EXUI[m[e.target.id]]=e.target.value;EXUI.page=1;render()}});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-exf]");if(f){EXUI.ownf=f.dataset.exf;EXUI.page=1;render();return}if(e.target.closest("[data-exmore]")){EXUI.page++;const y=scrollY;render();scrollTo(0,y)}});
+
+// ---------- small helpers
+function findBinder(name){if(!name)return null;const s=String(name).trim().toLowerCase();if(/^(this|current|the current|this one)( binder)?$/.test(s))return curB()||null;return BD.binders.find(b=>b.name.toLowerCase()==s)||BD.binders.find(b=>b.name.toLowerCase().includes(s))||BD.binders.find(b=>s.includes(b.name.toLowerCase()))||null}
+function newBinder(name,cv){const b={id:bid(),name:S80(name,40)||"Binder",cv:Number.isInteger(cv)&&cv>=0&&cv<BCOVERS.length?cv:BD.binders.length%BCOVERS.length,pages:[blankPage()]};BD.binders.push(b);return b}
+function snap(){return {bd:JSON.stringify(BD),own:JSON.stringify(OWN),cart:JSON.stringify(CART)}}
+function restore(s){BD=cleanBD(JSON.parse(s.bd));saveBD();OWN=clean(JSON.parse(s.own));persist();CART=cleanCart(JSON.parse(s.cart));saveCart();cartBadge();if(!$("dlg").open)render()}
+function toastX(msg,btns){const t=$("toast");t.className="toast";t.hidden=false;t.innerHTML=`<span>${esc(msg)}</span>`+btns.map((b,i)=>`<button data-tx="${i}">${esc(b[0])}</button>`).join("");clearTimeout(t._t);t._t=setTimeout(()=>{t.hidden=true},8000);t.querySelectorAll("[data-tx]").forEach(el=>el.onclick=()=>{btns[+el.dataset.tx][1]();t.hidden=true})}
+// place ids into binder b. start={p,s} (0-based). exact: put first id exactly at start (replacing). returns {placed, first, last, added}
+function placeIds(b,ids,start,opt={}){let p=start?start.p:0,s=start?start.s:0,placed=0,added=0,first=null,last=null;const grow=opt.grow!==false;
+ const put=(id)=>{b.pages[p].s[s]={c:id};placed++;if(!first)first={p,s};last={p,s}};
+ const step=()=>{s++;if(s>=16){s=0;p++}};
+ let i=0;if(opt.exact&&ids.length&&b.pages[p]){put(ids[0]);i=1;step()}
+ for(;i<ids.length;i++){while(true){if(p>=b.pages.length){if(!grow||b.pages.length>=100)return {placed,first,last,added};b.pages.push(blankPage());added++}if(!b.pages[p].s[s])break;step()}put(ids[i]);step()}
+ return {placed,first,last,added}}
+const posTxt=x=>x?`page ${x.p+1}, pocket ${x.s+1}`:"";
+
+// ---------- add-to-binder picker
+let BPK=null;
+function openBinderPick(ids){ids=[...new Set(ids)].filter(id=>BYID[id]);if(!ids.length){toast("Those cards aren't loaded yet. Try again in a moment.");return}
+ const b=BD.binders.find(x=>x.id==UI.lastB)||BD.binders[0];BPK={ids,b:b?b.id:"",pg:0,sel:null,nm:""};if(b)BPK.pg=firstEmptyPage(b);drawBP();const d=$("dlg");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
+function firstEmptyPage(b){const i=b.pages.findIndex(p=>p.s.some(x=>!x));return i<0?b.pages.length-1:i}
+function drawBP(){const n=BPK.ids.length,b=BD.binders.find(x=>x.id==BPK.b),c0=BYID[BPK.ids[0]];
+ let L=`<h2>Add ${n==1?"to a binder":n+" cards to a binder"}</h2>`;
+ L+=n==1?`<div class="bp-card"><div class="bp-th">${cardFace(c0)}</div><div><b>${esc(c0.player)}</b><br><span class="st">${esc(c0.setLabel)} · #${esc(c0.num)}</span></div></div>`:`<div class="bp-many">${BPK.ids.slice(0,8).map(id=>`<div class="bp-th">${cardFace(BYID[id])}</div>`).join("")}${n>8?`<span class="st">+${n-8} more</span>`:""}</div>`;
+ L+=`<div class="ctl bp-ctl"><label>Binder<select id="bpB">${BD.binders.map(x=>`<option value="${x.id}"${x.id==BPK.b?" selected":""}>${esc(x.name)}</option>`).join("")}<option value="__new"${!b?" selected":""}>+ New binder…</option></select></label>${!b?`<label>Name<input id="bpN" maxlength="40" placeholder="e.g. Pikachu PC" value="${esc(BPK.nm)}"></label><button class="btn pri" data-bpa="mk">Create binder</button>`:""}</div>`;
+ let R="";
+ if(b){const pg=Math.min(BPK.pg,b.pages.length-1);BPK.pg=pg;const page=b.pages[pg],empty=b.pages.reduce((a,p)=>a+p.s.filter(x=>!x).length,0);
+  R=`<div class="bp-nav"><button class="btn sm" data-bpa="prev"${pg==0?" disabled":""} aria-label="Previous page">‹</button><span>Page ${pg+1} of ${b.pages.length}</span><button class="btn sm" data-bpa="next"${pg>=b.pages.length-1?" disabled":""} aria-label="Next page">›</button><button class="btn sm" data-bpa="addpg">+ Page</button><span class="st">${empty} empty</span></div>
+  <div class="bp-grid" role="group" aria-label="Page ${pg+1} pockets">${page.s.map((x,si)=>{const c=x&&x.c?BYID[x.c]:null;const sel=BPK.sel==si;return `<button class="bp-pk${x?" full":""}${sel?" sel":""}" data-bps="${si}" aria-pressed="${sel}" aria-label="Pocket ${si+1}${c?": "+esc(c.player):x&&x.t?": note":": empty"}">${c?cardFace(c):x&&x.t?`<span class="bp-note">${esc(x.t)}</span>`:`<span class="bp-n">${si+1}</span>`}</button>`}).join("")}</div>`;
+  L+=`<p class="st bp-msg">${BPK.sel==null?"Tap a pocket to choose where it goes, or use the button below.":n==1?(page.s[BPK.sel]?"That pocket is full: the card there will be replaced.":"Pocket "+(BPK.sel+1)+" on page "+(pg+1)+" chosen."):"Cards will fill the empty pockets starting at page "+(pg+1)+", pocket "+(BPK.sel+1)+"."}</p>
+  <div class="acts bd-acts">${n==1?`<button class="btn${BPK.sel==null?" pri":""}" data-bpa="next1">Next empty pocket</button><button class="btn${BPK.sel!=null?" pri":""}" data-bpa="here"${BPK.sel==null?" disabled":""}>Put in pocket ${BPK.sel==null?"":BPK.sel+1}</button>`:`<button class="btn${BPK.sel==null?" pri":""}" data-bpa="fill">Fill next empty pockets</button><button class="btn${BPK.sel!=null?" pri":""}" data-bpa="fillhere"${BPK.sel==null?" disabled":""}>Fill from pocket ${BPK.sel==null?"":BPK.sel+1}</button>`}</div><p class="st" style="margin:4px 0 0">New pages are added automatically if the binder runs out of room.</p>`}
+ $("dlg").innerHTML=`<div class="addw bd-dlg bp-dlg"><button class="x" id="xclose" aria-label="Close">×</button><div class="bp-wrap"><div class="bp-l">${L}</div>${R?`<div class="bp-r">${R}</div>`:""}</div></div>`}
+function bpPlace(mode){const b=BD.binders.find(x=>x.id==BPK.b);if(!b)return;const s0=snap();let r;
+ if(mode=="here")r=placeIds(b,BPK.ids,{p:BPK.pg,s:BPK.sel},{exact:true});
+ else if(mode=="fillhere")r=placeIds(b,BPK.ids,{p:BPK.pg,s:BPK.sel});
+ else r=placeIds(b,BPK.ids,{p:0,s:0});
+ saveBD();UI.lastB=b.id;saveLocal();$("dlg").close();const n=BPK.ids.length;
+ if(SEL.size&&n>1){SEL.clear();selUpd()}
+ toastX(r.placed==1?`Added to ${b.name}: ${posTxt(r.first)}`:`Added ${r.placed} card${r.placed==1?"":"s"} to ${b.name} (${posTxt(r.first)} → ${posTxt(r.last)})${r.added?` · ${r.added} new page${r.added==1?"":"s"}`:""}${r.placed<n?` · ${n-r.placed} didn't fit (100-page limit)`:""}`,[["Open binder",()=>{BUI.pg[b.id]=r.first?r.first.p:0;location.hash="#bk-"+b.id}],["Undo",()=>restore(s0)]]);
+ if(!$("dlg").open&&VIEW=="binders")render()}
+document.addEventListener("click",e=>{const t=e.target;
+ const tb=t.closest("[data-tobind]");if(tb){e.preventDefault();openBinderPick([tb.dataset.tobind]);return}
+ if(!BPK||!$("dlg").querySelector(".bp-dlg"))return;
+ const ps=t.closest("[data-bps]");if(ps){const i=+ps.dataset.bps;BPK.sel=BPK.sel==i?null:i;drawBP();return}
+ const a=t.closest("[data-bpa]");if(!a)return;const k=a.dataset.bpa,b=BD.binders.find(x=>x.id==BPK.b);
+ if(k=="mk"){const nm=($("bpN")?.value||"").trim();if(!nm){$("bpN")?.focus();return}const nb=newBinder(nm);saveBD();BPK.b=nb.id;BPK.pg=0;BPK.sel=null;drawBP();return}
+ if(k=="prev"){BPK.pg--;BPK.sel=null;drawBP();return}if(k=="next"){BPK.pg++;BPK.sel=null;drawBP();return}
+ if(k=="addpg"&&b){if(b.pages.length<100){b.pages.push(blankPage());saveBD();BPK.pg=b.pages.length-1;BPK.sel=null}drawBP();return}
+ if(k=="next1"||k=="fill")return bpPlace("next");if(k=="here")return bpPlace("here");if(k=="fillhere")return bpPlace("fillhere")});
+document.addEventListener("change",e=>{if(e.target.id=="bpB"&&BPK){BPK.b=e.target.value=="__new"?"":e.target.value;const b=BD.binders.find(x=>x.id==BPK.b);BPK.pg=b?firstEmptyPage(b):0;BPK.sel=null;drawBP();if(!b)$("bpN")?.focus()}});
+document.addEventListener("input",e=>{if(e.target.id=="bpN"&&BPK)BPK.nm=e.target.value});
+
+// ---------- multi-select
+let SELM=false;const SEL=new Set();
+const tileId=a=>a.querySelector("[data-open]")?.dataset.open;
+function selUpd(){document.body.classList.toggle("selm",SELM);const tiles=[...$("app").querySelectorAll("article.card,article.pk-card")];tiles.forEach(a=>{const id=tileId(a);a.classList.toggle("sel",SEL.has(id));if(SELM)a.setAttribute("aria-selected",SEL.has(id));else a.removeAttribute("aria-selected")});
+ const bar=$("selbar");if(!bar)return;const has=tiles.length>0;bar.hidden=!(has||SELM||SEL.size);
+ bar.innerHTML=SELM||SEL.size?`<b>${SEL.size} selected</b><button class="btn sm" data-sel="all">Select all shown</button><button class="btn sm pri" data-sel="bind"${SEL.size?"":" disabled"}>${BINDICO} Add to binder</button><button class="btn sm" data-sel="own"${SEL.size?"":" disabled"}>Mark owned</button><button class="btn sm" data-sel="cart"${SEL.size?"":" disabled"}>Add to cart</button><button class="btn sm" data-sel="clear"${SEL.size?"":" disabled"}>Clear</button><button class="btn sm" data-sel="done">Done</button>`:`<button class="btn sm" data-sel="start">☑ Select cards</button>`}
+new MutationObserver(()=>{cancelAnimationFrame(selUpd._r);selUpd._r=requestAnimationFrame(selUpd)}).observe($("app"),{childList:true});
+document.addEventListener("click",e=>{if(!SELM)return;const a=e.target.closest("#app article.card,#app article.pk-card");if(!a)return;const id=tileId(a);if(!id)return;e.preventDefault();e.stopPropagation();SEL.has(id)?SEL.delete(id):SEL.add(id);selUpd()},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sel]");if(!b)return;const k=b.dataset.sel;
+ if(k=="start"){SELM=true;selUpd();return}
+ if(k=="done"){SELM=false;SEL.clear();selUpd();return}
+ if(k=="clear"){SEL.clear();selUpd();return}
+ if(k=="all"){SELM=true;$("app").querySelectorAll("article.card,article.pk-card").forEach(a=>{const id=tileId(a);if(id)SEL.add(id)});selUpd();return}
+ const ids=[...SEL];if(!ids.length)return;
+ if(k=="bind"){openBinderPick(ids);return}
+ if(k=="own"){const s0=snap();let n=0;ids.forEach(id=>{if(!owned(id)&&BYID[id]){addCopy(id,"base");n++}});persist();refresh();toastX(`Marked ${n} card${n==1?"":"s"} as owned (Base copy)`,[["Undo",()=>restore(s0)]]);return}
+ if(k=="cart"){const s0=snap();const n=bulkCart(ids);toastX(`Added ${n} card${n==1?"":"s"} to your cart`,[["Undo",()=>restore(s0)]]);refresh();return}});
+function bulkCart(ids,remove){let n=0;const t=new Date().toISOString().slice(0,10);ids.forEach(id=>{const c=BYID[id];if(!c)return;if(remove){if(inCart(id,"base")){CART.items=CART.items.filter(x=>!(x.id==id&&x.k=="base"));n++}return}if(!inCart(id,"base")&&CART.items.length<300){CART.later=CART.later.filter(x=>!(x.id==id&&x.k=="base"));CART.items.unshift({id,k:"base",q:1,p:defPrice(c,"base"),t});n++}});saveCart();cartBadge();return n}
+
+// ---------- card queries (shared by the assistant and typed commands)
+function entFind(kind,name){if(name==null||name==="")return null;const L=kind=="pk"?PKENT.pk:PKENT.tr;const s=String(name).trim().toLowerCase().replace(/^#/,"");if(kind=="pk"&&/^\d+$/.test(s))return L.find(e=>e.dex==+s)||null;const n=x=>x.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"");const t=n(s);return L.find(e=>n(e.name)==t)||L.find(e=>n(e.name)==t.replace(/s$/,""))||L.find(e=>n(e.name).startsWith(t))||null}
+const yr=c=>{const m=String(c.sdate||c.year||c.setLabel||"").match(/(19|20)\d\d/);return m?+m[0]:null};
+const numv=x=>{const m=String(x).match(/\d+/);return m?+m[0]:99999};
+function cardKey(by){const dk=c=>(c.sdate||String(yr(c)||9999))+"|"+c.setLabel+"|"+String(numv(c.num)).padStart(6,"0");
+ return by=="name"?(a,b)=>a.player.localeCompare(b.player)||dk(a).localeCompare(dk(b)):by=="dex"?(a,b)=>(PKDEX()[a.id]||99999)-(PKDEX()[b.id]||99999)||dk(a).localeCompare(dk(b)):by=="number"?(a,b)=>numv(a.num)-numv(b.num)||dk(a).localeCompare(dk(b)):by=="owned"?(a,b)=>owned(b.id)-owned(a.id)||dk(a).localeCompare(dk(b)):(a,b)=>dk(a).localeCompare(dk(b))}
+function runQuery(q){q=q||{};if(Array.isArray(q.ids))return q.ids.filter(id=>BYID[id]);
+ let pool=null;const kind=q.kind||"any";
+ const fromEnt=e=>kind=="named"?e.m:kind=="cameo"?e.c:[...e.m,...e.c];
+ const many=v=>Array.isArray(v)?v:v!=null&&v!==""?[v]:[];
+ const pn=many(q.pokemon),tn=many(q.trainer);
+ if(pn.length||tn.length){const s=new Set();pn.forEach(n=>{const e=entFind("pk",n);if(e)fromEnt(e).forEach(id=>s.add(id))});tn.forEach(n=>{const e=entFind("tr",n);if(e)fromEnt(e).forEach(id=>s.add(id))});pool=[...s].map(id=>BYID[id]).filter(Boolean)}
+ else if(q.gen){const g=+q.gen,s=new Set();PKENT.pk.filter(e=>genOf(e.dex)==g).forEach(e=>fromEnt(e).forEach(id=>s.add(id)));pool=[...s].map(id=>BYID[id]).filter(Boolean)}
+ else if(q.binder){const b=findBinder(q.binder);pool=b?[...new Set(b.pages.flatMap(p=>p.s).filter(x=>x&&x.c).map(x=>x.c))].map(id=>BYID[id]).filter(Boolean):[]}
+ else if(q.selected){pool=[...SEL].map(id=>BYID[id]).filter(Boolean)}
+ else{const col=q.collection?String(q.collection).toLowerCase():"";const pkOnly=col=="pokemon"||q.lang||q.exclusive||q.artist||q.form;
+  if(col&&col!="pokemon"){const k=Object.keys(COLS).find(k=>k==col||COLS[k].name.toLowerCase()==col||COLS[k].name.toLowerCase().includes(col));pool=k?CARDS.filter(c=>inCol(c,k)):[]}
+  else pool=(pkOnly?[]:CARDS.slice()).concat(Object.values(PKBY))}
+ if(q.binder&&(pn.length||tn.length||q.gen)){const b=findBinder(q.binder);const ins=new Set(b?b.pages.flatMap(p=>p.s).filter(x=>x&&x.c).map(x=>x.c):[]);pool=pool.filter(c=>ins.has(c.id))}
+ const L=q.lang?String(q.lang).toLowerCase():"";
+ if(L=="exclusive"||q.exclusive)pool=pool.filter(isExcl);else if(L=="en"||L=="english")pool=pool.filter(c=>!c.pk||c.l=="en");else if(L=="ja"||L=="japanese")pool=pool.filter(c=>c.l=="ja");else if(L=="zh"||L=="chinese")pool=pool.filter(c=>c.l=="zh");else if(L=="nonen"||L=="asian")pool=pool.filter(c=>c.pk&&c.l!="en");
+ if(q._lang)pool=pool.filter(c=>c.l==q._lang);
+ if(q.text){const toks=String(q.text).toLowerCase().split(/\s+/).filter(Boolean);pool=pool.filter(c=>{const h=(c.player+" "+c.setLabel+" "+c.num+" #"+c.num+" "+(c.tier||"")+" "+(c.desc||"")+" "+(c.team||"")).toLowerCase();return toks.every(t=>h.includes(t))})}
+ if(q.set){const s=String(q.set).toLowerCase();pool=pool.filter(c=>c.setLabel.toLowerCase().includes(s))}
+ if(q.artist){const s=String(q.artist).toLowerCase();pool=pool.filter(c=>(c.artist||"").toLowerCase().includes(s))}
+ if(q.form){const s=String(q.form).toLowerCase();pool=pool.filter(c=>(c.fm||"").toLowerCase().includes(s))}
+ if(q.rarity){const s=String(q.rarity).toLowerCase();pool=pool.filter(c=>(c.tier||"").toLowerCase().includes(s))}
+ if(q.player){const s=String(q.player).toLowerCase();pool=pool.filter(c=>c.player.toLowerCase().includes(s))}
+ if(q.yearFrom)pool=pool.filter(c=>(yr(c)||0)>=+q.yearFrom);if(q.yearTo)pool=pool.filter(c=>(yr(c)||9999)<=+q.yearTo);
+ if(q.owned===true)pool=pool.filter(c=>owned(c.id));else if(q.owned===false)pool=pool.filter(c=>!owned(c.id));
+ if(q.inCart===true)pool=pool.filter(c=>inCartAny(c.id));
+ if(q.hasImage)pool=pool.filter(c=>faceArt(c).ph);
+ const by=q.sort||"date";pool.sort(cardKey(by=="old"||by=="set"?"date":by=="new"?"date":by));if(by=="new"||q.desc)pool.reverse();
+ let ids=[...new Set(pool.map(c=>c.id))];if(q.limit)ids=ids.slice(0,Math.max(1,Math.min(+q.limit||0,2000)));return ids}
+
+// ---------- plan executor
+function sortBinder(b,by,o={}){const all=b.pages.flatMap(p=>p.s);const cards=all.filter(x=>x&&x.c&&BYID[x.c]);const unk=all.filter(x=>x&&x.c&&!BYID[x.c]);
+ const cmp=cardKey(by||"date");if(by!="keep")cards.sort((a,c)=>{if(o.ownedFirst){const d=owned(c.c)-owned(a.c);if(d)return d}return cmp(BYID[a.c],BYID[c.c])});if(o.desc)cards.reverse();
+ const list=cards.concat(unk);
+ if(o.compact===false){let i=0;b.pages.forEach(p=>p.s.forEach((x,si)=>{if(x&&x.c)p.s[si]=list[i++]}))}
+ else{const notes=[];b.pages.forEach((p,pi)=>p.s.forEach((x,si)=>{if(x&&x.t)notes.push([pi,si,x])}));b.pages.forEach(p=>p.s=Array(16).fill(null));notes.forEach(([pi,si,x])=>b.pages[pi].s[si]=x);let p=0,s=0;for(const x of list){while(b.pages[p]&&b.pages[p].s[s]){s++;if(s>=16){s=0;p++}}if(!b.pages[p])b.pages.push(blankPage());b.pages[p].s[s]=x;s++;if(s>=16){s=0;p++}}
+  while(b.pages.length>1&&b.pages[b.pages.length-1].s.every(x=>!x))b.pages.pop()}
+ return cards.length}
+const DESTR=new Set(["delete_binder","clear_binder"]);
+function isDestructive(plan){return (plan.actions||[]).some(a=>DESTR.has(a.type)||(a.type=="remove"&&(a.all||!a.query))||(a.type=="own"&&a.owned===false))}
+async function execPlan(plan){await pkLoad().catch(()=>{});const out=[],extra=[];let changed=false,nav=null;
+ const gb=(n,make)=>{let b=findBinder(n);if(!b&&make&&n&&!/^(this|current)/i.test(n)){b=newBinder(n);out.push(`Made a new binder “${b.name}”.`);changed=true}return b};
+ for(const a of (plan.actions||[]).slice(0,20)){try{switch(a.type){
+  case"create_binder":{const ex=findBinder(a.name);if(ex&&ex.name.toLowerCase()==String(a.name||"").toLowerCase()){out.push(`“${ex.name}” already exists.`);break}const b=newBinder(a.name,a.cover);changed=true;out.push(`Made a new binder “${b.name}”.`);break}
+  case"add":{const b=gb(a.binder||(curB()&&curB().name)||"New binder",true);if(!b){out.push("I couldn't find that binder.");break}let ids=runQuery(a.query);if(a.skipExisting!==false){const ins=new Set(b.pages.flatMap(p=>p.s).filter(x=>x&&x.c).map(x=>x.c));const before=ids.length;ids=ids.filter(id=>!ins.has(id));if(before>ids.length)extra.push(`${before-ids.length} already in ${b.name}, skipped`)}
+   if(!ids.length){out.push(`No matching cards to add to ${b.name}.`);break}const st=a.start&&a.start.page?{p:Math.max(0,(+a.start.page||1)-1),s:Math.max(0,Math.min(15,(+a.start.slot||1)-1))}:{p:0,s:0};while(b.pages.length<=st.p&&b.pages.length<100)b.pages.push(blankPage());const r=placeIds(b,ids,st);changed=true;out.push(`Added ${r.placed} card${r.placed==1?"":"s"} to ${b.name}${r.first?` (${posTxt(r.first)} → ${posTxt(r.last)})`:""}${r.added?`, adding ${r.added} page${r.added==1?"":"s"}`:""}.`);if(r.placed<ids.length)out.push(`${ids.length-r.placed} didn't fit (binders max out at 100 pages).`);nav=nav||{b,p:r.first?r.first.p:0};break}
+  case"sort":{const b=gb(a.binder);if(!b){out.push("I couldn't find that binder.");break}const n=sortBinder(b,a.by,{desc:!!a.desc,ownedFirst:!!a.ownedFirst,compact:a.compact!==false});changed=true;out.push(`Sorted ${n} cards in ${b.name} by ${a.by||"date"}${a.desc?" (reversed)":""}${a.ownedFirst?", owned first":""}.`);nav=nav||{b,p:0};break}
+  case"remove":case"clear_binder":{const b=gb(a.binder);if(!b){out.push("I couldn't find that binder.");break}let n=0;
+   if(a.type=="clear_binder"||a.all){b.pages.forEach(p=>p.s.forEach((x,i)=>{if(x){p.s[i]=null;n++}}))}
+   else if(Array.isArray(a.pages)&&a.pages.length&&!a.query){a.pages.forEach(pg=>{const p=b.pages[(+pg||0)-1];if(p)p.s.forEach((x,i)=>{if(x){p.s[i]=null;n++}})})}
+   else if(a.slots){a.slots.forEach(o=>{const p=b.pages[(+o.page||0)-1];const i=(+o.slot||0)-1;if(p&&p.s[i]){p.s[i]=null;n++}})}
+   else{const ids=new Set(runQuery(a.query));b.pages.forEach(p=>p.s.forEach((x,i)=>{if(x&&x.c&&ids.has(x.c)){p.s[i]=null;n++}}))}
+   if(a.compact)sortBinder(b,"keep",{compact:true});changed=true;out.push(`Removed ${n} pocket${n==1?"":"s"} from ${b.name}.`);break}
+  case"move":{const b=gb(a.binder);if(!b){out.push("I couldn't find that binder.");break}const f=a.from||{},t=a.to||{};const fp=(+f.page||1)-1,fs=(+f.slot||1)-1,tp=(+t.page||1)-1,ts=(+t.slot||1)-1;while(b.pages.length<=tp&&b.pages.length<100)b.pages.push(blankPage());if(!b.pages[fp]||!b.pages[tp]||fs<0||fs>15||ts<0||ts>15){out.push("Those pockets don't exist.");break}const A=b.pages[fp].s[fs];b.pages[fp].s[fs]=b.pages[tp].s[ts];b.pages[tp].s[ts]=A;changed=true;out.push(`Swapped page ${fp+1} pocket ${fs+1} with page ${tp+1} pocket ${ts+1} in ${b.name}.`);break}
+  case"move_page":{const b=gb(a.binder);if(!b)break;const f=(+a.from||1)-1,t=(+a.to||1)-1;if(!b.pages[f]||t<0||t>=b.pages.length){out.push("Those pages don't exist.");break}const [pg]=b.pages.splice(f,1);b.pages.splice(t,0,pg);changed=true;out.push(`Moved page ${f+1} to page ${t+1} in ${b.name}.`);break}
+  case"note":{const b=gb(a.binder);if(!b){out.push("I couldn't find that binder.");break}const p=(+a.page||1)-1,s=(+a.slot||1)-1;while(b.pages.length<=p&&b.pages.length<100)b.pages.push(blankPage());if(s<0||s>15)break;b.pages[p].s[s]={t:S80(String(a.text||""),160)||"Note",k:Number.isInteger(a.color)?Math.max(0,Math.min(NOTECOL.length-1,a.color)):0};changed=true;out.push(`Put a note on page ${p+1}, pocket ${s+1} of ${b.name}.`);break}
+  case"add_pages":{const b=gb(a.binder);if(!b)break;const n=Math.max(1,Math.min(+a.count||1,100-b.pages.length));for(let i=0;i<n;i++)b.pages.push(blankPage());changed=true;out.push(`Added ${n} page${n==1?"":"s"} to ${b.name}.`);break}
+  case"remove_empty_pages":{const b=gb(a.binder);if(!b)break;const before=b.pages.length;b.pages=b.pages.filter(p=>p.s.some(Boolean));if(!b.pages.length)b.pages.push(blankPage());changed=true;out.push(`Removed ${before-b.pages.length} empty page${before-b.pages.length==1?"":"s"} from ${b.name}.`);break}
+  case"rename_binder":{const b=gb(a.binder);if(!b)break;const old=b.name;b.name=S80(String(a.name||""),40)||b.name;if(a.cover!=null&&Number.isInteger(+a.cover))b.cv=Math.max(0,Math.min(BCOVERS.length-1,+a.cover));changed=true;out.push(`Renamed “${old}” to “${b.name}”.`);break}
+  case"delete_binder":{const b=gb(a.binder);if(!b){out.push("I couldn't find that binder.");break}BD.binders=BD.binders.filter(x=>x!==b);changed=true;out.push(`Deleted the binder “${b.name}”.`);break}
+  case"own":{const ids=runQuery(a.query);let n=0;if(a.owned===false){ids.forEach(id=>{if(OWN[id]){delete OWN[id];n++}})}else ids.forEach(id=>{if(!owned(id)){addCopy(id,"base");n++}});persist();changed=true;out.push(a.owned===false?`Unmarked ${n} card${n==1?"":"s"} (removed their copies).`:`Marked ${n} card${n==1?"":"s"} as owned (1 Base copy each).`);break}
+  case"cart":{const ids=runQuery(a.query);const n=bulkCart(ids,!!a.remove);changed=true;out.push(a.remove?`Removed ${n} from your cart.`:`Added ${n} card${n==1?"":"s"} to your cart.`);break}
+  case"list":{const ids=runQuery(a.query);extra.push({list:ids,title:a.title||""});break}
+  case"select":{const ids=runQuery(a.query);SEL.clear();ids.slice(0,2000).forEach(id=>SEL.add(id));SELM=true;selUpd();out.push(`Selected ${SEL.size} card${SEL.size==1?"":"s"}. Use the bar at the bottom to add them to a binder, mark owned or add to cart.`);break}
+  case"stats":{extra.push({stats:statsFor2(a)});break}
+  case"open":{const tg=String(a.target||"");const b=findBinder(tg);const e=entFind("pk",tg)||entFind("tr",tg);const views={home:"home",binders:"binders",cart:"cart","my collection":"mine",collection:"mine",pokemon:"pokemon",trainers:"trainers",exclusives:"exclusives"};const k=Object.keys(COLS).find(k=>COLS[k].name.toLowerCase()==tg.toLowerCase());
+   if(b){BUI.pg[b.id]=Math.max(0,(+a.page||1)-1);location.hash="#bk-"+b.id}else if(views[tg.toLowerCase()])location.hash="#"+views[tg.toLowerCase()];else if(k)location.hash="#"+k;else if(e)location.hash="#"+e.slug;else out.push(`I couldn't find “${tg}” to open.`);break}
+ }}catch(err){out.push("Something went wrong with one step.")}}
+ if(changed){saveBD();saveCart();if(!$("dlg").open)render()}
+ return {out,extra,changed,nav}}
+function statsFor2(a){const by=a.by||"set",lim=Math.max(1,Math.min(+a.limit||8,30));let groups=[];
+ if(by=="pokemon"||by=="trainer"){(by=="pokemon"?PKENT.pk:PKENT.tr).forEach(e=>{const ids=a.kind=="cameo"?e.c:a.kind=="any"?[...e.m,...e.c]:e.m;if(ids.length)groups.push({name:e.name,href:"#"+e.slug,tot:ids.length,own:ids.filter(owned).length})})}
+ else if(by=="collection"){colOrder().forEach(k=>{const cs=CARDS.filter(c=>inCol(c,k));groups.push({name:COLS[k].name,href:"#"+k,tot:cs.length,own:cs.filter(c=>owned(c.id)).length})});const pk=Object.values(PKBY);groups.push({name:"Pokémon",href:"#pokemon",tot:pk.length,own:pk.filter(c=>owned(c.id)).length})}
+ else if(by=="binder"){BD.binders.forEach(b=>{const s=bStats(b);groups.push({name:b.name,href:"#bk-"+b.id,tot:s.cards,own:s.own})})}
+ else{const m={};CARDS.concat(Object.values(PKBY)).forEach(c=>{const k=c.setLabel;(m[k]||(m[k]={name:k,tot:0,own:0})).tot++;if(owned(c.id))m[k].own++});groups=Object.values(m)}
+ const o=a.order||"most_complete";const r=g=>g.tot?g.own/g.tot:0;
+ if(o=="most_complete")groups=groups.filter(g=>g.own).sort((x,y)=>r(y)-r(x)||y.own-x.own);else if(o=="least_complete")groups=groups.filter(g=>g.tot).sort((x,y)=>r(x)-r(y)||y.tot-x.tot);else if(o=="most_missing")groups.sort((x,y)=>(y.tot-y.own)-(x.tot-x.own));else if(o=="most_owned")groups=groups.filter(g=>g.own).sort((x,y)=>y.own-x.own);else if(o=="most_cards")groups.sort((x,y)=>y.tot-x.tot);
+ return {by,order:o,rows:groups.slice(0,lim)}}
+
+// ---------- typed commands (works without AI)
+function nameQ(str){let s=String(str||"").trim().replace(/^(all|every|each|my|the)\s+/i,"").replace(/^(all|every|my|the)\s+/i,"");const q={};
+ if(/\b(selected|selection|these)\b/i.test(s)){q.selected=true;s=s.replace(/\b(the\s+)?(selected|selection|these)( cards)?\b/ig," ")}
+ if(/\bmissing\b|\bi (don'?t|do not) (own|have)\b|\bneed(ed)?\b|\bunowned\b/i.test(s)){q.owned=false;s=s.replace(/\bmissing\b|\bi (don'?t|do not) (own|have)\b|\bneed(ed)?\b|\bunowned\b/ig," ")}
+ else if(/\bowned\b|\bi (own|have)\b/i.test(s)){q.owned=true;s=s.replace(/\bowned\b|\bi (own|have)\b/ig," ")}
+ if(/\bcameos?\b/i.test(s)){q.kind="cameo";s=s.replace(/\bcameos?\b/ig," ")}
+ if(/\b(jp|cn|japanese|chinese)?\s*exclusives?\b/i.test(s)){const m=s.match(/\b(jp|cn|japanese|chinese)\s*exclusives?\b/i);q.lang="exclusive";s=s.replace(/\b(jp|cn|japanese|chinese)?\s*exclusives?\b/ig," ");if(m){q.lang2=/jp|jap/i.test(m[1])?"ja":"zh"}}
+ else if(/\b(japanese|jp)\b/i.test(s)){q.lang="ja";s=s.replace(/\b(japanese|jp)\b/ig," ")}else if(/\b(chinese|cn)\b/i.test(s)){q.lang="zh";s=s.replace(/\b(chinese|cn)\b/ig," ")}else if(/\benglish\b/i.test(s)){q.lang="en";s=s.replace(/\benglish\b/ig," ")}
+ const g=s.match(/\bgen(?:eration)?\s*(\d)\b/i);if(g){q.gen=+g[1];s=s.replace(g[0]," ")}
+ const y=s.match(/\bfrom (\d{4})(?:\s*(?:to|-)\s*(\d{4}))?/i);if(y){q.yearFrom=+y[1];if(y[2])q.yearTo=+y[2];s=s.replace(y[0]," ")}
+ const so=s.match(/\b(oldest|newest) first\b|\bby (date|set|dex|name|number)\b/i);if(so){q.sort=so[1]?(so[1].toLowerCase()=="newest"?"new":"date"):so[2].toLowerCase();s=s.replace(so[0]," ")}
+ s=s.replace(/\b(cards?|pok[eé]mon|trainers?|ones|that|which|are|is|of|with|in it|in them)\b/ig," ").replace(/\s+/g," ").trim();
+ if(s){const e=entFind("pk",s);const t=!e&&entFind("tr",s);if(e)q.pokemon=e.name;else if(t)q.trainer=t.name;else{const b=findBinder(s);if(b&&b.name.toLowerCase()==s.toLowerCase())q.binder=b.name;else q.text=s}}
+ if(q.lang2){const L=q.lang2;delete q.lang2;q._lang=L}
+ if(q.kind==null&&(q.pokemon||q.trainer))q.kind=/\bcameo/i.test(str)?"cameo":"any";
+ return q}
+function postLang(ids,q){return q&&q._lang?ids.filter(id=>BYID[id]&&BYID[id].l==q._lang):ids}
+function parseCmd(t){const s=t.trim().replace(/[.!?]+$/,"");let m;
+ if(/^(help|commands|what can you do)/i.test(s))return {help:true};
+ if(m=s.match(/^(?:make|create)\s+(?:a\s+)?(?:new\s+)?binder\s+(?:of|with|for)\s+(.+?)(?:\s+(?:called|named)\s+(.+))?$/i)){const q=nameQ(m[1]);return {actions:[{type:"add",binder:m[2]||capFirst(m[1]),query:q}]}}
+ if(m=s.match(/^(?:make|create|start)\s+(?:a\s+)?(?:new\s+)?binder(?:\s+(?:called|named))?\s+(.+)$/i))return {actions:[{type:"create_binder",name:m[1].replace(/^["“]|["”]$/g,"")}]};
+ if(m=s.match(/^(?:add|put|place)\s+(.+?)\s+(?:to|in|into|onto)\s+(?:the\s+|my\s+)?(?:binder\s+)?(.+?)(?:\s+binder)?(?:\s+(?:starting\s+)?(?:at|on)\s+page\s+(\d+)(?:,?\s*(?:pocket|slot)\s+(\d+))?)?$/i)){if(/^(my\s+)?cart$/i.test(m[2]))return {actions:[{type:"cart",query:nameQ(m[1])}]};const q=nameQ(m[1]);return {actions:[{type:"add",binder:m[2],query:q,start:m[3]?{page:+m[3],slot:+(m[4]||1)}:null}]}}
+ if(m=s.match(/^sort\s+(?:the\s+|my\s+)?(.+?)(?:\s+binder)?\s+by\s+(set|date|dex|pok[eé]dex|name|number|owned)(\s+reversed|\s+descending)?$/i))return {actions:[{type:"sort",binder:m[1],by:m[2].toLowerCase().replace("pokédex","dex").replace("pokedex","dex"),desc:!!m[3]}]};
+ if(m=s.match(/^(?:mark|set)\s+(.+?)\s+as\s+(owned|not owned|unowned)$/i))return {actions:[{type:"own",query:nameQ(m[1]),owned:/^owned$/i.test(m[2])}]};
+ if(m=s.match(/^(?:clear|empty)\s+(?:the\s+|my\s+)?(.+?)(?:\s+binder)?$/i))return {actions:[{type:"clear_binder",binder:m[1]}]};
+ if(m=s.match(/^delete\s+(?:the\s+)?binder\s+(.+)$/i)||s.match(/^delete\s+(?:the\s+)?(.+?)\s+binder$/i))return {actions:[{type:"delete_binder",binder:m[1]}]};
+ if(m=s.match(/^remove\s+(.+?)\s+from\s+(?:the\s+|my\s+)?(.+?)(?:\s+binder)?$/i)){if(/^(my\s+)?cart$/i.test(m[2]))return {actions:[{type:"cart",query:nameQ(m[1]),remove:true}]};return {actions:[{type:"remove",binder:m[2],query:nameQ(m[1])}]}}
+ if(m=s.match(/^(?:swap|move)\s+page\s+(\d+)\s+(?:pocket|slot)\s+(\d+)\s+(?:with|to)\s+page\s+(\d+)\s+(?:pocket|slot)\s+(\d+)(?:\s+in\s+(.+))?$/i))return {actions:[{type:"move",binder:m[5]||"this",from:{page:+m[1],slot:+m[2]},to:{page:+m[3],slot:+m[4]}}]};
+ if(m=s.match(/^select\s+(.+)$/i))return {actions:[{type:"select",query:nameQ(m[1])}]};
+ if(m=s.match(/^(?:open|go to|show me the)\s+(.+)$/i)&&!/cards?|missing|owned/i.test(m[1]))return {actions:[{type:"open",target:m[1].replace(/\s+binder$/i,"")}]};
+ if(/most complete|least complete|most missing|completion/i.test(s)){const by=/pok[eé]mon/i.test(s)?"pokemon":/trainer|character/i.test(s)?"trainer":/collection/i.test(s)?"collection":/binder/i.test(s)?"binder":"set";return {actions:[{type:"stats",by,order:/least/i.test(s)?"least_complete":/missing/i.test(s)?"most_missing":"most_complete"}]}}
+ if(m=s.match(/^(?:show|list|find|which|what|how many)\s+(?:me\s+)?(.+?)(?:\s+(?:do i|am i)\s+(?:have|own|missing|need))?$/i)){const raw=m[1]+(/missing|need/i.test(s)?" missing":/do i (have|own)|owned/i.test(s)?" owned":"");return {actions:[{type:"list",query:nameQ(raw)}]}}
+ return null}
+const capFirst=s=>{s=String(s).replace(/^(all|every|my)\s+/i,"").replace(/\b(oldest|newest) first\b|\bby (date|set|dex|name|number)\b|\bcards?\b/ig,"").replace(/\s+/g," ").trim();return s.charAt(0).toUpperCase()+s.slice(1)};
+
+// ---------- assistant UI
+const BOT={open:false,msgs:[],busy:false,hist:[]};
+function botSugs(){const v=VIEW;const e=(v=="pokemon"||v=="trainers")&&PKE?PKENT.by[PKE]:null;const b=v=="binders"?curB():null;
+ if(e)return [`Make a binder of every ${e.name} card, oldest first`,`Which ${e.name} cards am I missing?`,`Add my missing ${e.name} cameos to the cart`,`Select every Japanese exclusive ${e.name}`];
+ if(b)return [`Sort ${b.name} by set`,`Move owned cards to the front of ${b.name}`,`Remove empty pages from ${b.name}`,`Which cards in ${b.name} am I missing?`];
+ if(v=="exclusives")return ["Make a binder of every Japanese exclusive Pikachu","Which exclusives do I own?","Add all Chinese exclusives to a binder called CN exclusives"];
+ if(SEL.size)return [`Add the ${SEL.size} selected cards to a new binder`,"Mark the selected cards as owned"];
+ return ["Make a Pikachu binder sorted by date","What's my most complete set?","Which binder has the most cards I need?","Make a binder of every Gen 1 Misty card"]}
+function botWelcome(){return SAMPLE?`Hi! Tell me what to do with your cards in plain words, like “put every Eevee cameo in a new binder”, “sort my Pikachu binder by set”, “which Charizard cards am I missing?” or “add my missing Roma cards to the cart”. Changes come with an Undo button.`:`Hi! The AI isn't available here, but I understand typed commands. Try:<ul class="bt-help"><li>make a binder of Pikachu cameos</li><li>add missing Misty to Kanto Gyms</li><li>add japanese exclusive Eevee to Eevee binder at page 2</li><li>sort Pikachu by set · sort this binder by dex</li><li>which Charizard am I missing · most complete set</li><li>mark selected as owned · add missing Moody to cart</li><li>swap page 1 pocket 3 with page 2 pocket 5 in Pikachu</li><li>remove cameos from Pikachu · clear Pikachu · delete binder Pikachu</li></ul>`}
+function botEnsure(){if($("bot"))return;const d=document.createElement("div");d.innerHTML=`<button id="botbtn" class="botbtn" aria-label="Open the card assistant" aria-expanded="false">✨ Assistant</button><section id="bot" class="bot" hidden aria-label="Card assistant"><header><b>Card assistant</b><span class="st" id="botmode"></span><button class="x" id="botx" aria-label="Close assistant">×</button></header><div class="bot-log" id="botlog" aria-live="polite"></div><div class="bot-sug" id="botsug"></div><form id="botf" class="bot-f"><textarea id="botin" rows="2" placeholder="Ask or tell me what to do…" aria-label="Message the assistant"></textarea><button class="btn pri" type="submit">Send</button></form></section><div id="selbar" class="selbar" hidden role="toolbar" aria-label="Selected cards"></div>`;while(d.firstChild)document.body.appendChild(d.firstChild)}
+function botDraw(){const log=$("botlog");if(!log)return;$("botmode").textContent=SAMPLE?"AI":"typed commands";if(!BOT.msgs.length)BOT.msgs.push({r:"b",h:botWelcome()});log.innerHTML=BOT.msgs.map((m,i)=>`<div class="bm ${m.r}">${m.h}${m.undo?`<div class="bm-a"><button class="btn sm" data-bu="${i}">Undo</button></div>`:""}${m.confirm?`<div class="bm-a"><button class="btn sm pri" data-bc="${i}">Do it</button><button class="btn sm" data-bx="${i}">Cancel</button></div>`:""}</div>`).join("")+(BOT.busy?`<div class="bm b"><span class="dots">Thinking</span></div>`:"");log.scrollTop=log.scrollHeight;
+ $("botsug").innerHTML=(BOT.sugs&&BOT.sugs.length?BOT.sugs:botSugs()).slice(0,4).map(s=>`<button class="chip" data-bs="${esc(s)}">${esc(s)}</button>`).join("")}
+function listHTML(ids,title){const n=ids.length,cs=ids.slice(0,24).map(id=>BYID[id]).filter(Boolean),o=ids.filter(owned).length;const key="L"+uid();BOT[key]=ids;
+ return `<div class="bm-list"><p><b>${title?esc(title)+": ":""}${n} card${n==1?"":"s"}</b>${n?` · ${o} owned`:""}</p>${n?`<div class="bm-grid">${cs.map(c=>`<button class="bm-th${owned(c.id)?" own":""}" data-open="${esc(c.id)}" title="${esc(c.player+" · "+c.setLabel+" #"+c.num)}">${faceArt(c).ph?faceArt(c).html:`<span>${esc(c.player)}</span>`}</button>`).join("")}</div>${n>24?`<p class="st">+${n-24} more</p>`:""}<div class="bm-a"><button class="btn sm" data-bl="${key}" data-act="bind">${BINDICO} Add to binder</button><button class="btn sm" data-bl="${key}" data-act="sel">Select these</button><button class="btn sm" data-bl="${key}" data-act="cart">Add missing to cart</button></div>`:""}</div>`}
+function statsHTML(s){const lab={set:"sets",pokemon:"Pokémon",trainer:"trainers",collection:"collections",binder:"binders"}[s.by]||s.by;if(!s.rows.length)return `<p>No ${lab} to show yet${s.order=="most_complete"?": mark some cards as owned first":""}.</p>`;return `<div class="bm-list"><p><b>${esc(s.order.replace(/_/g," "))} ${lab}</b></p><ol class="bm-stats">${s.rows.map(g=>`<li>${g.href?`<a href="${g.href}">${esc(g.name)}</a>`:esc(g.name)} <span class="st">${g.own}/${g.tot} owned · ${g.tot?Math.round(g.own/g.tot*100):0}%</span></li>`).join("")}</ol></div>`}
+function botContext(){const e=(VIEW=="pokemon"||VIEW=="trainers")&&PKE?PKENT.by[PKE]:null;
+ return {view:VIEW,viewing:e?{kind:e.kind=="pk"?"pokemon":"trainer",name:e.name}:VIEW=="binders"&&curB()?{binder:curB().name}:COLS[VIEW]?{collection:COLS[VIEW].name}:null,selectedCount:SEL.size,
+  binders:BD.binders.map(b=>{const s=bStats(b);return {name:b.name,pages:b.pages.length,cards:s.cards,owned:s.own,empty:b.pages.length*16-s.cards-s.notes}}),
+  collections:colOrder().map(k=>COLS[k].name).concat(["Pokémon"])}}
+const BOT_RULES=`You are the assistant inside a trading-card collection website (sports cards plus a full Pokémon TCG database with every Pokémon, every trainer/character, art cameos, and Japanese/Chinese exclusives). You turn the user's request into actions the site runs. Reply with JSON only:
+{"reply": short friendly text (1-3 sentences, say what you're doing or ask a question if the request is unclear), "actions": [...], "suggestions": [up to 3 short follow-up requests the user might want next]}
+Card QUERY object (all fields optional, combine freely): {"pokemon": name or dex number or list of names, "trainer": trainer/character name or list, "kind": "named"|"cameo"|"any" (named = cards named for them, cameo = they appear in the art), "gen": 1-9 (every Pokémon of that generation), "lang": "en"|"ja"|"zh"|"exclusive" (exclusive = Japanese/Chinese cards never released in English), "set": set name text, "text": free search words, "player": name text for sports cards, "collection": collection name (e.g. "Warriors", "AS Roma", "Moses Moody", "Binder", "Pokémon"), "binder": cards already in that binder, "selected": true (the cards the user has selected), "owned": true|false, "yearFrom": year, "yearTo": year, "artist": illustrator, "form": e.g. "Alolan", "rarity": text, "hasImage": true, "sort": "date"|"new"|"dex"|"name"|"number"|"set", "limit": number}
+ACTIONS (pages and pockets are numbered from 1; each binder page has 16 pockets):
+{"type":"create_binder","name":str}
+{"type":"add","binder":name (created if it doesn't exist; use the current binder if they say "this binder"),"query":QUERY,"start":{"page":n,"slot":n} optional} — fills empty pockets in order, adds pages as needed, skips cards already in that binder
+{"type":"sort","binder":name,"by":"date"|"set"|"dex"|"name"|"number"|"owned","desc":bool,"ownedFirst":bool,"compact":bool (default true: closes gaps)}
+{"type":"remove","binder":name,"query":QUERY} or {"type":"remove","binder":name,"pages":[n]} or {"type":"remove","binder":name,"slots":[{"page":n,"slot":n}]}
+{"type":"clear_binder","binder":name}  {"type":"delete_binder","binder":name}  {"type":"rename_binder","binder":name,"name":new}
+{"type":"move","binder":name,"from":{"page":n,"slot":n},"to":{"page":n,"slot":n}} (swaps two pockets)  {"type":"move_page","binder":name,"from":n,"to":n}
+{"type":"note","binder":name,"page":n,"slot":n,"text":str}  {"type":"add_pages","binder":name,"count":n}  {"type":"remove_empty_pages","binder":name}
+{"type":"own","query":QUERY,"owned":true|false}  {"type":"cart","query":QUERY,"remove":bool}
+{"type":"list","query":QUERY,"title":str} — shows matching cards with counts (use for "which/show/how many" questions)
+{"type":"stats","by":"set"|"pokemon"|"trainer"|"collection"|"binder","order":"most_complete"|"least_complete"|"most_missing"|"most_owned"|"most_cards","limit":n,"kind":"named"|"cameo"|"any"}
+{"type":"select","query":QUERY} — selects cards so the user can act on them
+{"type":"open","target": binder name | Pokémon/trainer name | "binders"|"cart"|"my collection"|"exclusives"|"pokemon"|"trainers"|collection name,"page":n}
+Rules: use several actions for multi-step requests. For questions, use list or stats; the site shows real numbers, so don't invent counts in "reply". If a binder name is unclear and there are existing binders, pick the closest one. If something is ambiguous in a way that matters (e.g. which binder to delete), ask in "reply" with no actions. Never delete or clear unless clearly asked.`;
+async function botSend(text){text=text.trim();if(!text||BOT.busy)return;BOT.msgs.push({r:"u",h:esc(text)});BOT.sugs=null;BOT.busy=true;botDraw();
+ await pkLoad().catch(()=>{});let plan=null,viaAI=false;
+ if(SAMPLE){try{const ctx=botContext();const hist=BOT.hist.slice(-6).map(h=>`${h.r}: ${h.t}`).join("\n");const r=await SAMPLE.json(`${BOT_RULES}\n\nSITE STATE: ${JSON.stringify(ctx)}\n${hist?"RECENT CHAT:\n"+hist+"\n":""}\nUSER: ${text}`,{modelTier:"default",cache:false});if(r&&typeof r=="object"){plan={reply:S80(String(r.reply||""),600),actions:Array.isArray(r.actions)?r.actions.filter(a=>a&&typeof a.type=="string"):[],suggestions:Array.isArray(r.suggestions)?r.suggestions.filter(s=>typeof s=="string").map(s=>s.slice(0,90)).slice(0,3):[]};viaAI=true}}catch(e){if(e&&e.code=="not_granted")SAMPLE=false;plan=null;if(e&&e.code=="rate_limited"){BOT.busy=false;BOT.msgs.push({r:"b",h:"The AI is busy right now. Wait a minute, or type a command like “add missing Pikachu to Pikachu binder”."});botDraw();return}}}
+ if(!plan){const p=parseCmd(text);if(p&&p.help){BOT.busy=false;BOT.msgs.push({r:"b",h:botWelcome()});botDraw();return}if(p)plan={reply:"",actions:p.actions,suggestions:[]};
+  else{BOT.busy=false;BOT.msgs.push({r:"b",h:SAMPLE?"I couldn't work that out. Try rephrasing, e.g. “add every Misty card to a binder called Misty”.":"I didn't understand that command. Type <b>help</b> to see what I can do."});botDraw();return}}
+ BOT.hist.push({r:"user",t:text});
+ if(!plan.actions.length){BOT.busy=false;BOT.msgs.push({r:"b",h:esc(plan.reply||"OK.")});BOT.hist.push({r:"assistant",t:plan.reply});BOT.sugs=plan.suggestions;botDraw();return}
+ if(isDestructive(plan)){BOT.busy=false;const bn=n=>esc((findBinder(n)||{name:n}).name);const desc=plan.actions.map(a=>a.type=="delete_binder"?`delete the binder “${bn(a.binder)}”`:a.type=="clear_binder"||a.all?`empty every pocket in “${bn(a.binder)}”`:a.type=="own"?"unmark matching cards as owned (their copies are deleted)":a.type=="remove"?`remove cards from “${bn(a.binder)}”`:esc(a.type)).join(", ");BOT.msgs.push({r:"b",h:`${plan.reply?esc(plan.reply)+"<br>":""}This will ${desc}. You can still undo it afterwards.`,confirm:plan});botDraw();return}
+ await botRun(plan,viaAI)}
+async function botRun(plan){BOT.busy=true;botDraw();const s0=snap();const r=await execPlan(plan);BOT.busy=false;
+ let h=plan.reply?`<p>${esc(plan.reply)}</p>`:"";if(r.out.length)h+=`<ul class="bm-out">${r.out.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ r.extra.forEach(x=>{if(typeof x=="string")h+=`<p class="st">${esc(x)}</p>`;else if(x.list)h+=listHTML(x.list,x.title);else if(x.stats)h+=statsHTML(x.stats)});
+ if(r.nav&&VIEW!="binders")h+=`<div class="bm-a"><a class="btn sm" href="#bk-${r.nav.b.id}" data-bnav="${r.nav.b.id}:${r.nav.p}">Open ${esc(r.nav.b.name)}</a></div>`;
+ if(!h)h="Done.";BOT.msgs.push({r:"b",h,undo:r.changed?s0:null});BOT.hist.push({r:"assistant",t:(plan.reply||"")+" "+r.out.join(" ")});BOT.sugs=plan.suggestions&&plan.suggestions.length?plan.suggestions:null;
+ if(r.nav&&VIEW=="binders"&&curB()===r.nav.b){BUI.pg[r.nav.b.id]=r.nav.p;render()}botDraw()}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.closest("#botbtn")){botEnsure();BOT.open=!BOT.open;$("bot").hidden=!BOT.open;$("botbtn").setAttribute("aria-expanded",BOT.open);if(BOT.open){botDraw();$("botin").focus()}return}
+ if(t.closest("#botx")){BOT.open=false;$("bot").hidden=true;$("botbtn").setAttribute("aria-expanded",false);return}
+ const sg=t.closest("[data-bs]");if(sg){botSend(sg.dataset.bs);return}
+ const u=t.closest("[data-bu]");if(u){const m=BOT.msgs[+u.dataset.bu];if(m&&m.undo){restore(m.undo);m.undo=null;BOT.msgs.push({r:"b",h:"Undone."});botDraw()}return}
+ const c=t.closest("[data-bc]");if(c){const m=BOT.msgs[+c.dataset.bc];if(m&&m.confirm){const p=m.confirm;m.confirm=null;botRun(p)}return}
+ const x=t.closest("[data-bx]");if(x){const m=BOT.msgs[+x.dataset.bx];if(m){m.confirm=null;BOT.msgs.push({r:"b",h:"OK, nothing changed."});botDraw()}return}
+ const bl=t.closest("[data-bl]");if(bl){const ids=BOT[bl.dataset.bl]||[];if(bl.dataset.act=="bind")openBinderPick(ids.slice(0,1600));else if(bl.dataset.act=="sel"){SEL.clear();ids.forEach(id=>SEL.add(id));SELM=true;selUpd();toast(`Selected ${SEL.size} cards`)}else{const s0=snap();const n=bulkCart(ids.filter(id=>!owned(id)));toastX(`Added ${n} to your cart`,[["Undo",()=>restore(s0)]]);render()}return}
+ const bn=t.closest("[data-bnav]");if(bn){const [id,p]=bn.dataset.bnav.split(":");BUI.pg[id]=+p}});
+document.addEventListener("submit",e=>{if(e.target.id=="botf"){e.preventDefault();const v=$("botin").value;$("botin").value="";botSend(v)}});
+document.addEventListener("keydown",e=>{if(e.target.id=="botin"&&e.key=="Enter"&&!e.shiftKey){e.preventDefault();$("botf").requestSubmit()}});
+addEventListener("hashchange",()=>{if(BOT.open&&!BOT.busy){BOT.sugs=null;setTimeout(botDraw,50)}});
+botEnsure();selUpd();
+// preload the Pokémon data so binders, search, My Collection and the assistant know every card
+setTimeout(()=>{pkLoad().then(()=>{const ae=document.activeElement;if(!$("dlg").open&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))&&!["pokemon","trainers","exclusives"].includes(VIEW)){const y=scrollY;render();scrollTo(0,y)}}).catch(()=>{})},900);
 
 $("bkSave").addEventListener("click",()=>{const data={app:"my-card-collections",v:1,saved:new Date().toISOString(),copies:OWN,custom:CUST,binders:BD,cart:CART};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
