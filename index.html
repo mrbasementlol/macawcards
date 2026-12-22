@@ -975,6 +975,188 @@ body.nonotes #notedock,body.nonotes #notelayer{display:none}
 .skin-sv .dx-filters input{background:rgba(255,255,255,.1);color:#fff}.skin-sv .dx-sw{background:rgba(255,255,255,.08)}
 .dx-skin{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;background:rgba(0,0,0,.2);color:inherit;font-size:1.1rem;cursor:pointer;margin-left:6px}
 .skin-rotom .dx-skin{color:#fff}
+/* ===== tools10 ===== */
+.mini{display:inline-block;width:46px;aspect-ratio:63/88;border-radius:5px;overflow:hidden;flex:none;background:#ddd;position:relative}
+.mini>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.mini.noimg{background:repeating-linear-gradient(45deg,#e6e6e6 0 6px,#f3f3f3 6px 12px)}.mini .pcm{font-size:0!important}
+.nv-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#ff4d8d;color:#fff;font-size:11px;line-height:18px;text-align:center}
+/* hearts */
+.wish-b{position:absolute;top:6px;right:6px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.88);color:#e0245e;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);opacity:0;transition:opacity .15s,transform .15s}
+.wish-b svg{width:18px;height:18px}
+article:hover>.wish-b,article:focus-within>.wish-b,.wish-b.on,.wish-b:focus-visible{opacity:1}
+@media(hover:none){.wish-b{opacity:.9}}
+.wish-b.on{background:#ffe3ec}
+.wish-b.pop,.wish-dlg.pop{animation:wpop .35s}
+@keyframes wpop{40%{transform:scale(1.35)}}
+.dlg-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:rgba(20,20,30,.82);backdrop-filter:blur(6px);padding:6px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.wish-dlg{display:inline-flex;align-items:center;gap:6px;border:2px solid #e0245e;color:#e0245e;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
+.wish-dlg svg{width:18px;height:18px}.wish-dlg.on{background:#e0245e;color:#fff}
+.dlg-nav{display:flex;align-items:center;gap:8px;color:#fff;padding:0 4px;font:700 13px/1 var(--fb)}
+.dlg-nav button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.dlg-nav button:disabled{opacity:.3;cursor:default}
+#dlg.sl-l{animation:sll .25s ease-out}#dlg.sl-r{animation:slr .25s ease-out}
+@keyframes sll{from{transform:translateX(30px);opacity:.5}}@keyframes slr{from{transform:translateX(-30px);opacity:.5}}
+/* quick add */
+.qa{position:fixed;inset:0;z-index:300;background:rgba(10,12,25,.55);display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px 12px;backdrop-filter:blur(3px)}
+.qa[hidden]{display:none}
+.qa-box{width:min(680px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--paper,#fff);color:var(--ink,#222);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
+.qa-box header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:14px 16px 6px}.qa-box header b{font-size:1.2rem}.qa-box header .st{flex:1 1 200px;font-size:.85rem}
+.qa-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--line,#eee);font-size:22px;cursor:pointer}
+.qa-in{padding:6px 16px 10px}.qa-in input{width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:12px;border:2px solid var(--acc,#ffcb05);outline:0;background:var(--bg,#fff);color:inherit}
+.qa-res{overflow:auto;padding:0 10px 10px;flex:1}
+.qa-r{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px}.qa-r:hover{background:rgba(0,0,0,.05)}
+.qa-r.first{box-shadow:inset 3px 0 0 var(--acc,#ffcb05);background:rgba(0,0,0,.05)}
+.qa-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;padding:0}
+.qa-t{display:flex;flex-direction:column;min-width:0}.qa-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qa-t small{color:var(--mute,#777)}
+.qa-n{font-weight:800;color:#1e8e3e}.qa-w{color:#e0245e;padding:0 10px}.qa-w svg{width:16px;height:16px}.qa-w.on{background:#ffe3ec}
+.qa-tip{padding:16px}
+.qa-box footer{padding:8px 16px 14px;border-top:1px solid var(--line,#eee);font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.qa-box footer:empty{display:none}
+.qa-chip{background:rgba(30,142,62,.12);border-radius:999px;padding:3px 4px 3px 10px}.qa-chip button{border:0;background:none;color:#c0392b;font-weight:700;cursor:pointer}
+.qa-btn{background:#fff!important;color:#222!important;border:0!important;font-size:16px}
+kbd{font:700 .8em ui-monospace,monospace;padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15)}
+/* home */
+.home-hero .hh-grid{display:grid;grid-template-columns:1.3fr minmax(280px,380px);gap:28px;align-items:center}
+@media(max-width:860px){.home-hero .hh-grid{grid-template-columns:1fr}}
+.hh-k{text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:.8rem;opacity:.8;margin:0 0 4px}
+.hh-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn.big{min-height:48px;padding:0 20px;font-size:15px}.btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.tcard{position:relative;border-radius:18px;padding:16px 18px;color:#1d1d1d;background:linear-gradient(135deg,#fff8d6,#ffe27a 45%,#ffc93c);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.6);overflow:hidden}
+.tcard::before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:linear-gradient(#e3350d 0 46%,#222 46% 54%,#fff 54%);opacity:.16}
+.tc-top{display:flex;justify-content:space-between;font:800 .75rem/1 var(--fb);letter-spacing:.14em}
+.tc-rank{font:900 1.7rem/1.1 var(--fh);margin:8px 0}
+.xp{height:12px;border-radius:999px;background:rgba(0,0,0,.15);overflow:hidden;border:2px solid #1d1d1d}.xp i{display:block;height:100%;background:linear-gradient(90deg,#38d13b,#9be15d);border-radius:999px}
+.tcard>small{display:block;margin-top:4px;font-weight:700;opacity:.7}
+.tcard dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}.tcard dl div{background:rgba(255,255,255,.55);border-radius:10px;padding:6px 8px}
+.tcard dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;opacity:.6}.tcard dd{margin:0;font:800 1.05rem/1.2 var(--fn,var(--fb))}.tcard dd small{opacity:.55;font-size:.75em}
+.home-extra{padding-top:10px;padding-bottom:40px}
+.hstrip,.hbadges{margin:26px 0}
+.hs-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.hs-h h2{margin:0;font:800 1.35rem/1.2 var(--fh)}.hs-h a{margin-left:auto;font-weight:700}.hs-h .ctl{margin-left:auto}
+.hs-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.hcard{flex:none;width:136px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:8px;cursor:pointer;color:inherit;font:inherit;scroll-snap-align:start;transition:transform .15s}
+.hcard:hover{transform:translateY(-3px)}.hcard .mini{width:100%;border-radius:8px}.hcard b{font-size:.88rem;line-height:1.15}.hcard small{font-size:.72rem;color:var(--mute);line-height:1.2}.hcard em{font-style:normal;font-weight:800;color:#1e8e3e;font-size:.85rem}
+.hs-empty{padding:16px;border:2px dashed var(--line);border-radius:14px}
+.bdg-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.bdg-i svg{width:46px;height:46px}.bdg-i polygon{fill:#c9c9c9;stroke:#9a9a9a;stroke-width:2}.bdg-i circle{fill:#e8e8e8}
+.bdg.on .bdg-i polygon{fill:var(--bc);stroke:#1d1d1d}.bdg.on .bdg-i circle{fill:#fff;opacity:.8}
+.bdg.on .bdg-i{filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));animation:bshine 4s ease-in-out infinite}
+@keyframes bshine{0%,90%,100%{filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}95%{filter:drop-shadow(0 3px 0 rgba(0,0,0,.25)) brightness(1.35)}}
+.bdg b{font-size:.82rem;margin-top:4px}.bdg small{font-size:.7rem;color:var(--mute);line-height:1.2}.bdg:not(.on){opacity:.6}
+/* goals */
+.goal-wrap{margin:10px 0 4px}.goal-b.on{background:#00b894!important;border-color:#00b894!important;color:#fff!important}
+.goal-row,.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.goal{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
+.goal.done{background:linear-gradient(135deg,#fff8d6,#ffe27a)}
+.goal-l{position:relative;display:grid;place-items:center;flex:none;text-decoration:none;color:inherit}.goal-p{position:absolute;font:800 .9rem/1 var(--fn,var(--fb))}
+.ring .rg-b{fill:none;stroke:var(--line,#e5e5e5);stroke-width:8}.ring .rg-f{fill:none;stroke:#00b894;stroke-width:8;stroke-linecap:round;transition:stroke-dasharray .6s}
+.goal-b2{display:flex;flex-direction:column;gap:2px;min-width:0}.goal-b2 a{color:inherit;text-decoration:none}.goal-b2 small{color:var(--mute)}
+.goal-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sugg{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sg{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px}.sg small{color:var(--mute)}
+.wsec{margin:18px 0 30px}
+.empty-state{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:18px}.es-i{font-size:48px;color:#e0245e}
+/* stats */
+.stat-seg{margin:14px 0 4px}.stat-seg button[aria-pressed=true]{background:var(--acc,#ffcb05);color:#1d1d1d}
+.gain{color:#7dff9a}.loss{color:#ffb3b3}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:6px 0 30px}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}}
+.spanel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}.spanel.wide{grid-column:1/-1}
+.spanel h2{margin:0 0 10px;font:800 1.05rem/1.2 var(--fh)}
+.hbars{display:flex;flex-direction:column;gap:6px}
+.hb{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:8px;align-items:center;font-size:.88rem;padding:2px 4px;border-radius:6px}.hb:hover{background:rgba(0,0,0,.04)}
+.hb-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb-t{height:14px}.hb-t i{display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0;background:#257de0}
+.hb-v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.hb-v small{color:var(--mute);font-weight:500}
+.vcol{position:relative}.vcol text{font-size:10px;fill:var(--mute,#777)}.vcol .gl{stroke:var(--line,#eee);stroke-width:1}.vcol .ax{stroke:#999;stroke-width:1}.vcol .vb{fill:#257de0}.vcol .vc:hover .vb{fill:#1a5fb0}
+.vc-max{position:absolute;top:0;right:0;font-size:.72rem;color:var(--mute)}
+.lchart{position:relative}.lchart .ll{fill:none;stroke:#257de0;stroke-width:2.5;stroke-linejoin:round}.lchart .la{fill:#257de0;opacity:.12}.lchart .lx{stroke:#999;stroke-dasharray:3 3}.lchart .ld{fill:#257de0;stroke:#fff;stroke-width:2}
+.ltip{position:absolute;top:-6px;background:#1d1d1d;color:#fff;font-size:.8rem;padding:4px 8px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.lax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mute)}
+.toplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;counter-reset:t}
+.toplist li{counter-increment:t}.toplist button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:4px;border-radius:10px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.toplist button:hover{background:rgba(0,0,0,.05)}.toplist button::before{content:counter(t);font-weight:800;width:20px;color:var(--mute)}
+.toplist .mini{width:34px}.toplist span:not(.mini){display:flex;flex-direction:column;flex:1;min-width:0}.toplist small{color:var(--mute);font-size:.75rem}.toplist em{font-style:normal;font-weight:800;color:#1e8e3e}
+/* bottom nav */
+.bnav,.bmore{display:none}
+@media(max-width:760px){
+ body.has-bnav .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper,#fff);border-top:1px solid var(--line,#ddd);box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;min-height:52px;justify-content:center;font:700 10.5px/1.1 var(--fb);color:var(--mute,#666);text-decoration:none;border:0;background:none;border-radius:12px}
+ .bnav span{font-size:20px;line-height:1}
+ .bnav [aria-current=page]{color:var(--ink,#111);background:rgba(0,0,0,.06)}
+ body.has-bnav .bmore:not([hidden]){display:block;position:fixed;left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:91;background:var(--paper,#fff);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:10px}
+ .bm-in{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bm-in a{padding:12px;border-radius:12px;background:rgba(0,0,0,.04);text-decoration:none;color:inherit;font-weight:700}.bm-in .btn{min-height:46px}
+ body.has-bnav{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ body.has-bnav #nav>a:not(.brand):not([href="#settings"]),body.has-bnav #nav .addbtn,body.has-bnav #nav .qa-btn{display:none!important}
+ body.has-bnav #nav .wrap,body.has-bnav #nav{flex-wrap:nowrap}
+ body.has-bnav .botbtn{bottom:calc(76px + env(safe-area-inset-bottom))!important;right:10px!important;width:52px;height:52px;padding:0!important;font-size:0!important;border-radius:50%!important}
+ body.has-bnav .botbtn::before{content:"✨";font-size:22px}
+ body.has-bnav .notedock{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ body.has-bnav .selbar{bottom:calc(136px + env(safe-area-inset-bottom))!important}
+ body.has-bnav .selbar[hidden]{display:none!important}
+ body.has-bnav .selbar:not(:has(b)){left:auto!important;right:70px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;padding:4px!important;border-radius:999px!important;max-width:none}
+ .pk-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;border-radius:14px!important}
+ .pk-tabs::-webkit-scrollbar{display:none}.pk-tabs a{white-space:nowrap;flex:none}
+ .hero p{font-size:.95rem}
+ .dlg-bar{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .qa{padding-top:10px}.qa-box{max-height:calc(100vh - 20px)}
+ .hh-act .btn.big{flex:1 1 40%}
+}
+/* ===== Game-like design (default) ===== */
+body[data-vibe=game] .hero{position:relative;overflow:hidden}
+body[data-vibe=game] .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.6px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+body[data-vibe=game] .hero .wrap{z-index:1}
+body[data-vibe=game] .home-hero{background:radial-gradient(1200px 400px at 80% -10%,#3b5bdb 0,transparent 60%),linear-gradient(160deg,#1b1f4b,#2b1055 55%,#7c1d6f)}
+body[data-vibe=game] .home-hero h1 b,body[data-vibe=game] .stats-hero h1 b,body[data-vibe=game] .wish-hero h1 b{color:#ffcb05;text-shadow:0 3px 0 #2a75bb,0 6px 0 rgba(0,0,0,.25)}
+body[data-vibe=game] .stats-hero{background:linear-gradient(160deg,#0b3d91,#1565c0 55%,#00acc1)}
+body[data-vibe=game] .wish-hero{background:linear-gradient(160deg,#7b1fa2,#c2185b 60%,#ff5c8a)}
+body[data-vibe=game] .stat{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);box-shadow:0 4px 0 rgba(0,0,0,.22);border-radius:14px}
+body[data-vibe=game] .btn{box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s}
+body[data-vibe=game] .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+body[data-vibe=game] .tile,body[data-vibe=game] .spanel,body[data-vibe=game] .goal,body[data-vibe=game] .bdg,body[data-vibe=game] .hcard{border:2px solid rgba(0,0,0,.09);box-shadow:0 5px 0 rgba(0,0,0,.08)}
+body[data-vibe=game] .tile:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 10px 0 rgba(0,0,0,.08),0 18px 30px rgba(0,0,0,.18)}
+body[data-vibe=game] .tile{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+body[data-vibe=game] .pk-card,body[data-vibe=game] article.card{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+body[data-vibe=game] .pk-card:hover,body[data-vibe=game] article.card:hover{transform:translateY(-4px)}
+body[data-vibe=game] .hs-h h2,body[data-vibe=game] .spanel h2{display:flex;align-items:center;gap:8px}
+body[data-vibe=game] .hs-h h2::before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(#e3350d 0 45%,#222 45% 55%,#fff 55%);box-shadow:0 0 0 2px #222 inset;flex:none}
+body[data-vibe=game] .hb-t{background:rgba(0,0,0,.05);border-radius:999px}body[data-vibe=game] .hb-t i{border-radius:999px;background:linear-gradient(90deg,#2a75bb,#4fc3f7)}
+body[data-vibe=game] .vcol .vb{fill:#2a75bb}body[data-vibe=game] .lchart .ll{stroke:#2a75bb}body[data-vibe=game] .lchart .la{fill:#2a75bb}
+body[data-vibe=game] .bnav{border-top:3px solid #e3350d}
+body[data-vibe=game] .bnav [aria-current=page]{background:#ffeaea;color:#c0122a}
+body[data-vibe=game] .sec-hero::before,body[data-vibe=game] .pk-hero::before{animation:gfloat 9s ease-in-out infinite}
+@keyframes gfloat{50%{transform:translateY(-8px) rotate(3deg)}}
+body[data-vibe=game].noanim *{animation:none!important}
+/* binders + collection get a game feel too */
+body[data-vibe=game] .tbl{border:2px solid rgba(0,0,0,.08);box-shadow:0 5px 0 rgba(0,0,0,.06);border-radius:16px;overflow:hidden}
+body[data-vibe=game] .tbl tbody tr:nth-child(even){background:rgba(0,0,0,.025)}
+/* ===== Clean design ===== */
+body[data-vibe=pro] .hero{background:linear-gradient(180deg,var(--c2,#1b2233),var(--c1,#1b2233))}
+body[data-vibe=pro] .home-hero,body[data-vibe=pro] .stats-hero,body[data-vibe=pro] .wish-hero{background:#151a2b}
+body[data-vibe=pro] .tcard{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}body[data-vibe=pro] .tcard::before{display:none}
+body[data-vibe=pro] .bdg.on .bdg-i{animation:none}
+body[data-vibe=pro] .tile:hover{transform:translateY(-2px)}
+body[data-vibe=pro] .hero h1{text-shadow:none!important}
+.mini.noimg i{position:absolute;inset:auto 0 4px 0;text-align:center;font:800 11px/1 var(--fb);font-style:normal;color:#777}
+.stat-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:rgba(0,0,0,.22)!important;border-radius:999px;padding:4px;border:0}.stat-seg button{border:0;background:none;color:#fff;font:700 14px/1 var(--fb);padding:9px 16px;border-radius:999px;cursor:pointer}
+.stat-seg button[aria-pressed=true]{background:#ffcb05!important;color:#1d1d1d!important}
+.goal-grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.nvl{display:inline}
+@media(max-width:1420px){#nav .nvl{display:none}#nav .nv-stats,#nav .nv-wishlist{font-size:17px}}
+@media(max-width:1180px) and (min-width:761px){#nav .brand{font-size:0!important}#nav .brand::before{content:"🃏";font-size:22px}}
+.pbi{display:inline-block;width:20px;height:20px;border-radius:50%;background:linear-gradient(#e3350d 0 44%,#222 44% 56%,#fff 56%);box-shadow:0 0 0 2px #222 inset}
+.tthumb{width:40px}.tthumb .mini{width:32px}
+.gr-pill{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.06);font-weight:700;font-size:.82rem}.gr-pill.g{background:#ffe27a}
+#mQ{min-width:200px;flex:1 1 220px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:var(--paper);color:inherit}
+.linkbtn small{color:var(--mute);font-weight:500}
+body[data-vibe=game] .mine-hero{background:linear-gradient(160deg,#1b5e20,#2e7d32 50%,#f9a825)}
+body[data-vibe=game] .binders-hero,body[data-vibe=game][data-col=binders] .hero{background:linear-gradient(160deg,#3e2723,#6d4c41 55%,#ff8f00)}
+.bq{padding-bottom:30px}.bq-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.bq-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font:inherit;color:inherit;text-decoration:none}
+.bq-b span{font-size:24px}.bq-b small{color:var(--mute)}.bq-b:hover{border-color:var(--acc,#ffcb05)}
+body[data-vibe=game] .bq-b{box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.sec-extra{padding-bottom:40px}.sp-progs{display:flex;flex-direction:column;gap:8px}
+.sp-prog{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.sp-prog a{color:inherit;text-decoration:none}.sp-prog .xp{height:12px}.sp-prog small{font-weight:700;color:var(--mute)}
+@media(max-width:600px){.sp-prog{grid-template-columns:1fr auto}.sp-prog .xp{grid-column:1/-1;grid-row:2}}
+.dlg-nav span{white-space:nowrap}
 .bkbar{margin-top:30px}.bkbar p{margin:4px 0}.bkl{cursor:pointer}
 </style>
 </head>
@@ -2872,6 +3054,240 @@ render=function(){if(VIEW=="dex"||VIEW=="trait"){document.body.dataset.col="poke
  _render9()};
 // add the tab to the Pokémon header
 const _pkHead9=pkHead;pkHead=function(kind,extra){return _pkHead9(kind,extra).replace('<a role="tab" href="#trainers"',`<a role="tab" href="#dex" aria-selected="${kind=="dex"}" class="dex-tab"><span class="dx-tabball" aria-hidden="true"></span>My Pokédex</a><a role="tab" href="#trainers"`)};
+
+// ===== tools10.js: design style switch, new home, stats dashboard, wishlist & set goals, mobile layout, quick add, bulk edit =====
+Object.assign(SETDEF,{vibe:"game",bottomNav:true,swipe:true});for(const k of ["vibe","bottomNav","swipe"])if(!(k in SET))SET[k]=SETDEF[k];
+(()=>{try{const st=JSON.parse(localStorage.getItem("cc-settings")||"{}");for(const k of ["dexSkin","dexCameo","dexSil","dexCry","vibe","bottomNav","swipe"])if(k in st&&typeof st[k]==typeof SETDEF[k])SET[k]=st[k]}catch(e){}})();
+(()=>{const g=SETINFO.find(x=>x[0]=="Theme & colours"||x[0]=="Look");if(g)g[1].unshift(["vibe","Overall design","Game-like is bold, colourful and playful. Clean is calmer and more professional.",[["game","Game-like (fun)"],["pro","Clean & professional"]]]);
+ const n=SETINFO.find(x=>x[0]=="Navigation");if(n)n[1].push(["bottomNav","Bottom menu on phones","A tab bar at the bottom of small screens","bool"],["swipe","Swipe between cards","On a phone, swipe left or right in an open card to see the next one","bool"])})();
+// ---------- shared helpers
+const allOwnedIds=()=>Object.keys(OWN).filter(id=>BYID[id]&&owned(id));
+const wantIds=()=>Object.keys(OWN).filter(id=>BYID[id]&&OWN[id].want&&!owned(id));
+const isWant=id=>!!(OWN[id]&&OWN[id].want);
+function setWant(id,on){if(!BYID[id])return;if(on){const e=OWN[id]||(OWN[id]={v:{},xp:[]});e.want=true}else if(OWN[id]){OWN[id].want=false;prune(id)}persist()}
+const cval=c=>c&&typeof c.val=="number"?c.val:0;
+const colOfCard=c=>c.pk?"pokemon":(colOrder().find(k=>inCol(c,k))||"other");
+const colName=k=>k=="pokemon"?"Pokémon":COLS[k]?COLS[k].name:"Other";
+const secOf=c=>c.pk?"pokemon":sportOf(colOfCard(c))||"other";
+function miniThumb(c){if(!c)return "";const f=faceArt(c);return f.ph?`<span class="mini">${f.html}</span>`:`<span class="mini noimg"><i>#${esc(c.num)}</i></span>`}
+const heartSVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.5 1.1 4.4 2.6.9-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="2"/></svg>`;
+// ---------- collector level, badges
+function collStats(){const ids=allOwnedIds();const cps=ids.reduce((a,id)=>a+nOwn(id),0);const val=ids.reduce((a,id)=>a+cval(BYID[id]),0);
+ const spent=ids.reduce((a,id)=>a+copies(id).reduce((b,x)=>b+(x.p||0),0),0);const graded=ids.reduce((a,id)=>a+copies(id).filter(x=>x.g!="Raw").length,0);
+ const dex=PKD&&PKENT?PKENT.pk.filter(e=>e.m.some(owned)).length:0;const pkc=ids.filter(id=>BYID[id].pk).length;
+ return {ids,n:ids.length,cps,val,spent,graded,dex,pkc,want:wantIds().length,binders:(BD&&BD.binders||[]).length}}
+const RANKS=["Youngster","Bug Catcher","Picnicker","Hiker","Ace Trainer","Veteran","Gym Leader","Elite Four","Champion","Pokémon Master"];
+function level(st){const xp=st.n*10+st.cps*3+st.dex*8+st.graded*15+Math.round(st.val);let lv=Math.floor(Math.sqrt(xp/40))+1;lv=Math.min(lv,100);const cur=40*(lv-1)**2,nxt=40*lv**2;return {xp,lv,pct:Math.max(0,Math.min(1,(xp-cur)/(nxt-cur))),need:nxt-xp,rank:RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/6))]}}
+function badges(st){const B=[["first","First card","Own your first card",st.n>=1,"#f6c544"],["ten","Ten cards","Own 10 different cards",st.n>=10,"#5fb0ff"],["fifty","Half century","Own 50 different cards",st.n>=50,"#7ed957"],["hundred","Centurion","Own 100 different cards",st.n>=100,"#ff8a3d"],
+ ["dex10","Rookie Pokédex","Catch 10 Pokémon in your Pokédex",st.dex>=10,"#e3350d"],["dex151","Kanto complete","Catch all 151 Kanto Pokémon",PKD&&PKENT?PKENT.pk.filter(e=>e.dex<=151).every(e=>e.m.some(owned)):false,"#c0392b"],
+ ["graded","Slabbed","Own a graded card",st.graded>0,"#a27bff"],["value100","High roller","Collection worth $100+",st.val>=100,"#2ecc71"],["value1k","Big spender","Collection worth $1,000+",st.val>=1000,"#16a085"],
+ ["wish5","Dreamer","Put 5 cards on your wishlist",st.want>=5,"#ff6fa8"],["goal","Goal setter","Set a goal for a set",GOALS.length>0,"#00b894"],["complete","Set master","Complete a set goal",GOALS.some(g=>goalInfo(g)&&goalInfo(g).pct>=1),"#ffd700"]];
+ return B.map(([k,t,d,on,c])=>({k,t,d,on:!!on,c}))}
+function badgeHTML(b){return `<li class="bdg${b.on?" on":""}" style="--bc:${b.c}" title="${esc(b.t)}: ${esc(b.d)}${b.on?" (earned)":" (locked)"}"><span class="bdg-i" aria-hidden="true"><svg viewBox="0 0 40 40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" /><circle cx="20" cy="20" r="7"/></svg></span><b>${esc(b.t)}</b><small>${esc(b.d)}</small></li>`}
+// ---------- value history (one snapshot a day, kept in this browser)
+function vhist(){try{return JSON.parse(localStorage.getItem("cc-vhist")||"[]")}catch(e){return []}}
+function vhistRecord(){if(!PKD)return;const st=collStats();const d=new Date().toISOString().slice(0,10);const H=vhist().filter(x=>x&&x.d);const last=H[H.length-1];
+ if(last&&last.d==d){last.v=+st.val.toFixed(2);last.n=st.n}else H.push({d,v:+st.val.toFixed(2),n:st.n});try{localStorage.setItem("cc-vhist",JSON.stringify(H.slice(-400)))}catch(e){}}
+// ---------- set goals
+let GOALS=[];try{GOALS=JSON.parse(localStorage.getItem("cc-goals")||"[]").filter(g=>g&&typeof g.k=="string").slice(0,60)}catch(e){GOALS=[]}
+function saveGoals(){try{localStorage.setItem("cc-goals",JSON.stringify(GOALS))}catch(e){}persist()}
+const hasGoal=k=>GOALS.some(g=>g.k==k);
+function goalCards(k){if(k.startsWith("ps:")){const i=+k.slice(3);return (setCards()[i]||[]).map(id=>PKBY[id]).filter(Boolean)}if(k.startsWith("col:")){const ck=k.slice(4);return CARDS.filter(c=>inCol(c,ck))}return []}
+function goalInfo(g){if(g.k.startsWith("ps:")&&!PKD)return null;const L=goalCards(g.k);if(!L.length)return null;const own=L.filter(c=>owned(c.id));const miss=L.filter(c=>!owned(c.id));
+ const name=g.k.startsWith("ps:")?(PSETS()[+g.k.slice(3)]||[])[0]:colName(g.k.slice(4));const href=g.k.startsWith("ps:")?"#set-"+g.k.slice(3):"#"+g.k.slice(4);
+ return {name,href,tot:L.length,own:own.length,pct:own.length/L.length,cost:miss.reduce((a,c)=>a+cval(c),0),unp:miss.filter(c=>c.val==null).length,miss}}
+function toggleGoal(k){if(hasGoal(k))GOALS=GOALS.filter(g=>g.k!=k);else GOALS.unshift({k,d:new Date().toISOString().slice(0,10)});saveGoals();toast(hasGoal(k)?"Goal set: it's on your Wishlist & goals page":"Goal removed")}
+const goalBtn=k=>`<button class="btn sm goal-b${hasGoal(k)?" on":""}" data-goal="${esc(k)}" aria-pressed="${hasGoal(k)}">🎯 ${hasGoal(k)?"Goal set":"Set as goal"}</button>`;
+function ring(p,sz){const r=sz/2-5,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rg-b"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rg-f" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
+// keep goals in account sync / backups
+const _allData10=allData;allData=function(){const d=_allData10();d.goals=GOALS;return d};
+const _applyData10=applyData;applyData=function(d){_applyData10(d);if(d&&Array.isArray(d.goals)){GOALS=d.goals.filter(g=>g&&typeof g.k=="string"&&/^(ps:\d+|col:[a-z0-9-]+)$/.test(g.k)).slice(0,60);try{localStorage.setItem("cc-goals",JSON.stringify(GOALS))}catch(e){}}};
+// ---------- hearts on every tile + in the card window
+const _pkTile10=pkTile;pkTile=function(id,cm,gen){const h=_pkTile10(id,cm,gen);if(owned(id)&&!isWant(id))return h;return h.replace(/<\/article>$/,`<button class="wish-b${isWant(id)?" on":""}" data-wish="${esc(id)}" aria-pressed="${isWant(id)}" aria-label="${isWant(id)?"Remove from":"Add to"} wishlist" title="Wishlist">${heartSVG(isWant(id))}</button></article>`)};
+const _cardHTML10=cardHTML;cardHTML=function(c){const h=_cardHTML10(c);if(owned(c.id)&&!isWant(c.id))return h;return h.replace(/<article class="card([^"]*)">/,`<article class="card$1"><button class="wish-b${isWant(c.id)?" on":""}" data-wish="${esc(c.id)}" aria-pressed="${isWant(c.id)}" aria-label="${isWant(c.id)?"Remove from":"Add to"} wishlist" title="Wishlist">${heartSVG(isWant(c.id))}</button>`)};
+function wishSync(id){document.querySelectorAll(`[data-wish="${CSS.escape(id)}"]`).forEach(b=>{const on=isWant(id);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.innerHTML=b.classList.contains("wish-dlg")?`${heartSVG(on)}<span>${on?"On wishlist":"Wishlist"}</span>`:heartSVG(on);b.setAttribute("aria-label",(on?"Remove from":"Add to")+" wishlist")})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-wish]");if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.wish;if(owned(id)&&!isWant(id)){toast("You already own this card");return}setWant(id,!isWant(id));wishSync(id);b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),350);toast(isWant(id)?"Added to your wishlist ♥":"Removed from your wishlist");if(VIEW=="wishlist")render()},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goal]");if(!b)return;e.preventDefault();toggleGoal(b.dataset.goal);if(VIEW=="wishlist"||VIEW=="home")render();else b.outerHTML=goalBtn(b.dataset.goal)});
+function dlgExtras(){const d=$("dlg");if(!d||!d.open)return;const id=DLG&&DLG.id;if(!id||!BYID[id])return;d.querySelectorAll(".dlg-bar").forEach(x=>x.remove());
+ const L=dlgList(),i=L.indexOf(id);
+ d.insertAdjacentHTML("beforeend",`<div class="dlg-bar"><button class="wish-dlg${isWant(id)?" on":""}" data-wish="${esc(id)}" aria-pressed="${isWant(id)}">${heartSVG(isWant(id))}<span>${isWant(id)?"On wishlist":"Wishlist"}</span></button>${L.length>1&&i>=0?`<div class="dlg-nav"><button data-dlgmv="-1" aria-label="Previous card"${i>0?"":" disabled"}>‹</button><span>${i+1} / ${L.length}</span><button data-dlgmv="1" aria-label="Next card"${i<L.length-1?"":" disabled"}>›</button></div>`:""}</div>`)}
+function dlgList(){return [...new Set([...$("app").querySelectorAll("[data-open]")].map(b=>b.dataset.open))].filter(id=>BYID[id])}
+function dlgMove(st){const L=dlgList(),i=L.indexOf(DLG.id),j=i+st;if(i<0||j<0||j>=L.length)return;const box=$("dlg");box.classList.remove("sl-l","sl-r");void box.offsetWidth;openCard(L[j]);box.classList.add(st>0?"sl-l":"sl-r")}
+const _openCard10=openCard;openCard=function(id){_openCard10(id);setTimeout(dlgExtras,0)};
+const _drawDlg10=drawDlg;drawDlg=function(){_drawDlg10();setTimeout(dlgExtras,0)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dlgmv]");if(b){e.preventDefault();dlgMove(+b.dataset.dlgmv)}});
+document.addEventListener("keydown",e=>{if(!$("dlg").open||e.target.closest&&e.target.closest("input,textarea,select"))return;if(e.key=="ArrowRight"&&!e.shiftKey){if(document.querySelector("[data-dlgmv]")){e.preventDefault();e.stopPropagation();dlgMove(1)}}else if(e.key=="ArrowLeft"&&!e.shiftKey){if(document.querySelector("[data-dlgmv]")){e.preventDefault();e.stopPropagation();dlgMove(-1)}}},true);
+(()=>{let sx=0,sy=0,st=0;const d=$("dlg");d.addEventListener("touchstart",e=>{if(e.touches.length!=1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+ d.addEventListener("touchend",e=>{if(!SET.swipe||!sx)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;if(Date.now()-st>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;if(e.target.closest("input,textarea,select,.sn,[contenteditable]"))return;dlgMove(dx<0?1:-1)},{passive:true})})();
+// ---------- bulk edit: wishlist buttons in the selection bar
+const _selUpd10=selUpd;selUpd=function(){_selUpd10();const bar=$("selbar");if(!bar||!(SELM||SEL.size))return;const c=bar.querySelector('[data-sel="clear"]');if(c&&!bar.querySelector('[data-sel="wish"]'))c.insertAdjacentHTML("beforebegin",`<button class="btn sm" data-sel="wish"${SEL.size?"":" disabled"}>♥ Wishlist</button><button class="btn sm" data-sel="unwish"${SEL.size?"":" disabled"}>Remove ♥</button><button class="btn sm" data-sel="none"${SEL.size?"":" disabled"}>Select none</button>`)};
+document.addEventListener("click",e=>{const b=e.target.closest('[data-sel="wish"],[data-sel="unwish"],[data-sel="none"]');if(!b)return;e.stopImmediatePropagation();const k=b.dataset.sel;if(k=="none"){SEL.clear();selUpd();return}
+ const s0=snap();let n=0;[...SEL].forEach(id=>{if(k=="wish"){if(!owned(id)&&!isWant(id)){setWant(id,true);n++}}else if(isWant(id)){setWant(id,false);n++}});
+ toastX(k=="wish"?`Added ${n} card${n==1?"":"s"} to your wishlist`:`Removed ${n} card${n==1?"":"s"} from your wishlist`,[["Undo",()=>restore(s0)]]);[...SEL].forEach(wishSync)},true);
+// ---------- quick add
+const QAS={q:"",recent:[],open:false};
+function qaEnsure(){if($("qa"))return;document.body.insertAdjacentHTML("beforeend",`<div id="qa" class="qa" hidden role="dialog" aria-modal="true" aria-label="Quick add"><div class="qa-box"><header><b>⚡ Quick add</b><span class="st">Type a card, press Enter to add the top match. Every card in your collections.</span><button class="qa-x" data-qax aria-label="Close">×</button></header><div class="qa-in"><input id="qaq" type="search" placeholder="e.g. charizard base 4, curry 2021, pisilli…" autocomplete="off" aria-label="Search cards to add"></div><div id="qares" class="qa-res" role="listbox" aria-label="Matching cards"></div><footer id="qarec"></footer></div></div>`)}
+function qaOpen(){qaEnsure();QAS.open=true;$("qa").hidden=false;document.body.classList.add("qa-on");const q=$("qaq");q.value=QAS.q;qaDraw();setTimeout(()=>q.focus(),30);if(!PKD)pkLoad().then(qaDraw).catch(()=>{})}
+function qaClose(){QAS.open=false;if($("qa"))$("qa").hidden=true;document.body.classList.remove("qa-on");if(QAS.recent.length&&!$("dlg").open)refresh()}
+function qaSearch(q){q=q.trim().toLowerCase();if(q.length<2)return [];const W=q.split(/\s+/);const out=[];const pool=Object.values(BYID);
+ for(const c of pool){const hay=(c._qh||(c._qh=`${c.player} ${c.setLabel} ${c.num} #${c.num} ${(c.sdate||"").slice(0,4)} ${c.prarity||c.tier||""}`.toLowerCase()));if(W.every(w=>hay.includes(w))){const nm=c.player.toLowerCase();let sc=(nm==W[0]?0:nm.startsWith(W[0])?1:2)+(c.l&&c.l!="en"?1:0);out.push([sc,c]);if(out.length>600)break}}
+ out.sort((a,b)=>a[0]-b[0]||String(a[1].sdate||"").localeCompare(String(b[1].sdate||"")));return out.slice(0,40).map(x=>x[1])}
+function qaDraw(){const box=$("qares");if(!box)return;const L=qaSearch(QAS.q);
+ box.innerHTML=QAS.q.trim().length<2?`<p class="st qa-tip">Start typing a Pokémon, player, set or number.${PKD?"":" Loading the Pokémon cards…"}</p>`:!L.length?`<p class="st qa-tip">No cards match “${esc(QAS.q)}”.</p>`:L.map((c,i)=>{const n=nOwn(c.id);return `<div class="qa-r${i==0?" first":""}" role="option"><button class="qa-open" data-open="${esc(c.id)}" data-qaopen>${miniThumb(c)}<span class="qa-t"><b>${esc(c.player)}</b><small>${esc(c.setLabel)} · #${esc(c.num)}${c.sdate?" · "+esc(String(c.sdate).slice(0,4)):""}${c.val!=null?" · "+money(c.val):""}</small></span></button>${n?`<span class="qa-n">×${n}</span>`:""}<button class="btn sm qa-w${isWant(c.id)?" on":""}" data-wish="${esc(c.id)}" aria-label="Wishlist">${heartSVG(isWant(c.id))}</button><button class="btn sm pri" data-qaadd="${esc(c.id)}">+1 Own</button></div>`}).join("");
+ const R=$("qarec");if(R)R.innerHTML=QAS.recent.length?`<b>Added just now:</b> ${QAS.recent.slice(0,8).map(r=>`<span class="qa-chip">${esc(r.n)} <button data-qaundo="${esc(r.id)}" aria-label="Undo adding ${esc(r.n)}">undo</button></span>`).join("")}`:""}
+function qaAdd(id){const c=BYID[id];if(!c)return;addCopy(id,basePars(c)[0].k);QAS.recent.unshift({id,n:`${c.player} #${c.num}`});toast(`Added ${c.player} #${c.num} · you own ${nOwn(id)}`);qaDraw()}
+document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-quickadd]")){e.preventDefault();qaOpen();return}if(t.closest("[data-qax]")||t.id=="qa"){qaClose();return}
+ const a=t.closest("[data-qaadd]");if(a){qaAdd(a.dataset.qaadd);return}
+ const u=t.closest("[data-qaundo]");if(u){const id=u.dataset.qaundo,e2=OWN[id];if(e2){const ks=Object.keys(e2.v);const k=ks.find(x=>e2.v[x].length);if(k){e2.v[k].pop();prune(id);persist()}}QAS.recent=QAS.recent.filter((r,i)=>!(r.id==id&&i==QAS.recent.findIndex(x=>x.id==id)));qaDraw();return}
+ if(t.closest("[data-qaopen]")){qaClose()}});
+document.addEventListener("input",e=>{if(e.target.id=="qaq"){QAS.q=e.target.value;clearTimeout(QAS._t);QAS._t=setTimeout(qaDraw,120)}});
+document.addEventListener("keydown",e=>{if(QAS.open){if(e.key=="Escape"){e.preventDefault();qaClose()}else if(e.key=="Enter"&&e.target.id=="qaq"){e.preventDefault();const L=qaSearch(QAS.q);if(L[0])qaAdd(L[0].id)}return}
+ if((e.key=="q"||e.key=="Q")&&!e.metaKey&&!e.ctrlKey&&!(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))&&!$("dlg").open){e.preventDefault();qaOpen()}},true);
+// ---------- nav: extra links, quick add, mobile bottom bar
+const NAVICO={home:"🏠",pokemon:"<i class=\"pbi\"></i>",dex:"📟",binders:"📒",mine:"🗂️",stats:"📊",wishlist:"♥"};
+const _nav10=nav;nav=function(cur){_nav10(cur);const n=$("nav");const m=n.querySelector(".nv-mine");
+ if(m&&!n.querySelector(".nv-stats"))m.insertAdjacentHTML("afterend",`<a href="#stats" class="nv-stats" title="Collection stats"${cur=="stats"?' aria-current="page"':""}>📊<span class="nvl"> Stats</span></a><a href="#wishlist" class="nv-wishlist" title="Wishlist & goals"${cur=="wishlist"?' aria-current="page"':""}>♥<span class="nvl"> Wishlist</span>${wantIds().length?` <span class="nv-n">${wantIds().length}</span>`:""}</a>`);
+ const ab=n.querySelector(".addbtn");if(ab&&!n.querySelector("[data-quickadd]"))ab.insertAdjacentHTML("beforebegin",`<button class="btn sm qa-btn" data-quickadd title="Quick add (press Q)" aria-label="Quick add">⚡<span class="nvl"> Quick add</span></button>`);
+ bnavDraw(cur)};
+function bnavDraw(cur){let b=$("bnav");if(!b){document.body.insertAdjacentHTML("beforeend",`<nav id="bnav" class="bnav" aria-label="Main menu"></nav><div id="bmore" class="bmore" hidden></div>`);b=$("bnav")}
+ const pkOn=["pokemon","trainers","exclusives","sets","cards","dex","trait"].includes(cur);const act=k=>k==cur||(k=="pokemon"&&pkOn&&cur!="dex");
+ b.innerHTML=[["home","Home"],["pokemon","Pokémon"],["dex","Pokédex"],["binders","Binders"],["mine","Collection"]].map(([k,t])=>`<a href="#${k}"${act(k)?' aria-current="page"':""}><span aria-hidden="true">${NAVICO[k]}</span>${t}</a>`).join("")+`<button data-bmore aria-expanded="false"><span aria-hidden="true">☰</span>More</button>`;
+ $("bmore").innerHTML=`<div class="bm-in">${[["soccer","⚽ Soccer"],["basketball","🏀 Basketball"],["stats","📊 Stats"],["wishlist","♥ Wishlist & goals"],["cart","🛒 Cart"],["notes","📝 Notes"],["settings","⚙ Settings"]].map(([k,t])=>`<a href="#${k}">${t}</a>`).join("")}<button class="btn pri" data-quickadd>⚡ Quick add</button><button class="btn on" data-addcard="">+ Add card</button></div>`;
+ document.body.classList.toggle("has-bnav",!!SET.bottomNav)}
+document.addEventListener("click",e=>{const m=e.target.closest("[data-bmore]");const bm=$("bmore");if(m){bm.hidden=!bm.hidden;m.setAttribute("aria-expanded",!bm.hidden);return}if(bm&&!bm.hidden&&(!e.target.closest("#bmore")||e.target.closest("a,button")))bm.hidden=true});
+// ---------- home
+const _home10=home;
+home=function(){const st=collStats(),L=level(st),B=badges(st);const h=_home10();
+ const KO=Object.keys(OWN);const rec=st.ids.map(id=>{const cs=copies(id);const d=cs.map(x=>x.d||"").sort().pop()||"";return [d,KO.indexOf(id),id]}).sort((a,b)=>b[0].localeCompare(a[0])||b[1]-a[1]).slice(0,10).map(x=>BYID[x[2]]);
+ const top=st.ids.map(id=>BYID[id]).filter(c=>c.val!=null).sort((a,b)=>b.val-a.val).slice(0,6);
+ const W=wantIds().map(id=>BYID[id]);const gi=GOALS.map(g=>[g,goalInfo(g)]).filter(x=>x[1]).slice(0,4);
+ const hero=`<header class="hero band home-hero"><div class="wrap"><div class="hh-grid"><div><p class="hh-k">Welcome back, collector</p><h1>My Card <b>Collections</b></h1><p>Pokémon, soccer and basketball cards in one place. Press <kbd>Q</kbd> to quick add a card.</p>
+  <div class="hh-act"><button class="btn pri big" data-quickadd>⚡ Quick add</button><button class="btn on big" data-addcard="">+ Add card</button><a class="btn big ghost" href="#dex">📟 My Pokédex</a><a class="btn big ghost" href="#stats">📊 Stats</a></div></div>
+  <div class="tcard" aria-label="Collector card"><div class="tc-top"><span>COLLECTOR CARD</span><span>Lv. ${L.lv}</span></div><div class="tc-rank">${esc(L.rank)}</div><div class="xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(L.pct*100)}" aria-label="Progress to the next level"><i style="width:${(L.pct*100).toFixed(1)}%"></i></div><small>${L.need.toLocaleString()} XP to level ${L.lv+1}</small>
+  <dl><div><dt>Cards</dt><dd>${st.n.toLocaleString()}</dd></div><div><dt>Copies</dt><dd>${st.cps.toLocaleString()}</dd></div><div><dt>Pokédex</dt><dd>${st.dex}<small>/1025</small></dd></div><div><dt>Value</dt><dd>${money(st.val)}</dd></div><div><dt>Spent</dt><dd>${money(st.spent)}</dd></div><div><dt>Badges</dt><dd>${B.filter(b=>b.on).length}<small>/${B.length}</small></dd></div></dl></div></div></div></header>`;
+ const strip=(title,more,items,empty)=>`<section class="hstrip"><div class="hs-h"><h2>${title}</h2>${more}</div>${items.length?`<div class="hs-row">${items.join("")}</div>`:`<p class="st hs-empty">${empty}</p>`}</section>`;
+ const cardChip=c=>`<button class="hcard" data-open="${esc(c.id)}">${miniThumb(c)}<b>${esc(c.player)}</b><small>${esc(c.setLabel)} #${esc(c.num)}</small>${c.val!=null?`<em>${money(c.val)}</em>`:""}</button>`;
+ const extra=`<div class="band home-extra"><div class="wrap">
+  <section class="hbadges"><div class="hs-h"><h2>Badges</h2><span class="st">${B.filter(b=>b.on).length} of ${B.length} earned</span></div><ul class="bdg-l">${B.map(badgeHTML).join("")}</ul></section>
+  ${strip("Recently added",`<a href="#mine">My Collection →</a>`,rec.map(cardChip),"Cards you add will show up here.")}
+  ${strip("Most valuable",`<a href="#stats">See stats →</a>`,top.map(cardChip),"Prices appear once you own cards with a market price.")}
+  ${strip("♥ Wishlist",`<a href="#wishlist">Wishlist & goals →</a>`,W.slice(0,10).map(cardChip),"Tap the heart on any card to add it to your wishlist.")}
+  <section class="hstrip"><div class="hs-h"><h2>🎯 Set goals</h2><a href="#wishlist">All goals →</a></div>${gi.length?`<div class="goal-row">${gi.map(([g,i])=>goalCard(g,i,true)).join("")}</div>`:`<p class="st hs-empty">Open any set or collection and press “🎯 Set as goal” to track it here.</p>`}</section>
+ </div></div>`;
+ return h.replace(/^\s*<header[\s\S]*?<\/header>/,hero)+extra};
+function goalCard(g,i,small){return `<article class="goal${i.pct>=1?" done":""}"><a href="${i.href}" class="goal-l">${ring(i.pct,small?64:84)}<span class="goal-p">${Math.floor(i.pct*100)}%</span></a><div class="goal-b2"><a href="${i.href}"><b>${esc(i.name||"Set")}</b></a><small>${i.own} of ${i.tot} cards${i.pct>=1?" · complete! 🏆":` · ${i.tot-i.own} to go`}</small>${i.pct<1?`<small>About ${money(i.cost)} to finish${i.unp?` (+${i.unp} without a price)`:""}</small>`:""}${small?"":`<div class="goal-a"><a class="btn sm" href="${i.href}">Open</a>${g.k.startsWith("ps:")?`<button class="btn sm" data-goalmiss="${esc(g.k)}">Show missing</button>`:""}<button class="btn sm" data-goalwish="${esc(g.k)}">♥ Wishlist the missing</button><button class="btn sm" data-binderfrom="goal" data-k="${esc(g.k)}">📒 Make a binder</button><button class="btn sm" data-goal="${esc(g.k)}">Remove goal</button></div>`}</div></article>`}
+document.addEventListener("click",e=>{const m=e.target.closest("[data-goalmiss]");if(m){PSUI.own="miss";location.hash="#set-"+m.dataset.goalmiss.slice(3);return}
+ const w=e.target.closest("[data-goalwish]");if(w){const i=goalInfo({k:w.dataset.goalwish});if(!i)return;const s0=snap();let n=0;i.miss.forEach(c=>{if(!isWant(c.id)){setWant(c.id,true);n++}});toastX(`Added ${n} missing card${n==1?"":"s"} to your wishlist`,[["Undo",()=>{restore(s0);render()}]]);render()}});
+// ---------- wishlist & goals page
+const WSUI={sort:"dear",sec:"all"};
+function wishView(){const W=wantIds().map(id=>BYID[id]).filter(c=>WSUI.sec=="all"||secOf(c)==WSUI.sec);const tot=W.reduce((a,c)=>a+cval(c),0);
+ W.sort(WSUI.sort=="dear"?(a,b)=>cval(b)-cval(a):WSUI.sort=="cheap"?(a,b)=>(a.val??1e9)-(b.val??1e9):WSUI.sort=="az"?(a,b)=>a.player.localeCompare(b.player):(a,b)=>String(a.sdate||"").localeCompare(String(b.sdate||"")));
+ const gi=GOALS.map(g=>[g,goalInfo(g)]).filter(x=>x[1]);
+ const sugg=PKD?PSETS().map((s,i)=>{const L=(setCards()[i]||[]);const o=L.filter(owned).length;return {i,n:s[0],o,t:L.length}}).filter(x=>x.o>0&&x.o<x.t&&!hasGoal("ps:"+x.i)).sort((a,b)=>b.o/b.t-a.o/a.t).slice(0,4):[];
+ return `<header class="hero band wish-hero"><div class="wrap"><h1>♥ Wishlist <b>&amp; goals</b></h1><p>Cards you want and sets you're working on. Tap the heart on any card to add it here.</p>${statHTML([["On wishlist",wantIds().length],["Wishlist cost",money(wantIds().reduce((a,id)=>a+cval(BYID[id]),0))],["Set goals",GOALS.length],["Goals complete",gi.filter(x=>x[1].pct>=1).length]])}</div></header>
+ <main class="band"><div class="wrap">
+ <section class="wsec"><div class="hs-h"><h2>🎯 Set goals</h2></div>${gi.length?`<div class="goal-grid">${gi.map(([g,i])=>goalCard(g,i)).join("")}</div>`:`<p class="st">No goals yet. Open a set (Pokémon → Sets) or a collection and press “🎯 Set as goal”.</p>`}
+ ${sugg.length?`<div class="sugg"><b>You're close on these sets:</b> ${sugg.map(x=>`<span class="sg">${esc(x.n)} <small>${x.o}/${x.t}</small> ${goalBtn("ps:"+x.i)}</span>`).join("")}</div>`:""}
+ ${!PKD?`<p class="st">Loading Pokémon sets…</p>`:""}</section>
+ <section class="wsec"><div class="hs-h"><h2>♥ Wishlist</h2><div class="ctl"><select data-wui="sec" aria-label="Section">${[["all","All sections"],["pokemon","Pokémon"],["soccer","Soccer"],["basketball","Basketball"]].map(([v,t])=>`<option value="${v}"${WSUI.sec==v?" selected":""}>${t}</option>`).join("")}</select><select data-wui="sort" aria-label="Sort">${[["dear","Most expensive"],["cheap","Cheapest"],["az","Name A–Z"],["old","Oldest"]].map(([v,t])=>`<option value="${v}"${WSUI.sort==v?" selected":""}>${t}</option>`).join("")}</select>${W.length?`<button class="btn sm pri" data-wishcart>🛒 Add all to cart</button>`:""}</div></div>
+ <p class="st">${W.length} card${W.length==1?"":"s"} · about ${money(tot)} at market price</p>
+ ${W.length?`<div class="pk-grid">${W.map(c=>c.pk?pkTile(c.id):cardHTML(c)).join("")}</div>`:`<div class="empty-state"><div class="es-i" aria-hidden="true">♥</div><p>Your wishlist is empty. Tap the heart on any card, or select several cards and press “♥ Wishlist”.</p><a class="btn pri" href="#pokemon">Browse Pokémon cards</a></div>`}
+ </section></div></main>`}
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.wui){WSUI[t.dataset.wui]=t.value;render()}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-wishcart]")){const ids=wantIds().map(id=>BYID[id]).filter(c=>WSUI.sec=="all"||secOf(c)==WSUI.sec).map(c=>c.id);const s0=snap();const n=bulkCart(ids);saveCart&&saveCart();cartBadge&&cartBadge();toastX(`Added ${n} card${n==1?"":"s"} to your cart`,[["Undo",()=>restore(s0)]])}});
+// ---------- goal buttons on set pages and collection pages
+const _pkSetPage10=pkSetPage;pkSetPage=function(i){const h=_pkSetPage10(i);return h.replace(/<\/h1>/,`</h1><div class="goal-wrap">${goalBtn("ps:"+i)}</div>`)};
+const _coll10=coll;coll=function(ck){const h=_coll10(ck);return h.replace(/<\/h1>/,`</h1><div class="goal-wrap">${goalBtn("col:"+ck)}</div>`)};
+// ---------- stats dashboard
+const STUI={sec:"all"};
+function barsHTML(rows,opt={}){const mx=Math.max(1,...rows.map(r=>r[1]));const fmt=opt.money?money:(v=>v.toLocaleString());
+ return `<div class="hbars">${rows.map(([k,v,c,sub])=>`<div class="hb" title="${esc(k)}: ${esc(fmt(v))}${sub?" · "+esc(sub):""}"><span class="hb-k">${esc(k)}</span><span class="hb-t"><i style="width:${(v/mx*100).toFixed(1)}%;${c?`background:${c}`:""}"></i></span><span class="hb-v">${fmt(v)}${sub?` <small>${esc(sub)}</small>`:""}</span></div>`).join("")}</div>`}
+function colsHTML(rows,opt={}){if(!rows.length)return `<p class="st">Nothing to show yet.</p>`;const mx=Math.max(1,...rows.map(r=>r[1]));const W=Math.max(320,rows.length*28),H=170;const bw=Math.max(6,Math.min(22,W/rows.length-6));
+ return `<div class="vcol" role="img" aria-label="${esc(opt.label||"Chart")}"><svg viewBox="0 0 ${W} ${H+28}" preserveAspectRatio="none" style="width:100%;height:${H+28}px">${[.25,.5,.75,1].map(f=>`<line x1="0" x2="${W}" y1="${(H-H*f).toFixed(1)}" y2="${(H-H*f).toFixed(1)}" class="gl"/>`).join("")}${rows.map(([k,v],i)=>{const x=i*(W/rows.length)+(W/rows.length-bw)/2,h=Math.max(v?2:0,v/mx*(H-8));return `<g class="vc"><title>${esc(k)}: ${v.toLocaleString()}</title><rect x="${x.toFixed(1)}" y="0" width="${(W/rows.length).toFixed(1)}" height="${H}" fill="transparent"/><path d="M${x.toFixed(1)},${H} v${-(h-4).toFixed(1)} q0,-4 4,-4 h${(bw-8).toFixed(1)} q4,0 4,4 v${(h-4).toFixed(1)} z" class="vb"/>${rows.length<=24||i%Math.ceil(rows.length/12)==0?`<text x="${(x+bw/2).toFixed(1)}" y="${H+16}" text-anchor="middle">${esc(String(k).length>6?String(k).slice(-4):k)}</text>`:""}</g>`}).join("")}<line x1="0" x2="${W}" y1="${H}" y2="${H}" class="ax"/></svg><span class="vc-max">max ${mx.toLocaleString()}</span></div>`}
+function lineHTML(pts,label){if(pts.length<2)return `<p class="st">${pts.length?"One day recorded so far: "+money(pts[0][1])+". A new point is saved each day you open the site, so the line grows over time.":"Nothing recorded yet."}</p>`;
+ const W=640,H=180,P=8;const xs=pts.map((p,i)=>i),ys=pts.map(p=>p[1]);const mn=Math.min(...ys),mx=Math.max(...ys),rg=mx-mn||1;
+ const X=i=>P+i/(pts.length-1)*(W-2*P),Y=v=>H-P-(v-mn)/rg*(H-2*P);const d=pts.map((p,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+ return `<div class="lchart" data-pts='${esc(JSON.stringify(pts))}'><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px" role="img" aria-label="${esc(label)}"><path d="${d} L${X(pts.length-1).toFixed(1)},${H} L${X(0).toFixed(1)},${H}z" class="la"/><path d="${d}" class="ll"/><line class="lx" x1="0" x2="0" y1="0" y2="${H}" hidden/><circle class="ld" r="5" hidden/></svg><div class="ltip" hidden></div><div class="lax"><span>${esc(pts[0][0])}</span><span>${esc(pts[pts.length-1][0])}</span></div></div>`}
+document.addEventListener("pointermove",e=>{const lc=e.target.closest&&e.target.closest(".lchart");if(!lc)return;const pts=JSON.parse(lc.dataset.pts);const r=lc.querySelector("svg").getBoundingClientRect();const f=Math.max(0,Math.min(1,(e.clientX-r.left-8*r.width/640)/(r.width-16*r.width/640)));const i=Math.round(f*(pts.length-1));
+ const ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),rg=mx-mn||1;const X=8+i/(pts.length-1)*624,Y=180-8-(pts[i][1]-mn)/rg*164;
+ const l=lc.querySelector(".lx"),d=lc.querySelector(".ld"),t=lc.querySelector(".ltip");l.hidden=d.hidden=t.hidden=false;l.setAttribute("x1",X);l.setAttribute("x2",X);d.setAttribute("cx",X);d.setAttribute("cy",Y);t.innerHTML=`<b>${money(pts[i][1])}</b> ${esc(pts[i][0])}`;t.style.left=Math.min(r.width-140,Math.max(0,X/640*r.width-60))+"px"});
+document.addEventListener("pointerleave",e=>{if(e.target.classList&&e.target.classList.contains("lchart"))e.target.querySelectorAll(".lx,.ld,.ltip").forEach(x=>x.hidden=true)},true);
+function statsView(){const st=collStats();let ids=st.ids;if(STUI.sec!="all")ids=ids.filter(id=>secOf(BYID[id])==STUI.sec);const C=ids.map(id=>BYID[id]);
+ const val=C.reduce((a,c)=>a+cval(c),0),cps=ids.reduce((a,id)=>a+nOwn(id),0),spent=ids.reduce((a,id)=>a+copies(id).reduce((b,x)=>b+(x.p||0),0),0);
+ const byCol={};C.forEach(c=>{const k=c.pk?"pokemon":colOfCard(c);(byCol[k]||(byCol[k]=[0,0]));byCol[k][0]+=cval(c);byCol[k][1]++});
+ const colRows=Object.entries(byCol).map(([k,[v,n]])=>[colName(k),+v.toFixed(2),"",`${n} card${n==1?"":"s"}`]).sort((a,b)=>b[1]-a[1]);
+ const yr={};C.forEach(c=>{const y=String(c.sdate||c.yr||"").slice(0,4);if(/^\d{4}$/.test(y))yr[y]=(yr[y]||0)+1});const ys=Object.keys(yr).sort();const yRows=[];if(ys.length)for(let y=+ys[0];y<=+ys[ys.length-1];y++)yRows.push([String(y),yr[y]||0]);
+ const ty={};C.filter(c=>c.pk&&c.ty).forEach(c=>{const t=c.ty[0];ty[t]=(ty[t]||0)+1});const ECOL={G:"#78c850",R:"#f08030",W:"#6890f0",L:"#f8d030",P:"#a040a0",F:"#c03028",D:"#705848",M:"#b8b8d0",Y:"#ee99ac",N:"#7038f8",C:"#a8a878"};
+ const tyRows=Object.entries(ty).map(([k,v])=>[ENAME[k]||k,v,ECOL[k]||""]).sort((a,b)=>b[1]-a[1]);
+ const rar={};C.forEach(c=>{const r=c.prarity||c.tier||"Other";rar[r]=(rar[r]||0)+1});const rarRows=Object.entries(rar).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const gr={};ids.forEach(id=>copies(id).forEach(x=>{gr[x.g]=(gr[x.g]||0)+1}));const grRows=Object.entries(gr).sort((a,b)=>b[1]-a[1]);
+ const top=C.filter(c=>c.val!=null).sort((a,b)=>b.val-a.val).slice(0,10);
+ const sets=PKD?PSETS().map((s,i)=>{const L=setCards()[i]||[];const o=L.filter(owned).length;return [s[0],o,L.length,i]}).filter(x=>x[1]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]).slice(0,10):[];
+ const H=vhist().map(x=>[x.d,x.v]);
+ const acq={};ids.forEach(id=>copies(id).forEach(x=>{if(x.d){const m=x.d.slice(0,7);acq[m]=(acq[m]||0)+1}}));const am=Object.keys(acq).sort();
+ const art={};C.forEach(c=>{const a=((c.desc||"").match(/Illus\. ([^·]+)/)||[])[1];if(a)art[a.trim()]=(art[a.trim()]||0)+1});const artRows=Object.entries(art).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const panel=(t,body,cls)=>`<section class="spanel${cls?" "+cls:""}"><h2>${t}</h2>${body}</section>`;
+ return `<header class="hero band stats-hero"><div class="wrap"><h1>📊 Collection <b>stats</b></h1><p>How your collection breaks down. Values use the saved market prices (${esc(PKD&&PKD.pdate||"saved")}).</p>
+ <div class="seg stat-seg" role="group" aria-label="Section">${[["all","Everything"],["pokemon","Pokémon"],["soccer","Soccer"],["basketball","Basketball"]].map(([k,t])=>`<button data-sui="${k}" aria-pressed="${STUI.sec==k}">${t}</button>`).join("")}</div>
+ ${statHTML([["Cards",C.length.toLocaleString()],["Copies",cps.toLocaleString()],["Market value",money(val)],["Spent",money(spent)],["Gain",`<span class="${val-spent>=0?"gain":"loss"}">${val-spent>=0?"+":"−"}${money(Math.abs(val-spent))}</span>`],["Average card",C.length?money(val/C.length):"—"]])}</div></header>
+ <main class="band"><div class="wrap"><div class="sgrid">
+ ${panel("Value over time",lineHTML(H,"Collection value by day")+`<p class="st">Saved once a day in this browser.</p>`,"wide")}
+ ${panel("Value by collection",colRows.length?barsHTML(colRows,{money:true}):`<p class="st">No owned cards yet.</p>`)}
+ ${panel("Most valuable cards",top.length?`<ol class="toplist">${top.map(c=>`<li><button data-open="${esc(c.id)}">${miniThumb(c)}<span><b>${esc(c.player)}</b><small>${esc(c.setLabel)} #${esc(c.num)}</small></span><em>${money(c.val)}</em></button></li>`).join("")}</ol>`:`<p class="st">No priced cards yet.</p>`)}
+ ${panel("Cards by release year",colsHTML(yRows,{label:"Owned cards by release year"}),"wide")}
+ ${panel("Pokémon cards by energy type",tyRows.length?barsHTML(tyRows):`<p class="st">No Pokémon cards yet.</p>`)}
+ ${panel("Rarity",rarRows.length?barsHTML(rarRows):`<p class="st">—</p>`)}
+ ${panel("Closest to complete (Pokémon sets)",sets.length?barsHTML(sets.map(([n,o,t,i])=>[n,Math.round(o/t*100),"",`${o}/${t}`])).replace(/(\d+) <small>/g,"$1% <small>"):`<p class="st">Own a Pokémon card to see set progress.</p>`)}
+ ${panel("Grades",grRows.length?barsHTML(grRows):`<p class="st">—</p>`)}
+ ${panel("Top illustrators",artRows.length?barsHTML(artRows):`<p class="st">—</p>`)}
+ ${panel("Copies added by month",am.length?colsHTML(am.map(m=>[m,acq[m]]),{label:"Copies by month acquired"}):`<p class="st">Add an “acquired” date to your copies to see this.</p>`)}
+ </div></div></main>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sui]");if(b){STUI.sec=b.dataset.sui;render()}});
+// ---------- My Collection: include Pokémon cards, search, grid view
+Object.assign(MINE,{q:MINE.q||"",view:MINE.view||"grid"});
+const mineCards=()=>allOwnedIds().map(id=>BYID[id]).filter(c=>MINE.col=="all"||(MINE.col=="pokemon"?c.pk:!c.pk&&inCol(c,MINE.col)));
+const mineQ=c=>{const q=MINE.q.trim().toLowerCase();if(!q)return true;const h=`${c.player} ${c.setLabel} ${c.num}`.toLowerCase();return q.split(/\s+/).every(w=>h.includes(w))};
+mine=function(){const st=collStats();
+ return `<header class="hero band mine-hero"><div class="wrap"><h1>My <b>Collection</b></h1><p>Every copy you own across Pokémon, soccer and basketball. Tap a card to edit its copies, grade, price and date.</p>${statHTML([["Cards owned",st.n.toLocaleString()],["Copies",st.cps.toLocaleString()],["Graded",st.graded],["Spent",money(st.spent)],["Owned value",money(st.val)]])}</div></header>
+ <div class="bar band"><div class="wrap"><div class="ctl"><input id="mQ" type="search" placeholder="Search your cards…" value="${esc(MINE.q)}" aria-label="Search your cards"><select id="mCol" aria-label="Collection"><option value="all">All collections</option><option value="pokemon"${MINE.col=="pokemon"?" selected":""}>Pokémon</option>${colOrder().map(k=>`<option value="${k}"${MINE.col==k?" selected":""}>${esc(COLS[k].name)}</option>`).join("")}</select><select id="mSort" aria-label="Sort">${[["date","Newest added"],["value","Most valuable"],["paid","Price paid high–low"],["card","Set order"],["grade","Graded first"]].map(([v,t])=>`<option value="${v}"${MINE.sort==v?" selected":""}>${t}</option>`).join("")}</select><div class="seg" role="group" aria-label="View"><button data-mview="grid" aria-pressed="${MINE.view=="grid"}">▦ Cards</button><button data-mview="table" aria-pressed="${MINE.view=="table"}">☰ Table</button></div><button class="btn pri" data-quickadd>⚡ Quick add</button></div><div class="meta"><span id="mcount"></span><span class="save"></span></div></div></div><main class="band"><div class="wrap" id="mout"></div></main>`};
+fillMine=function(){if(!$("mout"))return;const KO=Object.keys(OWN);const cards=mineCards().filter(mineQ);
+ let rows=cards.flatMap(c=>copies(c.id).map(cp=>({...cp,c})));
+ const S={date:(a,b)=>(b.d||"").localeCompare(a.d||"")||KO.indexOf(b.c.id)-KO.indexOf(a.c.id),value:(a,b)=>cval(b.c)-cval(a.c),paid:(a,b)=>(b.p??-1)-(a.p??-1),card:(a,b)=>String(a.c.sdate||"").localeCompare(String(b.c.sdate||""))||(a.c.i||0)-(b.c.i||0),grade:(a,b)=>(a.g=="Raw")-(b.g=="Raw")}[MINE.sort]||((a,b)=>0);
+ rows.sort(S);
+ $("mcount").textContent=`${cards.length} card${cards.length==1?"":"s"} · ${rows.length} cop${rows.length==1?"y":"ies"} · ${money(rows.reduce((a,r)=>a+(r.p||0),0))} spent · ${money(cards.reduce((a,c)=>a+cval(c),0))} value`;
+ if(!rows.length){$("mout").innerHTML=`<div class="empty-state"><div class="es-i" aria-hidden="true">🗂️</div><p>${MINE.q?`None of your cards match “${esc(MINE.q)}”.`:"Nothing here yet. Use Quick add, or open any card and tap “+ Add copy”."}</p><button class="btn pri" data-quickadd>⚡ Quick add</button></div>`;return}
+ if(MINE.view=="grid"){const seen=new Set(),L=[];rows.forEach(r=>{if(!seen.has(r.c.id)){seen.add(r.c.id);L.push(r.c)}});$("mout").innerHTML=`<div class="pk-grid mine-grid">${L.map(c=>c.pk?pkTile(c.id):cardHTML(c)).join("")}</div>`;typeof pkLazy=="function"&&pkLazy();return}
+ $("mout").innerHTML=`<div class="tbl"><table class="stack"><thead><tr><th></th><th>Collection</th><th>Card</th><th>Version</th><th>Grade</th><th>Serial</th><th>Paid</th><th>Value</th><th>Acquired</th><th>Note</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="tthumb">${miniThumb(r.c)}</td><td data-l="Collection">${esc(r.c.pk?"Pokémon":r.c.cols.map(k=>COLS[k]?.name).filter(Boolean).join(", "))}</td><td data-l="Card"><button class="linkbtn" data-open="${esc(r.c.id)}">${esc(r.c.player)} <small>${esc(r.c.setLabel)} #${esc(r.c.num)}</small></button></td><td data-l="Version">${esc(r.pn||"Base")}${r.ppr?" "+runTxt(r.ppr):""}</td><td data-l="Grade"><span class="gr-pill${r.g!="Raw"?" g":""}">${esc(r.g)}</span></td><td class="n" data-l="Serial">${esc(r.s)||"—"}</td><td class="n" data-l="Paid">${money(r.p)}</td><td class="n" data-l="Value">${money(r.c.val)}</td><td class="n" data-l="Acquired">${esc(r.d||"—")}</td><td data-l="Note">${esc(r.n)}</td></tr>`).join("")}</tbody></table></div>`};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mview]");if(b){MINE.view=b.dataset.mview;document.querySelectorAll("[data-mview]").forEach(x=>x.setAttribute("aria-pressed",x==b));fillMine()}});
+document.addEventListener("input",e=>{if(e.target.id=="mQ"){MINE.q=e.target.value;clearTimeout(MINE._t);MINE._t=setTimeout(fillMine,150)}});
+document.addEventListener("change",e=>{if(e.target.id=="mSort"||e.target.id=="mCol")setTimeout(fillMine,0)});
+// ---------- binders: quick-start from a set goal, a collection or the wishlist
+function binderFrom(kind,k){let ids=[],name="Binder";if(kind=="goal"){const L=goalCards(k).slice().sort(natNum);ids=L.map(c=>c.id);const i=goalInfo({k});name=(i&&i.name)||"Set"}else if(kind=="wish"){ids=wantIds();name="Wishlist"}else if(kind=="owned"){ids=allOwnedIds().filter(id=>BYID[id].pk).sort((a,b)=>natNum(BYID[a],BYID[b]));name="My Pokémon cards"}
+ if(!ids.length){toast("No cards to put in a binder yet");return}const s0=snap();const b=newBinder(name.slice(0,40));const r=placeIds(b,ids.slice(0,1600),{p:0,s:0});saveBD();toastX(`Made “${b.name}” with ${r.placed} card${r.placed==1?"":"s"} on ${b.pages.length} page${b.pages.length==1?"":"s"}`,[["Undo",()=>restore(s0)]]);location.hash="#bk-"+b.id}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-binderfrom]");if(!b)return;e.preventDefault();binderFrom(b.dataset.binderfrom,b.dataset.k||"")});
+const _bindersView10=bindersView;bindersView=function(){const h=_bindersView10();if(BCUR)return h;const gi=GOALS.map(g=>[g,goalInfo(g)]).filter(x=>x[1]).slice(0,6);
+ return h.replace(/<\/main>\s*$/,"")+`<section class="bq"><div class="wrap"><div class="hs-h"><h2>Quick start</h2><span class="st">Make a binder filled in set order, ready to slot your cards into.</span></div><div class="bq-row">
+ <button class="bq-b" data-binderfrom="wish"><span aria-hidden="true">♥</span><b>Wishlist binder</b><small>${wantIds().length} card${wantIds().length==1?"":"s"} you want</small></button>
+ <button class="bq-b" data-binderfrom="owned"><span aria-hidden="true">◓</span><b>My Pokémon cards</b><small>Every Pokémon card you own, by set</small></button>
+ ${gi.map(([g,i])=>`<button class="bq-b" data-binderfrom="goal" data-k="${esc(g.k)}"><span aria-hidden="true">🎯</span><b>${esc(i.name)}</b><small>${i.tot} cards · ${i.own} owned</small></button>`).join("")}
+ ${gi.length?"":`<a class="bq-b ghost" href="#sets"><span aria-hidden="true">🎯</span><b>Pick a set</b><small>Set a goal on any set and it appears here</small></a>`}
+ </div></div></section></main>`};
+// ---------- sport sections: chase cards, best owned, recent
+const _sectionView10=sectionView;sectionView=function(sp){const h=_sectionView10(sp);const ks=sportCols(sp);const all=CARDS.filter(c=>ks.some(k=>inCol(c,k)));
+ const own=all.filter(c=>owned(c.id)),miss=all.filter(c=>!owned(c.id));const KO=Object.keys(OWN);
+ const chase=miss.filter(c=>c.val!=null).sort((a,b)=>b.val-a.val).slice(0,10);const best=own.filter(c=>c.val!=null).sort((a,b)=>b.val-a.val).slice(0,10);
+ const rec=own.slice().sort((a,b)=>KO.indexOf(b.id)-KO.indexOf(a.id)).slice(0,10);
+ const chip=c=>`<button class="hcard" data-open="${esc(c.id)}">${miniThumb(c)}<b>${esc(c.player)}</b><small>${esc(c.setLabel)} #${esc(c.num)}</small>${c.val!=null?`<em>${money(c.val)}</em>`:""}</button>`;
+ const strip=(t,L,empty)=>`<section class="hstrip"><div class="hs-h"><h2>${t}</h2></div>${L.length?`<div class="hs-row">${L.map(chip).join("")}</div>`:`<p class="st hs-empty">${empty}</p>`}</section>`;
+ const prog=ks.map(k=>{const cs=CARDS.filter(c=>inCol(c,k)),o=cs.filter(c=>owned(c.id)).length;return `<div class="sp-prog"><a href="#${k}"><b>${esc(COLS[k].name)}</b></a><span class="xp"><i style="width:${cs.length?(o/cs.length*100).toFixed(1):0}%"></i></span><small>${o}/${cs.length}</small>${goalBtn("col:"+k)}</div>`}).join("");
+ return h+`<div class="band"><div class="wrap sec-extra">${ks.length?`<section class="hstrip"><div class="hs-h"><h2>Progress</h2></div><div class="sp-progs">${prog}</div></section>`:""}${strip("🔥 Chase cards you don't own",chase,"No priced cards missing.")}${strip("💎 Your best cards",best,"Own a priced card to see it here.")}${strip("🕒 Recently added",rec,"Cards you add show up here.")}</div></div>`};
+// ---------- routes + render
+const _route10=route;route=function(){const h=(location.hash||"").slice(1);if(h=="stats"||h=="wishlist"){if($("dlg").open)$("dlg").close();VIEW=h;PKE=null;render();scrollTo(0,0);return}return _route10()};
+const _render10=render;render=function(){document.body.dataset.vibe=SET.vibe||"game";
+ if(VIEW=="stats"||VIEW=="wishlist"){document.body.dataset.col=VIEW;document.body.dataset.sport="";document.body.style.removeProperty("--c1");document.body.style.removeProperty("--c2");document.body.style.removeProperty("--acc");nav(VIEW);
+  $("app").innerHTML=VIEW=="stats"?statsView():wishView();typeof pkLazy=="function"&&pkLazy();setTimeout(()=>{ddEnhance();notesDraw()},0);if(!PKD)pkLoad().then(()=>{if(VIEW=="stats"||VIEW=="wishlist")render()}).catch(()=>{});return}
+ _render10();if(VIEW=="home"&&!PKD)pkLoad().then(()=>{if(VIEW=="home"&&!$("dlg").open)render()}).catch(()=>{})};
+pkLoad().then(()=>{vhistRecord();if(VIEW=="mine"&&!$("dlg").open)render()}).catch(()=>{});
 
 $("bkSave").addEventListener("click",()=>{const data={app:"my-card-collections",v:1,saved:new Date().toISOString(),copies:OWN,custom:CUST,binders:BD,cart:CART};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
