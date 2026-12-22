@@ -703,6 +703,16 @@ body.nopat .pk-name .pk-ic::after{display:none}
 .ap-t{flex:1;display:flex;flex-direction:column}.ap-t small{color:var(--mute);font-size:.8rem}
 .ap-b{display:flex;gap:6px;align-items:center}.ap-b .btn{min-width:36px;min-height:36px}.ap-b .btn[disabled]{opacity:.3}
 .ap-sw{position:relative;display:inline-block;width:42px;height:24px}.ap-sw input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}.ap-sw span{position:absolute;inset:0;border-radius:999px;background:#c8ccd6;transition:background .2s;pointer-events:none}.ap-sw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.ap-sw input:checked+span{background:#1d9a5b}.ap-sw input:checked+span::after{transform:translateX(18px)}.ap-sw input:focus-visible+span{outline:2px solid var(--link);outline-offset:2px}
+.ppeek{position:fixed;z-index:1200;width:270px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(15,23,42,.25);padding:12px 14px;font:500 .85rem/1.35 var(--fb);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.ppeek.on{opacity:1;transform:none}
+.pp-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pp-h b{font:700 1rem var(--fh)}.pp-x{font-size:.75rem;color:var(--mute);white-space:nowrap}
+.pp-m{color:var(--mute);font-size:.8rem;margin:2px 0 8px}
+.pp-p{font:700 1.5rem var(--fn);letter-spacing:-.02em}.pp-p small{display:block;font:500 .72rem var(--fb);color:var(--mute);letter-spacing:0}.pp-p.none{font-size:1rem;color:var(--mute)}
+.pp-c,.pp-o,.pp-r{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);font-size:.82rem}.pp-o.mute{color:var(--mute)}.pp-o .up{color:#1d9a5b;font-weight:700}.pp-o .dn{color:#d0342c;font-weight:700}
+.cam-sec{margin:0 0 14px;padding:12px;border:1px solid color-mix(in srgb,#e3a10d 45%,var(--line));background:color-mix(in srgb,#ffc72c 10%,var(--paper));border-radius:12px}
+.cam-sec h3{margin:0 0 8px;font:800 .95rem var(--fh)}
+.cam-r{display:flex;gap:10px;align-items:flex-start}.cam-r+.cam-r{margin-top:10px}.cam-r p{margin:2px 0;font-size:.88rem}.cam-r a{color:inherit}
+.art-mini{flex:none;width:64px;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
 .art-none{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#e9edf5,#cfd8ea)}.art-none b{font-family:var(--fh);font-size:2.2rem;color:#6a7899}
 /* hero art */
 .pk-hart{position:absolute;right:10px;top:-6px;width:230px;z-index:2;pointer-events:none}
@@ -1308,11 +1318,11 @@ function pkLoad(){if(PKD)return Promise.resolve();if(PKLOAD)return PKLOAD;
 function pkInit(){PKD=window.PKDATA;const D=PKD;for(let k=PKSHEETS.length;k<((D.sheet&&D.sheet.n)||0);k++)PKSHEETS.push("pk/pk"+String(k).padStart(3,"0")+".webp");
  D.cards.forEach((r,i)=>{const [id,l,si,num,nm,t,a,rar,sh,p,full,vi,note,link,fm,sub,art,pr,dg,ty,hp,dx]=r;const st=D.sets[si]||["","",""];
   const q=encodeURIComponent(`${nm} ${st[0]} ${num}`);
-  PKBY[id]={id,pk:true,i,l,si,dg:dg||0,ty:ty||"",hp:hp??null,dx:dx||null,cols:["pokemon"],setLabel:st[0],sdate:st[1],num,player:nm,tier:[rar,l!="en"?(l=="ja"?"Japanese":l=="zh"?"Chinese":"Non-English"):""].filter(Boolean).join(" · ")||"Card",rar:"base",sub:sub||t||"?",art:art||"B",prarity:rar||"",val:typeof pr=="number"?pr:null,valSrc:typeof pr=="number"?"TCGplayer market":"",desc:[st[1]?st[1].slice(0,4)+" · ":"",a?"Illus. "+a:""].join("")+(note?(a?" · ":"")+note:""),photo:full||"",pg:link||`https://www.tcgplayer.com/search/pokemon/product?q=${q}`,pgLive:!!link,ebay:`https://www.ebay.com/sch/i.html?_nkw=${q}`,vv:D.vers[vi]||["Standard"],pks:sh>=0?[sh,p]:null,fm,t,artist:a}});
+  PKBY[id]={id,pk:true,i,l,si,note:note||"",dg:dg||0,ty:ty||"",hp:hp??null,dx:dx||null,cols:["pokemon"],setLabel:st[0],sdate:st[1],num,player:nm,tier:[rar,l!="en"?(l=="ja"?"Japanese":l=="zh"?"Chinese":"Non-English"):""].filter(Boolean).join(" · ")||"Card",rar:"base",sub:sub||t||"?",art:art||"B",prarity:rar||"",val:typeof pr=="number"?pr:null,valSrc:typeof pr=="number"?"TCGplayer market":"",desc:[st[1]?st[1].slice(0,4)+" · ":"",a?"Illus. "+a:""].join("")+(note?(a?" · ":"")+note:""),photo:full||"",pg:link||`https://www.tcgplayer.com/search/pokemon/product?q=${q}`,pgLive:!!link,ebay:`https://www.ebay.com/sch/i.html?_nkw=${q}`,vv:D.vers[vi]||["Standard"],pks:sh>=0?[sh,p]:null,fm,t,artist:a}});
  const mk=(kind,arr)=>arr.map(e=>{const [a,b,m,c,g,r,bio,th,tsp,oa,an]=e;const name=kind=="pk"?b:a;return {kind,dex:kind=="pk"?a:null,name,reg:kind=="tr"?b:"",grp:kind=="pk"?"":(g||"class"),role:kind=="pk"?0:(typeof r=="number"?r:6),meta:kind=="pk"?(g||["","",[]]):null,bio:kind=="tr"?(bio||["","",""]):null,sp:kind=="pk"?(r||null):null,pal:kind=="pk"?(bio||null):null,thumb:th!=null&&D.cards[th]?D.cards[th][0]:null,tsp:kind=="tr"&&tsp!=null?tsp:null,oa:kind=="tr"&&oa!=null?oa:null,an:kind=="tr"&&an!=null?an:null,m:m.map(i=>D.cards[i][0]),c:c.map(i=>D.cards[i][0]),slug:(kind=="pk"?"pk-":"tr-")+pkSlug(name)}});
  PKENT.pk=mk("pk",D.pk);PKENT.tr=mk("tr",D.tr);PKENT.by={};[...PKENT.pk,...PKENT.tr].forEach(e=>PKENT.by[e.slug]=e);
  rebuild()}
-const pkStyle=c=>{const [s,p]=c.pks,u=PKSHEETS[s];if(!u)return "";const x=(p%10)/9*100,y=Math.floor(p/10)/9*100;return `background-image:url(${u});background-size:1000% 1000%;background-position:${x.toFixed(3)}% ${y.toFixed(3)}%`};
+const pkStyle=c=>{const [s,p]=c.pks,u=PKSHEETS[s];if(!u)return "";const x=(p%10)/9*100,y=Math.floor(p/10)/9*100;const hd=hdUrls(c);if(!hd)return `background-image:url(${u});background-size:1000% 1000%;background-position:${x.toFixed(3)}% ${y.toFixed(3)}%`;return `background-image:url(${hd[0]}),url(${u});background-image:image-set(url(${hd[0]}) 1x,url(${hd[1]}) 2x),url(${u});background-size:100% 100%,1000% 1000%;background-position:center,${x.toFixed(3)}% ${y.toFixed(3)}%;background-repeat:no-repeat`};
 let pkIO=null;
 function pkLazy(){if(pkIO)pkIO.disconnect();pkIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.setAttribute("style",el.dataset.bg);el.removeAttribute("data-bg");pkIO.unobserve(el)}}),{rootMargin:"300px"});document.querySelectorAll("[data-bg]").forEach(el=>pkIO.observe(el))}
 const pkThumb=c=>c&&c.pks?`<div class="spr pkspr" role="img" aria-label="${esc(c.player)}" data-bg="${pkStyle(c)}"></div>`:`<div class="pk-noimg"><b>${esc(c?c.player:"")}</b><span>${esc(c?c.setLabel:"")}</span><span>${c&&c.l!="en"?"Japanese / other":"No image yet"}</span></div>`;
@@ -2470,6 +2480,59 @@ document.addEventListener("click",e=>{const m=e.target.closest("[data-apmv]");if
  if(e.target.closest("[data-apreset]")){SET.artOrder=SETDEF.artOrder;SET.artOff="";SET.cardPick="base";SET.pkArt="official";saveSET();ENTCARD=null;render()}});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.apon){const off=new Set(String(SET.artOff||"").split(",").filter(Boolean));t.checked?off.delete(t.dataset.apon):off.add(t.dataset.apon);SET.artOff=[...off].join(",");saveSET();render()}
  if(t.dataset&&(t.dataset.set=="cardPick"))ENTCARD=null},true);
+
+// ===== tools8.js: HD card images, cameo descriptions, price previews =====
+Object.assign(SETDEF,{hd:true,pricePeek:true});for(const k of ["hd","pricePeek"])if(!(k in SET))SET[k]=SETDEF[k];
+(function(){const g=SETINFO.find(x=>x[0]=="Layout & density");if(g){g[1].push(["hd","HD card images","Sharp scans from the Pokémon TCG image sites. Uses more data; turn off on slow connections","bool"]);g[1].push(["pricePeek","Price preview","Shows the price and details when you point at a card (or press and hold on a phone)","bool"])}})();
+function hdUrls(c){const f=c&&c.photo||"";if(!f||!SET.hd)return null;
+ if(f.includes("images.pokemontcg.io"))return [f.replace("_hires.png",".png"),f];
+ if(f.includes("assets.tcgdex.net"))return [f.replace("/high.","/low."),f];
+ return [f,f]}
+// ---------- cameo text
+let CAMEOBY=null;function cameoBy(){if(CAMEOBY)return CAMEOBY;CAMEOBY={};[...PKENT.pk,...PKENT.tr].forEach(e=>e.c.forEach(id=>(CAMEOBY[id]||(CAMEOBY[id]=[])).push(e)));return CAMEOBY}
+const CAMEOTXT=()=>(PKD&&PKD.camtxt)||{};
+function cameoLines(c){const L=cameoBy()[c.id];if(!L||!L.length)return [];const note=(c.note||"").split(";")[0].trim();
+ return L.map(e=>{const T=CAMEOTXT(),hand=T[c.id]&&T[c.id][e.name];if(hand)return {e,t:hand,hand:true};
+  const subj=c.sub=="P"?`this ${c.player} card`:c.sub=="S"?`the Supporter card ${c.player}`:c.sub=="I"||c.sub=="T"?`the ${String(c.sdate||"")<"2006"?"Trainer":"Item"} card ${c.player}`:c.sub=="D"?`the Stadium card ${c.player}`:`${c.player}`;
+  const who=e.kind=="pk"?`${e.name} (Pokémon)`:e.name;
+  let t=`${who} isn't the card's subject but appears in the artwork of ${subj}`;
+  if(note&&!/released in/i.test(note))t+=` (${note})`;
+  return {e,t:t+".",hand:false}})}
+function cameoHTML(c){const L=cameoLines(c);if(!L.length)return "";return `<section class="cam-sec"><h3>Cameo${L.length>1?"s":""} in this card</h3>${L.map(x=>`<div class="cam-r"><span class="art-mini">${artHTML(x.e).replace(/ data-bg="/g,' style="')}</span><div><a href="#${x.e.slug}"><b>${esc(x.e.name)}</b></a><p>${esc(x.t)}</p>${x.hand?"":`<small class="st">Automatic description</small>`}</div></div>`).join("")}</section>`}
+const _detHTML8=detHTML;detHTML=function(c,d){return cameoHTML(c)+_detHTML8(c,d)};
+// ---------- price preview
+const PP={el:null,id:null,t:null,lp:null};
+function cardsFor(el){const o=el.closest("[data-open]");if(o)return [o.dataset.open];const s=el.closest("[data-bslot]");if(s&&typeof curB=="function"&&curB()){const [pi,si]=s.dataset.bslot.split(":").map(Number);const p=curB().pages[pi];const sl=p&&p.s[si];return sl?slotIds(sl):[]}return []}
+function reprints(c){if(!c.pk)return [];const a=(c.desc||"").match(/Illus\. ([^·]+)/);const art=a?a[1].trim():"";return Object.values(PKBY).filter(x=>x!==c&&x.player==c.player&&(!art||(x.desc||"").includes("Illus. "+art)))}
+function peekHTML(ids){const c=BYID[ids[0]]||PKBY[ids[0]];if(!c)return "";const cps=copies(c.id),paid=cps.reduce((a,x)=>a+(x.p||0),0),n=cps.length;
+ const rp=reprints(c).filter(x=>x.val!=null).sort((a,b)=>a.val-b.val);const cheap=rp[0]&&(c.val==null||rp[0].val<c.val)?rp[0]:null;
+ const cam=c.pk?cameoBy()[c.id]:null;const gain=n&&c.val!=null?c.val*n-paid:null;
+ const pr=SET.hidePrices?"":c.val!=null?`<div class="pp-p">${money(c.val)}<small>${esc(c.valSrc||"Market price")}${PKD&&PKD.pdate?" · "+esc(PKD.pdate):""}</small></div>`:`<div class="pp-p none">No price yet</div>`;
+ return `<div class="pp-h"><b>${esc(c.player)}</b>${ids.length>1?`<span class="pp-x">+${ids.length-1} more in this pocket</span>`:""}</div>
+ <div class="pp-m">${esc(c.setLabel||c.set||"")} · #${esc(c.pk?numLabel(c):c.num||"")}${c.prarity?" · "+esc(c.prarity):c.tier?" · "+esc(c.tier):""}${c.pk&&c.l!="en"?` · ${c.l=="ja"?"Japanese":"Chinese"}`:""}</div>
+ ${pr}
+ ${cam&&cam.length?`<div class="pp-c">Cameo: ${cam.slice(0,3).map(e=>esc(e.name)).join(", ")}${cam.length>3?" +"+(cam.length-3):""}</div>`:""}
+ ${n?`<div class="pp-o">You own ${n} cop${n==1?"y":"ies"}${paid&&!SET.hidePrices?` · paid ${money(paid)}`:""}${gain!=null&&paid&&!SET.hidePrices?` · <span class="${gain>=0?"up":"dn"}">${gain>=0?"+":"−"}${money(Math.abs(gain))}</span>`:""}</div>`:`<div class="pp-o mute">Not in your collection</div>`}
+ ${cheap&&!SET.hidePrices?`<div class="pp-r">Cheapest print: <b>${money(cheap.val)}</b> · ${esc(cheap.setLabel)} #${esc(numLabel(cheap))}</div>`:rp.length&&!SET.hidePrices?`<div class="pp-r">This is the cheapest of ${rp.length+1} prints</div>`:""}`}
+function peekShow(el,x,y){if(!SET.pricePeek)return;const ids=cardsFor(el);if(!ids.length)return;const key=ids.join(",");
+ if(!PP.el){PP.el=document.createElement("div");PP.el.className="ppeek";PP.el.setAttribute("role","tooltip");PP.el.id="ppeek";document.body.appendChild(PP.el)}
+ if(PP.id!==key){PP.el.innerHTML=peekHTML(ids);PP.id=key}
+ PP.el.classList.add("on");const r=el.getBoundingClientRect(),w=PP.el.offsetWidth,h=PP.el.offsetHeight;
+ let L=r.right+10,T=r.top;if(L+w>innerWidth-8)L=r.left-w-10;if(L<8){L=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));T=r.bottom+8;if(T+h>innerHeight-8)T=r.top-h-8}
+ T=Math.max(8,Math.min(innerHeight-h-8,T));PP.el.style.left=L+"px";PP.el.style.top=T+"px";el.setAttribute("aria-describedby","ppeek")}
+function peekHide(){if(PP.el)PP.el.classList.remove("on");PP.id=null;clearTimeout(PP.t)}
+const PEEKSEL="[data-open],[data-bslot]";
+document.addEventListener("pointerover",e=>{if(e.pointerType!="mouse")return;const el=e.target.closest&&e.target.closest(PEEKSEL);if(!el){return}clearTimeout(PP.t);PP.t=setTimeout(()=>peekShow(el),220)});
+document.addEventListener("pointerout",e=>{if(e.pointerType!="mouse")return;const el=e.target.closest&&e.target.closest(PEEKSEL);if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;peekHide()});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest(PEEKSEL);if(el&&e.target.matches(":focus-visible"))peekShow(el);else peekHide()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")peekHide()});
+// touch: press and hold shows the preview without opening the card
+document.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse")return;const el=e.target.closest&&e.target.closest(PEEKSEL);if(!el)return;clearTimeout(PP.lp);PP.lpd=false;PP.lp=setTimeout(()=>{PP.lpd=true;peekShow(el);navigator.vibrate&&navigator.vibrate(8)},450)},{passive:true});
+["pointerup","pointercancel","pointermove"].forEach(t=>document.addEventListener(t,e=>{if(e.pointerType=="mouse")return;if(t=="pointermove"&&!PP.lpd)return clearTimeout(PP.lp);clearTimeout(PP.lp)},{passive:true}));
+document.addEventListener("click",e=>{if(PP.lpd){PP.lpd=false;e.preventDefault();e.stopPropagation();setTimeout(peekHide,2500)}else peekHide()},true);
+document.addEventListener("contextmenu",e=>{if(PP.lpd&&e.target.closest&&e.target.closest(PEEKSEL))e.preventDefault()});
+addEventListener("scroll",()=>{if(PP.el)PP.el.classList.remove("on");PP.id=null},{passive:true});
+document.addEventListener("pointermove",e=>{if(e.pointerType!="mouse"||PP.id||PP.mt)return;const el=e.target.closest&&e.target.closest(PEEKSEL);if(!el)return;PP.mt=setTimeout(()=>{PP.mt=null;const h=document.elementFromPoint(e.clientX,e.clientY);const el2=h&&h.closest(PEEKSEL);if(el2&&!PP.id)peekShow(el2)},260)},{passive:true});
 
 $("bkSave").addEventListener("click",()=>{const data={app:"my-card-collections",v:1,saved:new Date().toISOString(),copies:OWN,custom:CUST,binders:BD,cart:CART};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
