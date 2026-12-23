@@ -1366,6 +1366,31 @@ article.pr3{box-shadow:0 0 0 2px #e3350d}
 .bd-sort{max-width:190px}
 .wl-row{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:700;color:#e0245e}.mini-prio{padding:0;display:inline-flex}.mini-prio button{flex:none;padding:4px 10px}.mini-prio button.on{background:#e0245e;color:#fff}.wl-row .al-in{padding:0}
 .bud-note{margin:12px 0 0;font-weight:700}.bud-note a{color:inherit}
+.cmptray{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:85;display:flex;align-items:center;gap:8px;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ct-i{position:relative}.ct-i .mini{width:30px}.ct-i button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:#1d1d1d;color:#fff;font-size:12px;line-height:18px;padding:0;cursor:pointer}.ct-hint{font-size:.75rem;color:var(--mute)}
+@media(max-width:760px){body.has-bnav .cmptray{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}}
+dialog[open]~.cmptray,body:has(#dlg[open]) .cmptray{z-index:40}
+.tip-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.tip{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);text-decoration:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.tip:hover{border-color:var(--acc,#ffcb05)}.tip-i{font-size:26px;line-height:1}.tip span{display:flex;flex-direction:column;gap:2px}.tip small{color:var(--mute)}
+body[data-vibe=game] .tip{box-shadow:0 5px 0 rgba(0,0,0,.07)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:1000;background:#1d1d1d;color:#fff;padding:10px 14px;border-radius:10px}.skip:focus{left:8px}
+/* Pokédex skin: Game Boy */
+.skin-gb{background:#c4cfa1;color:#0f380f;font-family:ui-monospace,monospace}
+.skin-gb .dx-left{background:#8b956d;border-right:8px solid #6b7353}.skin-gb .dx-lens{background:radial-gradient(circle,#9bbc0f,#306230);border-color:#0f380f;box-shadow:0 0 0 2px #0f380f}.skin-gb .dx-led{background:#306230!important}
+.skin-gb .dx-screen{background:#9bbc0f;color:#0f380f;border:14px solid #4a4f3a;border-radius:8px 8px 30px 8px;image-rendering:pixelated}
+.skin-gb .dx-screen .dx-art .art{filter:grayscale(1) contrast(1.4) sepia(1) hue-rotate(40deg) saturate(2.2) brightness(.8)}.skin-gb .dx-art.sil .art{filter:brightness(0) opacity(.6)!important}
+.skin-gb .dx-msg{background:#0f380f;color:#9bbc0f}.skin-gb .dx-brand{color:#0f380f;font-style:italic}
+.skin-gb .dx-right{background:#c4cfa1}.skin-gb .dx-list{background:#306230}.skin-gb .dx-it{background:#9bbc0f;color:#0f380f}.skin-gb .dx-it.sel{border-color:#0f380f;box-shadow:0 0 0 3px #0f380f}.skin-gb .dx-it:not(.c){background:#8bac0f}
+.skin-gb .dx-ia .art{filter:grayscale(1) sepia(1) hue-rotate(40deg) saturate(2) brightness(.8)}.skin-gb .dx-ia.sil .art{filter:brightness(0) opacity(.5)}
+.skin-gb .dx-g{background:#8b956d;color:#0f380f}.skin-gb .dx-g.on{background:#0f380f;color:#9bbc0f}.skin-gb .dx-g i{background:#306230}.skin-gb .dx-sw{background:#8b956d}
+.skin-gb .dx-ab button{background:#9a2257;color:#fff;border-color:#0f380f;box-shadow:0 4px 0 #0f380f}.skin-gb .dx-dpad button,.skin-gb .dx-dpad span{background:#1d1d1d}
+.skin-gb .tpill{filter:grayscale(1) sepia(1) hue-rotate(40deg) saturate(1.5)}
+.wr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:6px 0}
+.wr-t{display:flex;flex-direction:column;gap:2px;padding:20px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#7c3aed,#c2185b);box-shadow:0 6px 0 rgba(0,0,0,.15)}.wr-t:nth-child(3n+2){background:linear-gradient(135deg,#ff5a1f,#ffb000)}.wr-t:nth-child(3n){background:linear-gradient(135deg,#0097a7,#2a75bb)}
+.wr-t b{font:900 2rem/1.1 var(--fh);overflow-wrap:anywhere}.wr-t span{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;opacity:.9}.wr-t small{opacity:.85}
+.wr-top{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.wr-c{position:relative;display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}.wr-c>*:nth-child(2){position:relative;width:100%;aspect-ratio:63/88;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25)}.wr-c small{color:var(--mute)}
+.wr-n{position:absolute;top:-8px;left:-8px;z-index:3;width:32px;height:32px;border-radius:50%;background:#ffcb05;color:#1d1d1d;font:900 1rem/32px var(--fh);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wr-foot{text-align:center;margin:26px 0 40px}.g-wr{background:linear-gradient(135deg,#c2185b,#7c3aed)}
+body[data-vibe=game] .wr-hero{background:radial-gradient(800px 300px at 20% 0,#ff5a1f55,transparent),linear-gradient(160deg,#4a148c,#c2185b)}
 .bkbar{margin-top:30px}.bkbar p{margin:4px 0}.bkl{cursor:pointer}
 </style>
 </head>
@@ -3083,7 +3108,7 @@ document.addEventListener("pointermove",e=>{if(e.pointerType!="mouse"||PP.id||PP
 
 // ===== tools9.js: My Pokédex, trait pages (types, abilities…), PokémonDB-style species data, full card details =====
 Object.assign(SETDEF,{dexSkin:"kanto",dexCameo:false,dexSil:true,dexCry:true});for(const k of ["dexSkin","dexCameo","dexSil","dexCry"])if(!(k in SET))SET[k]=SETDEF[k];
-SETINFO.splice(Math.max(1,SETINFO.findIndex(g=>g[0]=="Fonts & text")),0,["Pokédex",[["dexSkin","Pokédex style","",[["kanto","Classic red Kanto Pokédex"],["rotom","Rotom Dex"],["sv","Scarlet & Violet app"]]],["dexCameo","Cameos count as caught","A Pokémon you only own in a cameo still counts","bool"],["dexSil","Show uncaught Pokémon","As dark silhouettes, like the games (off hides them)","bool"],["dexCry","Pokémon cries","Play the cry when you open an entry (needs sound on)","bool"]]]);
+SETINFO.splice(Math.max(1,SETINFO.findIndex(g=>g[0]=="Fonts & text")),0,["Pokédex",[["dexSkin","Pokédex style","",[["kanto","Classic red Kanto Pokédex"],["rotom","Rotom Dex"],["sv","Scarlet & Violet app"],["gb","Game Boy (green screen)"]]],["dexCameo","Cameos count as caught","A Pokémon you only own in a cameo still counts","bool"],["dexSil","Show uncaught Pokémon","As dark silhouettes, like the games (off hides them)","bool"],["dexCry","Pokémon cries","Play the cry when you open an entry (needs sound on)","bool"]]]);
 const STARTERS=new Set([1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912]);
 const PSEUDO=new Set([147,148,149,246,247,248,371,372,373,374,375,376,443,444,445,633,634,635,704,705,706,782,783,784,885,886,887,996,997,998]);
 const FOSSIL=new Set([138,139,140,141,142,345,346,347,348,408,409,410,411,564,565,566,567,696,697,698,699,880,881,882,883]);
@@ -3184,7 +3209,7 @@ function dexList(){let L=PKENT.pk.slice();const q=DEXUI.q.trim().toLowerCase();
  const val=e=>dexCards(e).reduce((a,id)=>a+(PKBY[id].val||0),0);
  const so={dex:(a,b)=>a.dex-b.dex,az:(a,b)=>a.name.localeCompare(b.name),most:(a,b)=>dexCards(b).length-dexCards(a).length||a.dex-b.dex,value:(a,b)=>val(b)-val(a)||a.dex-b.dex,bst:(a,b)=>(b.sp?b.sp.bst:0)-(a.sp?a.sp.bst:0),tall:(a,b)=>(b.sp?b.sp.h:0)-(a.sp?a.sp.h:0),short:(a,b)=>(a.sp?a.sp.h:99)-(b.sp?b.sp.h:99),heavy:(a,b)=>(b.sp?b.sp.w:0)-(a.sp?a.sp.w:0)}[DEXUI.sort]||((a,b)=>a.dex-b.dex);
  return L.sort(so)}
-const DEXMSG={kanto:["Pokédex ready.","New data recorded!"],rotom:["Bzzt! Let's look at your cards, Rotom-style!","Bzzt! I knew you'd catch that one!"],sv:["Pokédex app","Registered"]};
+const DEXMSG={kanto:["Pokédex ready.","New data recorded!"],rotom:["Bzzt! Let's look at your cards, Rotom-style!","Bzzt! I knew you'd catch that one!"],sv:["Pokédex app","Registered"],gb:["PRESS A TO VIEW DATA","DATA REGISTERED!"]};
 function dexScreen(e){if(!e)return `<div class="dx-empty">No Pokémon match these filters.</div>`;const c=dexCaught(e),n=dexCards(e).length;const ty=tyOf(e);
  return `<div class="dx-art${c?"":" sil"}">${artHTML(e,true).replace(/ data-bg="/g,' style="')}</div><div class="dx-id"><span class="dx-no">No. ${String(e.dex).padStart(4,"0")}</span><b class="dx-nm">${c||!SET.dexSil?esc(e.name):esc(e.name)}</b><span class="dx-gn">${esc(e.meta&&e.meta[0]||"")}</span></div>
  <div class="dx-ty">${ty.map(typePill).join("")}</div>
@@ -3198,7 +3223,7 @@ function dexView(){const L=dexList();const all=PKENT.pk,caught=all.filter(dexCau
  return pkHead("dex")+`<main class="band dex-band"><div class="wrap">
  <div class="dexdev skin-${skin}" id="dexdev">
   <section class="dx-left" aria-label="Pokédex screen">
-   <div class="dx-top"><span class="dx-lens" aria-hidden="true"></span><span class="dx-led r"></span><span class="dx-led y"></span><span class="dx-led g"></span>${skin=="rotom"?`<span class="dx-rotom" aria-hidden="true"><i></i><i></i></span>`:""}<span class="dx-brand">${skin=="sv"?"Pokédex":skin=="rotom"?"Rotom Dex":"POKéDEX"}</span><button class="dx-skin" data-dxskin title="Change Pokédex style (also in Settings)" aria-label="Change Pokédex style">◐</button></div>
+   <div class="dx-top"><span class="dx-lens" aria-hidden="true"></span><span class="dx-led r"></span><span class="dx-led y"></span><span class="dx-led g"></span>${skin=="rotom"?`<span class="dx-rotom" aria-hidden="true"><i></i><i></i></span>`:""}<span class="dx-brand">${skin=="sv"?"Pokédex":skin=="rotom"?"Rotom Dex":skin=="gb"?"POKéDEX · GB":"POKéDEX"}</span><button class="dx-skin" data-dxskin title="Change Pokédex style (also in Settings)" aria-label="Change Pokédex style">◐</button></div>
    <div class="dx-screen" id="dxscreen" aria-live="polite">${dexScreen(sel)}</div>
    <div class="dx-ctrl"><div class="dx-dpad" role="group" aria-label="Move through the Pokédex"><button data-dxmv="-8" aria-label="Up">▲</button><button data-dxmv="-1" aria-label="Previous">◀</button><span></span><button data-dxmv="1" aria-label="Next">▶</button><button data-dxmv="8" aria-label="Down">▼</button></div>
    <div class="dx-ab"><button class="dx-b" data-dxb aria-label="Random caught Pokémon">B</button><button class="dx-a" data-dxa aria-label="Open this entry">A</button></div></div>
@@ -3227,7 +3252,7 @@ function dexCry(dex){if(!SET.dexCry)return;try{const a=new Audio(`https://raw.gi
 document.addEventListener("click",e=>{const t=e.target;
  const s=t.closest("[data-dxsel]");if(s){const d=+s.dataset.dxsel;if(DEXUI.sel==d&&e.detail>=2){dexOpen();return}dexSelect(d,false);return}
  const mv=t.closest("[data-dxmv]");if(mv){const L=[...document.querySelectorAll(".dx-it")];const i=L.findIndex(x=>x.classList.contains("sel"));const cols=Math.max(1,Math.round(($("dxlist").clientWidth)/(L[0]?L[0].offsetWidth+8:100)));let st=+mv.dataset.dxmv;if(Math.abs(st)==8)st=Math.sign(st)*cols;const j=Math.max(0,Math.min(L.length-1,i+st));if(L[j])dexSelect(+L[j].dataset.dxsel);return}
- if(t.closest("[data-dxskin]")){const o=["kanto","rotom","sv"];SET.dexSkin=o[(o.indexOf(SET.dexSkin)+1)%3];saveSET();render();return}
+ if(t.closest("[data-dxskin]")){const o=["kanto","rotom","sv","gb"];SET.dexSkin=o[(o.indexOf(SET.dexSkin)+1)%4];saveSET();render();return}
  if(t.closest("[data-dxa]")){dexOpen();return}
  if(t.closest("[data-dxb]")){const C=PKENT.pk.filter(dexCaught);const pool=C.length?C:PKENT.pk;const e2=pool[Math.floor(Math.random()*pool.length)];if(DEXUI.caught!="all"||DEXUI.gen!="all"||DEXUI.type||DEXUI.cat||DEXUI.stage||DEXUI.q){Object.assign(DEXUI,{q:"",gen:"all",type:"",type2:"",cat:"",stage:"",caught:"all"});DEXUI.sel=e2.dex;render()}else dexSelect(e2.dex);dexCry(e2.dex);return}
  const g=t.closest("[data-dxgen]");if(g){DEXUI.gen=DEXUI.gen==g.dataset.dxgen?"all":g.dataset.dxgen;render();return}
@@ -4166,6 +4191,60 @@ function monthSpent(){const m=new Date().toISOString().slice(0,7);let v=0;allOwn
 function budgetNote(total){const B=XD11.budget;if(!B)return `<a href="#spending">Set a monthly budget</a> to see how this fits.`;const left=B-monthSpent();return total<=left?`✓ Fits your budget: ${money(left-total)} would be left this month.`:`⚠ ${money(total-left)} over what's left of your ${money(B)} monthly budget.`}
 const _cartView28=cartView;cartView=function(){const h=_cartView28();const it=CART.items.filter(x=>BYID[x.id]);if(!it.length)return h;const sub=it.reduce((a,x)=>a+(x.p||0)*x.q,0);const note=`<p class="bud-note">💸 ${budgetNote(sub)}</p>`;return h.replace("</div></header>",()=>note+"</div></header>")};
 const _wishView28=wishView;wishView=function(){const h=_wishView28();const must=wantIds().filter(id=>prioOf(id)==3).reduce((a,id)=>a+cval(BYID[id]),0);if(!must)return h;const rep=`<span class="st">Must-haves cost ${money(must)} · ${budgetNote(must)} · `+wantIds().filter(id=>prioOf(id)==3).length+' must have';return h.replace('<span class="st">'+wantIds().filter(id=>prioOf(id)==3).length+' must have',()=>rep)};
+
+// ===== tools29.js: compare tray (add cards to compare from anywhere) =====
+let CMP=[];try{CMP=JSON.parse(sessionStorage.getItem("cc-cmp")||"[]").filter(x=>typeof x=="string").slice(0,4)}catch(e){}
+function cmpSave(){try{sessionStorage.setItem("cc-cmp",JSON.stringify(CMP))}catch(e){}cmpDraw()}
+function cmpDraw(){let t=$("cmptray");const L=CMP.filter(id=>BYID[id]);if(!L.length){if(t)t.remove();return}if(!t){t=document.createElement("div");t.id="cmptray";t.className="cmptray";t.setAttribute("role","region");t.setAttribute("aria-label","Cards to compare");document.body.appendChild(t)}
+ t.innerHTML=`<b>⚖ Compare</b>${L.map(id=>`<span class="ct-i">${miniThumb(BYID[id])}<button data-cmprm="${esc(id)}" aria-label="Remove ${esc(BYID[id].player)}">×</button></span>`).join("")}${L.length<4?`<span class="ct-hint">${4-L.length} more</span>`:""}<button class="btn sm pri" data-cmpgo${L.length<2?" disabled":""}>Compare ${L.length}</button><button class="btn sm" data-cmpclr>Clear</button>`}
+function togCmp(id){if(CMP.includes(id))CMP=CMP.filter(x=>x!=id);else{if(CMP.length>=4){toast("You can compare up to 4 cards");return}CMP.push(id)}cmpSave();dlgBarSync()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cmpadd]");if(a){e.preventDefault();togCmp(a.dataset.cmpadd);return}const r=e.target.closest("[data-cmprm]");if(r){CMP=CMP.filter(x=>x!=r.dataset.cmprm);cmpSave();return}if(e.target.closest("[data-cmpgo]")){compareOpen(CMP.filter(id=>BYID[id]));return}if(e.target.closest("[data-cmpclr]")){CMP=[];cmpSave()}});
+const _dlgExtras29=dlgExtras;dlgExtras=function(){_dlgExtras29();const d=$("dlg");if(!d||!d.open||!DLG.id)return;const bar=d.querySelector(".dlg-bar");if(!bar||bar.querySelector("[data-cmpadd]"))return;const on=CMP.includes(DLG.id);const ln=bar.querySelector("[data-cardlink]");const html=`<button class="dlgb x29${on?" on":""}" data-cmpadd="${esc(DLG.id)}" aria-pressed="${on}" title="Add to compare">⚖<span> ${on?"Comparing":"Compare"}</span></button>`;ln?ln.insertAdjacentHTML("beforebegin",html):bar.insertAdjacentHTML("beforeend",html)};
+setTimeout(()=>{pkLoad().then(cmpDraw).catch(()=>{});cmpDraw()},1500);
+KEYS11.push(["In a card: C","Add to compare"]);
+document.addEventListener("keydown",e=>{if(!$("dlg").open||!DLG.id||e.ctrlKey||e.metaKey||(e.target.closest&&e.target.closest("input,textarea,select")))return;if(e.key=="c"||e.key=="C"){e.preventDefault();togCmp(DLG.id)}});
+
+// ===== tools30.js: smart tips on the home page, skip link =====
+function insights(){if(!PKD)return [];const T=[];const st=collStats();
+ const sets=PSETS().map((s,i)=>{const L=setCards()[i]||[];const o=L.filter(owned).length;return {i,n:s[0],o,t:L.length,miss:L.filter(id=>!owned(id))}}).filter(x=>x.o>0&&x.o<x.t);
+ const close=sets.sort((a,b)=>(a.t-a.o)-(b.t-b.o))[0];if(close&&close.t-close.o<=15)T.push({ic:"🎯",t:`You're ${close.t-close.o} card${close.t-close.o==1?"":"s"} away from finishing ${close.n}`,s:`About ${money(close.miss.reduce((a,id)=>a+cval(PKBY[id]),0))} to complete it.`,go:"#set-"+close.i});
+ const cheapW=wantIds().filter(id=>BYID[id].val!=null&&BYID[id].val<5);if(cheapW.length)T.push({ic:"💰",t:`${cheapW.length} wishlist card${cheapW.length==1?" is":"s are"} under $5`,s:"Quick wins for your collection.",go:"#q-"+encodeURIComponent("is:wish $<5")});
+ const top=st.ids.map(id=>BYID[id]).filter(c=>c.val!=null).sort((a,b)=>b.val-a.val)[0];if(top)T.push({ic:"💎",t:`Your most valuable card is ${top.player}`,s:`${top.setLabel} #${top.num} · about ${money(top.val)}.`,card:top.id});
+ const dupes=st.ids.filter(id=>nOwn(id)>1).length;if(dupes)T.push({ic:"🔁",t:`You have ${dupes} card${dupes==1?"":"s"} with spare copies`,s:"Ready for your trade list.",go:"#trade"});
+ const nodate=st.ids.reduce((a,id)=>a+copies(id).filter(x=>x.p!=null&&!x.d).length,0);if(nodate>=3)T.push({ic:"📅",t:`${nodate} copies have a price but no date`,s:"Add the date so they show in your monthly spending.",go:"#mine"});
+ const al=alertHits().length;if(al)T.push({ic:"🔔",t:`${al} price alert${al==1?" is":"s are"} at your target`,s:"Check your wishlist.",go:"#wishlist"});
+ const caught=st.dex,next=[10,25,50,100,151,251,386,493,649,721,809,905,1025].find(n=>n>caught);if(caught&&next&&next-caught<=10)T.push({ic:"📟",t:`${next-caught} more Pokémon until ${next} caught`,s:"Your Pokédex is filling up.",go:"#dex"});
+ if(!st.n)T.push({ic:"⚡",t:"Add your first card",s:"Press Q to quick add, or paste a whole list.",act:"qa"});
+ if(st.n&&!GOALS.length)T.push({ic:"🎯",t:"Set a goal",s:"Pick a set or a Pokémon to collect and track it.",go:"#progress"});
+ const day=new Date().getDate();return T.slice(0,6).sort((a,b)=>((a.t.length+day)%7)-((b.t.length+day)%7)).slice(0,4)}
+const _home30=home;home=function(){let h=_home30();const T=insights();if(!T.length)return h;const box=`<section class="hstrip tips"><div class="hs-h"><h2>💡 Tips for you</h2></div><div class="tip-g">${T.map(t=>t.card?`<button class="tip" data-open="${esc(t.card)}"><span class="tip-i" aria-hidden="true">${t.ic}</span><span><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span></button>`:t.act?`<button class="tip" data-quickadd><span class="tip-i" aria-hidden="true">${t.ic}</span><span><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span></button>`:`<a class="tip" href="${t.go}"><span class="tip-i" aria-hidden="true">${t.ic}</span><span><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span></a>`).join("")}</div></section>`;
+ return h.replace('<div class="band home-extra"><div class="wrap">',()=>'<div class="band home-extra"><div class="wrap">'+box)};
+HOMESEC.unshift(["tips","💡 Tips for you"]);
+const _homeKey30=homeKey;homeKey=function(sec){if(sec.classList.contains("tips"))return "tips";return _homeKey30(sec)};
+(()=>{const a=document.createElement("a");a.href="#app";a.className="skip";a.textContent="Skip to content";a.addEventListener("click",e=>{e.preventDefault();const m=document.querySelector("#app h1, #app main");if(m){m.setAttribute("tabindex","-1");m.focus()}});document.body.prepend(a)})();
+
+// ===== tools31.js: Year in cards (a yearly recap) =====
+function wrapData(yr){const rows=[];allOwnedIds().forEach(id=>copies(id).forEach(x=>{if(x.d&&x.d.startsWith(yr))rows.push([BYID[id],x])}));const ids=[...new Set(rows.map(r=>r[0].id))];const C=ids.map(id=>BYID[id]);
+ const spent=rows.reduce((a,[,x])=>a+(x.p||0),0),val=C.reduce((a,c)=>a+cval(c),0);const mon={};rows.forEach(([,x])=>{const m=x.d.slice(5,7);mon[m]=(mon[m]||0)+1});const bm=Object.entries(mon).sort((a,b)=>b[1]-a[1])[0];
+ const sets={};C.forEach(c=>{sets[c.setLabel]=(sets[c.setLabel]||0)+1});const ts=Object.entries(sets).sort((a,b)=>b[1]-a[1])[0];
+ const ty={};C.filter(c=>c.pk&&c.ty).forEach(c=>{ty[c.ty[0]]=(ty[c.ty[0]]||0)+1});const tt=Object.entries(ty).sort((a,b)=>b[1]-a[1])[0];
+ const top=C.filter(c=>c.val!=null).sort((a,b)=>b.val-a.val).slice(0,5);const old=C.filter(c=>c.sdate).sort((a,b)=>String(a.sdate).localeCompare(String(b.sdate)))[0];
+ const pk=PKD?[...new Set(C.filter(c=>c.pk).flatMap(c=>Array.isArray(c.dx)?c.dx:c.dx?[c.dx]:[]))]:[];
+ return {rows,C,spent,val,bm,ts,tt,top,old,pk}}
+function wrappedView(){const yr=String(new Date().getFullYear());const W=wrapData(yr);const MN=["","January","February","March","April","May","June","July","August","September","October","November","December"];
+ if(!W.rows.length)return `<header class="hero band wr-hero"><div class="wrap"><h1>🎁 Your ${yr} <b>in cards</b></h1><p>Your yearly recap appears once your copies have “Acquired” dates in ${yr}. New copies get today's date automatically.</p></div></header><main class="band"><div class="wrap"><div class="empty-state"><div class="es-i">🎁</div><p>Nothing dated ${yr} yet.</p><a class="btn pri" href="#mine">Open My Collection</a></div></div></main>`;
+ const tile=(big,lab,sub)=>`<div class="wr-t"><b>${big}</b><span>${lab}</span>${sub?`<small>${sub}</small>`:""}</div>`;
+ return `<header class="hero band wr-hero"><div class="wrap"><p class="hh-k">Year in review</p><h1>🎁 Your ${yr} <b>in cards</b></h1><p>Everything you added this year, by the “Acquired” date on each copy.</p></div></header>
+ <main class="band"><div class="wrap"><div class="wr-g">
+ ${tile(W.rows.length,`cop${W.rows.length==1?"y":"ies"} added`,`${W.C.length} different card${W.C.length==1?"":"s"}`)}${tile(money(W.val),"worth today","at saved market prices")}${tile(money(W.spent),"spent","from the prices you entered")}
+ ${W.bm?tile(MN[+W.bm[0]],"busiest month",`${W.bm[1]} cop${W.bm[1]==1?"y":"ies"}`):""}${W.ts?tile(esc(W.ts[0]),"favourite set",`${W.ts[1]} card${W.ts[1]==1?"":"s"}`):""}${W.tt?tile(`${enIcon(W.tt[0])} ${esc(ENAME[W.tt[0]]||W.tt[0])}`,"top energy type",`${W.tt[1]} card${W.tt[1]==1?"":"s"}`):""}
+ ${W.pk.length?tile(W.pk.length,"different Pokémon","on the cards you added"):""}${W.old?tile(esc(String(W.old.sdate).slice(0,4)),"oldest card added",esc(W.old.player+" · "+W.old.setLabel)):""}
+ </div>${W.top.length?`<section class="hstrip"><div class="hs-h"><h2>💎 Best adds of ${yr}</h2></div><div class="wr-top">${W.top.map((c,i)=>`<button class="wr-c" data-open="${esc(c.id)}"><span class="wr-n">${i+1}</span>${faceArt(c).html}<b>${esc(c.player)}</b><small>${esc(c.setLabel)} · ${money(c.val)}</small></button>`).join("")}</div></section>`:""}
+ <p class="wr-foot"><button class="btn pri big" data-wrconf>🎉 Celebrate</button></p></div></main>`}
+XV11.wrapped=wrappedView;PAGES11.push(["#wrapped","Your year in cards","🎁"]);
+document.addEventListener("click",e=>{if(e.target.closest("[data-wrconf]")){SFX.badge();confetti(260,true)}});
+const _home31=home;home=function(){return _home31().replace('<a class="game g-prog" href="#progress">',()=>`<a class="game g-wr" href="#wrapped"><b>🎁 Your ${new Date().getFullYear()} in cards</b><small>A yearly recap</small></a><a class="game g-prog" href="#progress">`)};
+const _stats31=statsView;statsView=function(){return _stats31().replace('<a class="btn sm" href="#timeline">',()=>`<a class="btn sm" href="#wrapped">🎁 ${new Date().getFullYear()} recap</a> <a class="btn sm" href="#timeline">`)};
 
 $("bkSave").addEventListener("click",()=>{const data=allData();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;if(d.v>=2){applyData(d);alert("Backup restored.");return}CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
