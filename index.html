@@ -1428,6 +1428,7 @@ table.ce input,table.ce select{width:100%;min-width:70px;padding:6px 8px;border-
 .ldx-chip{display:inline-block;margin:4px 0 8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600}.ldx-chip.on{background:#27ae60;border-color:#27ae60}
 .ldx-stat{color:inherit;text-decoration:none}.ldx-stat:hover{text-decoration:underline}
 .ldx-t b{overflow-wrap:normal;word-break:normal;hyphens:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(prefers-color-scheme:dark){.ldx-t:not(.on) .ldx-i{filter:grayscale(1) brightness(1);opacity:.6}}[data-theme=dark] .ldx-t:not(.on) .ldx-i{filter:grayscale(1) brightness(1);opacity:.6}
+.ldx-prog{display:grid;gap:4px;margin-top:14px;max-width:420px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}.ldx-prog span{font-size:.85rem;opacity:.9}.ldx-prog .xp{height:6px;opacity:1}.ldx-prog:hover{background:rgba(255,255,255,.2)}
 .bkbar{margin-top:30px}.bkbar p{margin:4px 0}.bkl{cursor:pointer}
 </style>
 </head>
@@ -4459,6 +4460,10 @@ KEYS11.push(["In a card: Z","Zoom the picture"],["S","Start the slideshow on pag
 
 // ===== tools47.js: the collector card's Pokédex count opens the Living Pokédex =====
 {const _h47=home;home=function(){return _h47().replace(/<div><dt>Pokédex<\/dt><dd>([^<]*)<small>\/1025<\/small><\/dd><\/div>/,(m,n)=>`<div><dt>Pokédex</dt><dd><a class="ldx-stat" href="#living" title="Open your Living Pokédex">${n}<small>/1025</small></a></dd></div>`)}}
+
+// ===== tools48.js: Living Pokédex progress on the Set progress page =====
+{const _pv48=XV11.progress;const f=function(){const h=_pv48.apply(this,arguments);if(!PKD||!PKENT||!PKENT.pk)return h;const seen=new Set();const L=PKENT.pk.filter(e=>e.dex>0&&e.dex<=1025&&!seen.has(e.dex)&&seen.add(e.dex));const o=L.filter(e=>entOwn(e)>0).length;const pc=Math.round(o/L.length*100);
+ return h.replace('</div></header>',`<a class="ldx-prog" href="#living"><b>📗 Living Pokédex</b><span>${o} of ${L.length} species · ${pc}%</span><span class="xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="Living Pokédex progress"><i style="width:${pc}%"></i></span></a></div></header>`)};XV11.progress=f}
 
 $("bkSave").addEventListener("click",()=>{const data=allData();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;if(d.v>=2){applyData(d);alert("Backup restored.");return}CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
