@@ -1689,6 +1689,124 @@ body[data-gview] #botbtn,body[data-gview] #selbar,body[data-gview] #notedock,bod
 .pk2-pile{animation:rpemerge .7s cubic-bezier(.2,.8,.3,1)}@keyframes rpemerge{0%{transform:translate(-190px,90px) scale(.5) rotate(-6deg);opacity:0;clip-path:inset(60% 0 0 0)}35%{opacity:1;clip-path:inset(0 0 0 0)}100%{transform:none}}@media(max-width:700px){@keyframes rpemerge{0%{transform:translateY(120px) scale(.6);opacity:0}100%{transform:none}}}
 .pk2-left .pk2.rp.torn{animation:rptornin .5s ease-out}@keyframes rptornin{from{transform:translateX(160px) scale(1.4)}}
 .pk2-stage.rv{gap:70px}
+.pk2.rp.real{filter:drop-shadow(0 22px 18px rgba(0,0,0,.45))}
+.pk2.rp.real .pk2-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none}
+.pk2.rp.real .rp-foil,.pk2.rp.real .rp-glare,.pk2.rp.real .rp-edge,.pk2.rp.real .rp-wrinkle,.pk2.rp.real .pk2-shine{-webkit-mask:var(--pimg) 0 0/100% 100% no-repeat;mask:var(--pimg) 0 0/100% 100% no-repeat}
+.pk2.rp.real .rp-wrinkle{opacity:.5}
+.pk2.rp.real .rp-seal.top{display:block;background:var(--pimg) 0 0/100% 1111% no-repeat;height:9%;border:0;box-shadow:none;-webkit-mask:none;mask:none;clip-path:none}
+.pk2.rp.real .rp-seal.top::before,.pk2.rp.real .rp-seal.top::after{display:none}
+.pk2.rp.real .rp-seal.top .rp-notch{display:none}
+.pk2.rp.real.tearing .pk2-photo,.pk2.rp.real.torn .pk2-photo{clip-path:polygon(0 9.6%,6% 8.2%,13% 9.6%,22% 8.2%,30% 9.6%,38% 8.2%,47% 9.6%,55% 8.2%,64% 9.6%,72% 8.2%,80% 9.6%,88% 8.2%,94% 9.6%,100% 8.2%,100% 100%,0 100%)}
+.pk2.rp.real.tearing .rp-seal.top{clip-path:polygon(0 0,100% 0,100% 91%,94% 106%,88% 91%,80% 106%,72% 91%,64% 106%,55% 91%,47% 106%,38% 91%,30% 106%,22% 91%,13% 106%,6% 91%,0 106%)}
+.pk2.rp.real.torn::after{display:none}
+.pk2.rp.real.torn .rp-body{top:0}
+.pk2.rp.real.torn .rp-foil,.pk2.rp.real.torn .rp-glare,.pk2.rp.real.torn .rp-edge,.pk2.rp.real.torn .rp-wrinkle{clip-path:inset(9% 0 0 0)}
+.pk2.rp.real .rp-sb{display:none}
+.pk2.rp.real .rp-foil{opacity:.55;mix-blend-mode:color-dodge}
+.pk2.rp.real .rp-body{background:linear-gradient(180deg,#e9edf2,#9aa3ad 40%,#dfe4ea)}
+.pk2.rp.real .rp-glare{opacity:.35}
+.pk2.rp.real .rp-foil{opacity:.3}
+@font-face{font-family:"Press Start 2P";src:url("pk/fonts/press-start-2p-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Luckiest Guy";src:url("pk/fonts/luckiest-guy-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Monoton";src:url("pk/fonts/monoton-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"VT323";src:url("pk/fonts/vt323-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair";src:url("pk/fonts/playfair-display-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair";src:url("pk/fonts/playfair-display-latin-900-italic.woff2") format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Rye";src:url("pk/fonts/rye-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Unifraktur";src:url("pk/fonts/unifrakturmaguntia-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Old Standard";src:url("pk/fonts/old-standard-tt-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Old Standard";src:url("pk/fonts/old-standard-tt-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Black Ops";src:url("pk/fonts/black-ops-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bungee";src:url("pk/fonts/bungee-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lobster";src:url("pk/fonts/lobster-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main.gm{min-height:calc(100vh - 56px)}
+body[data-game] .gm-back{display:none}
+/* arcade section chrome */
+body[data-game] #nav{background:linear-gradient(90deg,#140a2e,#1d0b3d 50%,#0a1a33);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#ff2bd6,#00e5ff,#ffe600,#ff2bd6) 1}
+#nav .nv-games{font-weight:700}
+#nav .nv-games[aria-current]{color:#ffe600;text-shadow:0 0 8px #ff2bd6}
+.gbar{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;margin:0 0 6px;background:#0d0720;border-bottom:1px solid #2b1a55;scrollbar-width:thin;position:relative;z-index:3}
+.gb{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;text-decoration:none;font-size:.82rem;line-height:1;color:#fff;border:2px solid transparent;opacity:.78;transition:opacity .15s,transform .15s}
+.gb:hover,.gb:focus-visible{opacity:1;transform:translateY(-1px)}
+.gb[aria-current]{opacity:1;box-shadow:0 0 0 2px #fff,0 0 14px rgba(255,255,255,.35)}
+.gb-games{font-family:"Press Start 2P",monospace;font-size:.6rem;background:#2a1060;color:#ffe600}
+.gb-wtp{font-family:"Luckiest Guy",sans-serif;background:#1f56d1;color:#ffcb05;letter-spacing:.03em}
+.gb-hilo{font-family:"Lobster",cursive;background:#0f5a32;color:#ff7ad9;font-size:.95rem}
+.gb-memory{font-family:"Bungee",sans-serif;background:#8b5a2b;color:#fff3d6;font-size:.7rem}
+.gb-dexquiz{font-family:"VT323",monospace;background:#c4161c;color:#b6ff7a;font-size:1.05rem}
+.gb-priceguess{font-family:"Playfair",serif;font-weight:700;background:#3a2414;color:#e8c46a}
+.gb-tradesim{font-family:"Rye",serif;background:#d9822b;color:#3a1d05;font-size:.75rem}
+.gb-daily{font-family:"Unifraktur",serif;background:#f3eee2;color:#1a1a1a;font-size:.95rem}
+.gb-setquiz{font-family:"Fraunces",serif;font-weight:700;background:#d8c9a3;color:#3b2a12}
+.gb-battle{font-family:"Black Ops",sans-serif;background:#0b1d3a;color:#7fd3ff;border-color:#2f6fb7}
+.gb-packs{font-family:"PokemonSolid",sans-serif;background:#e3350d;color:#ffcb05;letter-spacing:.06em}
+.gid{text-align:center;margin:4px 0 12px;position:relative}
+.lg{display:inline-block;user-select:none}
+/* Who's That Pokémon — TV game show */
+.lg-wtp{font-family:"Luckiest Guy",sans-serif;transform:rotate(-3deg);line-height:.9}
+.lg-wtp span,.lg-wtp b{display:block;color:#ffcb05;-webkit-text-stroke:3px #1d3f9c;paint-order:stroke fill;text-shadow:0 5px 0 #0d2266,0 9px 14px rgba(0,0,0,.45);font-weight:400}
+.lg-wtp span{font-size:1.6rem}.lg-wtp b{font-size:3rem;letter-spacing:.02em}
+/* Higher or Lower — neon casino */
+.lg-hilo{font-family:"Lobster",cursive;padding:10px 26px 8px;border:3px solid #ff7ad9;border-radius:14px;background:rgba(0,0,0,.35);box-shadow:0 0 12px #ff2bd6,inset 0 0 12px #ff2bd6}
+.lg-hilo small{display:block;font-family:"Monoton",sans-serif;font-size:.72rem;letter-spacing:.2em;color:#7ff6ff;text-shadow:0 0 6px #00e5ff}
+.lg-hilo b{font-weight:400;font-size:2.5rem;color:#fff;text-shadow:0 0 4px #fff,0 0 12px #ff2bd6,0 0 24px #ff2bd6;animation:neonflk 6s infinite}
+.lg-hilo i{color:#ffe600;text-shadow:0 0 10px #ffb400}
+@keyframes neonflk{0%,19%,23%,60%,100%{opacity:1}20%,22%{opacity:.45}61%{opacity:.8}}
+/* Memory — wooden letter tiles */
+.lg-mem{display:inline-flex;gap:5px;align-items:flex-end}
+.lg-mem b{font-family:"Bungee",sans-serif;font-weight:400;font-size:1.9rem;width:46px;height:54px;display:grid;place-items:center;border-radius:8px;color:#fff;background:hsl(calc(var(--i)*55) 70% 50%);box-shadow:0 5px 0 hsl(calc(var(--i)*55) 70% 30%),0 9px 12px rgba(0,0,0,.35);transform:rotate(calc((var(--i) - 2.5)*2.5deg));animation:memtile .7s calc(var(--i)*.08s) both}
+.lg-mem i{font-family:"Caveat",cursive;font-size:2rem;color:#fff3d6;margin-left:8px;transform:rotate(-8deg);text-shadow:0 2px 0 #4a2c10}
+@keyframes memtile{from{transform:rotateY(180deg) scale(.6);opacity:0}}
+/* Pokédex quiz — LCD terminal */
+.lg-dex{font-family:"VT323",monospace;background:#0b1f0b;border:4px solid #2a2a2a;border-radius:10px;padding:8px 18px;box-shadow:inset 0 0 18px rgba(0,255,90,.25),0 6px 0 #111;text-align:left;position:relative;overflow:hidden}
+.lg-dex span{display:block;font-size:2.1rem;color:#7dff7a;text-shadow:0 0 6px #2bff3a}
+.lg-dex span::after{content:"█";animation:blink 1s steps(1) infinite;margin-left:4px}
+.lg-dex small{display:block;font-size:1rem;color:#4fbf4c;letter-spacing:.08em}
+.lg-dex::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);pointer-events:none}
+@keyframes blink{50%{opacity:0}}
+/* Price Guess — auction house */
+.lg-auc{font-family:"Playfair",serif;color:#e8c46a;border-top:3px double #b8923e;border-bottom:3px double #b8923e;padding:6px 30px}
+.lg-auc small{display:block;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#cdb27a}
+.lg-auc b{display:block;font-weight:900;font-style:italic;font-size:2.6rem;line-height:1.05;background:linear-gradient(180deg,#fff2c2,#d9a940 55%,#9b6c1d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.lg-auc span{display:block;font-size:.85rem;letter-spacing:.5em;text-transform:uppercase}
+/* Daily — newspaper masthead */
+.g-cal .gid{background:#f6f1e4;color:#141414;max-width:720px;margin:0 auto 14px;padding:10px 16px 6px;border:1px solid #c9bfa7;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.lg-news{width:100%}
+.lg-news b{display:block;font-family:"Unifraktur",serif;font-weight:400;font-size:2.9rem;line-height:1.05;border-bottom:3px double #141414;padding-bottom:4px}
+.lg-news span{display:flex;justify-content:space-between;gap:10px;font-family:"Old Standard",serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding:4px 2px;border-bottom:1px solid #141414}
+.lg-news i{font-style:normal}
+body[data-game=daily] main.gm{background:#d9d3c3 repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.015) 3px 4px)}
+.g-cal .gm-in{font-family:"Old Standard",serif}
+.g-cal .gm-in h2{font-family:"Old Standard",serif;font-weight:700}
+/* Battle — TCG arena */
+.lg-bat b{display:block;font-family:"Black Ops",sans-serif;font-weight:400;font-size:3rem;letter-spacing:.06em;background:linear-gradient(180deg,#fff 0%,#bfe6ff 40%,#3a8fd6 55%,#e9f6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #06152d) drop-shadow(0 0 18px rgba(80,180,255,.55))}
+.lg-bat small{font-family:"Black Ops",sans-serif;color:#ffcb05;letter-spacing:.4em;font-size:.8rem}
+.g-battle:has(.bt-mat) .gid,.g-battle:has(.bt-build) .gid{display:none}
+/* fonts inside each game */
+.g-tv .gm-in{font-family:"Bricolage",sans-serif}
+.g-tv button{font-family:"Luckiest Guy",sans-serif;letter-spacing:.03em;font-weight:400}
+.g-casino [class*=price],.g-casino .hl-val{font-family:"Lobster",cursive}
+.g-dex .gm-in{font-family:"VT323",monospace;font-size:1.15rem}
+.g-dex .gm-in button{font-family:"VT323",monospace;font-size:1.2rem}
+.g-auction .gm-in{font-family:"Playfair",serif}
+.g-market .mk-sign{font-family:"Rye",serif!important;letter-spacing:.08em}
+.g-market .gm-in{font-family:"Old Standard",serif}
+.g-wood .gm-in{font-family:"Bungee",sans-serif;font-size:.85rem}
+.g-wood .gm-in button{font-family:"Bungee",sans-serif;font-weight:400}
+.g-battle .gm-in h1,.g-battle .gm-in h2{font-family:"Black Ops",sans-serif;font-weight:400;letter-spacing:.04em}
+.g-arcade h1{font-family:"Press Start 2P",monospace!important;font-size:1.6rem!important}
+.g-arcade .gm-in small,.g-arcade .gm-in p{font-family:"Press Start 2P",monospace;font-size:.5rem;line-height:1.6}
+@media(max-width:700px){.lg-wtp b{font-size:2.2rem}.lg-wtp span{font-size:1.2rem}.lg-hilo b{font-size:1.8rem}.lg-mem b{width:36px;height:42px;font-size:1.4rem}.lg-mem i{font-size:1.5rem}.lg-dex span{font-size:1.5rem}.lg-auc b{font-size:1.9rem}.lg-news b{font-size:2rem}.lg-news span{font-size:.62rem;flex-wrap:wrap;justify-content:center}.lg-bat b{font-size:2.1rem}.gb{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.lg-hilo b,.lg-mem b,.lg-dex span::after{animation:none}}
+.g-battle .bt-hub>h1{display:none}
+.gid{z-index:2}
+.g-tv .gid{margin-top:14px}
+@media(min-width:701px) and (max-width:1500px){#nav{flex-wrap:nowrap}#nav>a:not(.brand){padding-left:6px;padding-right:6px;font-size:.88rem;white-space:nowrap}#nav .brand{font-size:.95rem}}
+@media(min-width:701px) and (max-width:1180px){#nav .brand{font-size:0!important}#nav .brand::before{content:"🃏";font-size:22px}}
+@media(max-width:700px){.cs-table{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}.cs-table>*{min-width:0}.cs-table img{max-width:100%;height:auto}.cs-q{font-size:.78rem}.g-arcade h1{font-size:1rem!important;line-height:1.5}.g-arcade .gm-in>p,.g-arcade header p{font-size:.42rem}}
+.g-battle:not(:has(.bt-mat)){background:radial-gradient(ellipse 30% 40% at 12% -5%,rgba(160,210,255,.35),transparent 70%),radial-gradient(ellipse 30% 40% at 88% -5%,rgba(160,210,255,.35),transparent 70%),linear-gradient(180deg,#0a1830,#081226 60%,#0d2a1c 60%,#0b2418)}
+.gb{opacity:1}.gb-wtp{background:#163f9e}.gb-hilo{background:#0a3f22;color:#ffb0ea}.gb-dexquiz{background:#9a0d12}.gb-tradesim{background:#eba556;color:#241102}.gb-setquiz{color:#24180a}.gb-packs{background:#a8230a}.gb:not([aria-current]){filter:saturate(.8)}
 .bkbar{margin-top:30px}.bkbar p{margin:4px 0}.bkl{cursor:pointer}
 </style>
 </head>
@@ -5609,6 +5727,41 @@ document.addEventListener("pointermove",e=>{const h=e.target.closest&&e.target.c
 document.addEventListener("pointerout",e=>{const h=e.target.closest&&e.target.closest(".pk2-hold,.sh-pack");if(h&&!h.contains(e.relatedTarget)){const p=h.querySelector(".pk2");if(p){["--rx","--ry"].forEach(k=>p.style.removeProperty(k))}}});
 
 {const _rd=render;render=function(){const y=scrollY;_rd();if(VIEW=="packs"&&PK2.stage!==render.pkStage){const prev=render.pkStage;render.pkStage=PK2.stage;if(prev!=null&&(PK2.stage=="reveal"||PK2.stage=="done")){const c=document.querySelector(".sh-counter");setTimeout(()=>{const c=document.querySelector(".sh-counter");if(c)c.scrollIntoView({block:"start"});else scrollTo(0,y)},30)}}}}
+// ===== tools65.js: real booster pack artwork (TCGplayer product photos) =====
+window.PACKIMG=Object.assign(window.PACKIMG||{},{"base1": "pk/packs/base1.webp", "base2": "pk/packs/base2.webp", "base3": "pk/packs/base3.webp", "base4": "pk/packs/base4.webp", "base5": "pk/packs/base5.webp", "bw1": "pk/packs/bw1.webp", "bw10": "pk/packs/bw10.webp", "bw11": "pk/packs/bw11.webp", "bw2": "pk/packs/bw2.webp", "bw3": "pk/packs/bw3.webp", "bw4": "pk/packs/bw4.webp", "bw5": "pk/packs/bw5.webp", "bw6": "pk/packs/bw6.webp", "bw7": "pk/packs/bw7.webp", "bw8": "pk/packs/bw8.webp", "bw9": "pk/packs/bw9.webp", "col1": "pk/packs/col1.webp", "dc1": "pk/packs/dc1.webp", "dp1": "pk/packs/dp1.webp", "dp2": "pk/packs/dp2.webp", "dp3": "pk/packs/dp3.webp", "dp4": "pk/packs/dp4.webp", "dp5": "pk/packs/dp5.webp", "dp6": "pk/packs/dp6.webp", "dp7": "pk/packs/dp7.webp", "ecard1": "pk/packs/ecard1.webp", "ecard2": "pk/packs/ecard2.webp", "ecard3": "pk/packs/ecard3.webp", "ex1": "pk/packs/ex1.webp", "ex10": "pk/packs/ex10.webp", "ex11": "pk/packs/ex11.webp", "ex12": "pk/packs/ex12.webp", "ex13": "pk/packs/ex13.webp", "ex14": "pk/packs/ex14.webp", "ex15": "pk/packs/ex15.webp", "ex16": "pk/packs/ex16.webp", "ex2": "pk/packs/ex2.webp", "ex3": "pk/packs/ex3.webp", "ex4": "pk/packs/ex4.webp", "ex5": "pk/packs/ex5.webp", "ex6": "pk/packs/ex6.webp", "ex7": "pk/packs/ex7.webp", "ex8": "pk/packs/ex8.webp", "ex9": "pk/packs/ex9.webp", "g1": "pk/packs/g1.webp", "gym1": "pk/packs/gym1.webp", "gym2": "pk/packs/gym2.webp", "hgss1": "pk/packs/hgss1.webp", "hgss2": "pk/packs/hgss2.webp", "hgss3": "pk/packs/hgss3.webp", "hgss4": "pk/packs/hgss4.webp", "me1": "pk/packs/me1.webp", "me2": "pk/packs/me2.webp", "me2pt5": "pk/packs/me2pt5.webp", "me3": "pk/packs/me3.webp", "me4": "pk/packs/me4.webp", "me5": "pk/packs/me5.webp", "me55": "pk/packs/me55.webp", "me6": "pk/packs/me6.webp", "neo1": "pk/packs/neo1.webp", "neo2": "pk/packs/neo2.webp", "neo3": "pk/packs/neo3.webp", "neo4": "pk/packs/neo4.webp", "pgo": "pk/packs/pgo.webp", "pl1": "pk/packs/pl1.webp", "pl2": "pk/packs/pl2.webp", "pl3": "pk/packs/pl3.webp", "pl4": "pk/packs/pl4.webp", "rsv10pt5": "pk/packs/rsv10pt5.webp", "sm1": "pk/packs/sm1.webp", "sm10": "pk/packs/sm10.webp", "sm11": "pk/packs/sm11.webp", "sm115": "pk/packs/sm115.webp", "sm12": "pk/packs/sm12.webp", "sm2": "pk/packs/sm2.webp", "sm3": "pk/packs/sm3.webp", "sm35": "pk/packs/sm35.webp", "sm4": "pk/packs/sm4.webp", "sm5": "pk/packs/sm5.webp", "sm6": "pk/packs/sm6.webp", "sm7": "pk/packs/sm7.webp", "sm75": "pk/packs/sm75.webp", "sm8": "pk/packs/sm8.webp", "sm9": "pk/packs/sm9.webp", "sv1": "pk/packs/sv1.webp", "sv10": "pk/packs/sv10.webp", "sv2": "pk/packs/sv2.webp", "sv3": "pk/packs/sv3.webp", "sv3pt5": "pk/packs/sv3pt5.webp", "sv4": "pk/packs/sv4.webp", "sv4pt5": "pk/packs/sv4pt5.webp", "sv5": "pk/packs/sv5.webp", "sv6": "pk/packs/sv6.webp", "sv6pt5": "pk/packs/sv6pt5.webp", "sv7": "pk/packs/sv7.webp", "sv8": "pk/packs/sv8.webp", "sv8pt5": "pk/packs/sv8pt5.webp", "sv9": "pk/packs/sv9.webp", "swsh1": "pk/packs/swsh1.webp", "swsh10": "pk/packs/swsh10.webp", "swsh11": "pk/packs/swsh11.webp", "swsh12": "pk/packs/swsh12.webp", "swsh12pt5": "pk/packs/swsh12pt5.webp", "swsh2": "pk/packs/swsh2.webp", "swsh3": "pk/packs/swsh3.webp", "swsh35": "pk/packs/swsh35.webp", "swsh4": "pk/packs/swsh4.webp", "swsh45": "pk/packs/swsh45.webp", "swsh5": "pk/packs/swsh5.webp", "swsh6": "pk/packs/swsh6.webp", "swsh7": "pk/packs/swsh7.webp", "swsh8": "pk/packs/swsh8.webp", "swsh9": "pk/packs/swsh9.webp", "xy1": "pk/packs/xy1.webp", "xy10": "pk/packs/xy10.webp", "xy11": "pk/packs/xy11.webp", "xy12": "pk/packs/xy12.webp", "xy2": "pk/packs/xy2.webp", "xy3": "pk/packs/xy3.webp", "xy4": "pk/packs/xy4.webp", "xy5": "pk/packs/xy5.webp", "xy6": "pk/packs/xy6.webp", "xy7": "pk/packs/xy7.webp", "xy8": "pk/packs/xy8.webp", "xy9": "pk/packs/xy9.webp", "zsv10pt5": "pk/packs/zsv10pt5.webp"});
+{const _pw=packWrapper;packWrapper=function(si,cls=""){let h=_pw(si,cls);const s=PSETS()[si];const code=String(s[3]||"").replace(/^p:/,"");const p=(window.PACKIMG||{})[code];if(!p)return h;return h.replace('class="pk2 rp ','class="pk2 rp real ').replace(' style="--c1',' style="--pimg:url('+p+');--c1')}}
+
+// ===== tools66.js: Arcade as its own section + per-game identity =====
+const ARCV=new Set(["games","wtp","hilo","memory","dexquiz","priceguess","tradesim","daily","battle","packs","setquiz"]);
+NAVICO.games="🕹️";
+{const _nv=nav;nav=function(cur){_nv(cur);const n=$("nav");if(!n||n.querySelector(".nv-games"))return;const a=document.createElement("a");a.href="#games";a.className="nv-games";a.innerHTML='<span aria-hidden="true">🕹️</span> Arcade';if(ARCV.has(cur)){a.setAttribute("aria-current","page");n.querySelectorAll('[aria-current]').forEach(x=>{if(x!==a)x.removeAttribute("aria-current")})}const ref=n.querySelector(".nv-binders");ref?n.insertBefore(a,ref):n.appendChild(a)}}
+const GIDS=[
+ ["games","🕹️","Arcade","Hall"],
+ ["wtp","❓","Who's That","Pokémon?"],
+ ["hilo","🎰","Higher","or Lower"],
+ ["memory","🧠","Memory","Match"],
+ ["dexquiz","📕","Pokédex","Quiz"],
+ ["priceguess","🔨","Price","Guess"],
+ ["tradesim","🤝","Trading","Post"],
+ ["daily","📅","The Daily","Challenge"],
+ ["setquiz","🏛️","Guess","the Set"],
+ ["battle","⚔️","Card","Battle"],
+ ["packs","🎁","Card","Shop"]];
+function gidLogo(v){const d=new Date();const ds=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+ switch(v){
+ case "wtp":return `<div class="lg lg-wtp" aria-hidden="true"><span>Who's That</span><b>Pokémon?</b></div>`;
+ case "hilo":return `<div class="lg lg-hilo" aria-hidden="true"><small>★ Pallet Town Casino ★</small><b>Higher <i>or</i> Lower</b></div>`;
+ case "memory":return `<div class="lg lg-mem" aria-hidden="true">${[..."MEMORY"].map((c,i)=>`<b style="--i:${i}">${c}</b>`).join("")}<i>match!</i></div>`;
+ case "dexquiz":return `<div class="lg lg-dex" aria-hidden="true"><span>&gt; POKéDEX_QUIZ.EXE</span><small>ENTRY DATABASE v1.025 · READY</small></div>`;
+ case "priceguess":return `<div class="lg lg-auc" aria-hidden="true"><small>Est. 1999 · Fine Trading Cards</small><b>The Price Guess</b><span>Auction House</span></div>`;
+ case "daily":return `<div class="lg lg-news" aria-hidden="true"><b>The Daily Challenge</b><span><i>Vol. ${d.getFullYear()-2025}</i><i>${ds}</i><i>Five puzzles · One try</i></span></div>`;
+ case "battle":return `<div class="lg lg-bat" aria-hidden="true"><b>CARD BATTLE</b><small>— TCG ARENA —</small></div>`;
+ }return ""}
+gWrap=function(cls,inner){const v=VIEW;const bar=ARCV.has(v)&&v!="games"?`<nav class="gbar" aria-label="Arcade games">${GIDS.map(([k,ic,a,b])=>`<a class="gb gb-${k}" href="#${k}"${k==v?' aria-current="page"':""}><span aria-hidden="true">${ic}</span>${esc(k=="games"?"Arcade":a+" "+b)}</a>`).join("")}</nav>`:"";const lg=gidLogo(v);
+ return `<main class="gm ${cls} gid-${v}">${bar}<div class="gm-in${cls.includes("wide")?" wide":""}">${lg?`<header class="gid">${lg}<h1 class="vh">${esc((GIDS.find(g=>g[0]==v)||[0,0,"",""]).slice(2).join(" "))}</h1></header>`:""}${inner}</div></main>`};
+{const _rd=render;render=function(){_rd();if(ARCV.has(VIEW))document.body.setAttribute("data-game",VIEW);else document.body.removeAttribute("data-game");const b=$("bnav");if(b&&!b.querySelector('[href="#games"]')){const a=document.createElement("a");a.href="#games";a.innerHTML='<span aria-hidden="true">🕹️</span>Arcade';const r=b.querySelector('[href="#mine"]');r?b.insertBefore(a,r):b.appendChild(a)}if(b){const a=b.querySelector('[href="#games"]');if(a){if(ARCV.has(VIEW)){b.querySelectorAll("[aria-current]").forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page")}else a.removeAttribute("aria-current")}}
+ const g=document.querySelector(".gbar [aria-current]");if(g&&g.scrollIntoView&&!render.gbs){render.gbs=1;const bar=g.parentElement;bar.scrollLeft=g.offsetLeft-bar.clientWidth/2+g.clientWidth/2;setTimeout(()=>render.gbs=0,0)}}}
+
 $("bkSave").addEventListener("click",()=>{const data=allData();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;if(d.v>=2){applyData(d);alert("Backup restored.");return}CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
 addEventListener("hashchange",route);
