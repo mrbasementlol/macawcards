@@ -1426,6 +1426,7 @@ table.ce input,table.ce select{width:100%;min-width:70px;padding:6px 8px;border-
 @media(max-width:700px){.sq-wrap{grid-template-columns:1fr;gap:16px}.sq-pic{max-width:170px;margin:0 auto;width:100%}.sq-o{padding:11px 14px}}
 .tm-pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tm-pl .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px;text-decoration:none;font-size:.85rem}.tm-pl .chip small{opacity:.75}.pl-hero .trait-k a{color:inherit}
 .ldx-chip{display:inline-block;margin:4px 0 8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600}.ldx-chip.on{background:#27ae60;border-color:#27ae60}
+.ldx-stat{color:inherit;text-decoration:none}.ldx-stat:hover{text-decoration:underline}
 .bkbar{margin-top:30px}.bkbar p{margin:4px 0}.bkl{cursor:pointer}
 </style>
 </head>
@@ -4454,6 +4455,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
  if(k=="z"&&$("dlg").open){const big=$("dlg").querySelector(".pic .big");const src=big&&zoomSrc(big);if(src){e.preventDefault();zoomOpen(src,"Card")}}
  else if(k=="s"&&!$("dlg").open){const b=document.querySelector("[data-slides]");if(b&&b.offsetParent!==null){e.preventDefault();b.click()}}});
 KEYS11.push(["In a card: Z","Zoom the picture"],["S","Start the slideshow on pages that have one"]);
+
+// ===== tools47.js: the collector card's Pokédex count opens the Living Pokédex =====
+{const _h47=home;home=function(){return _h47().replace(/<div><dt>Pokédex<\/dt><dd>([^<]*)<small>\/1025<\/small><\/dd><\/div>/,(m,n)=>`<div><dt>Pokédex</dt><dd><a class="ldx-stat" href="#living" title="Open your Living Pokédex">${n}<small>/1025</small></a></dd></div>`)}}
 
 $("bkSave").addEventListener("click",()=>{const data=allData();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;if(d.v>=2){applyData(d);alert("Backup restored.");return}CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
