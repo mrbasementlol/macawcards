@@ -4448,6 +4448,13 @@ function teamView(t){const C=teamCards(t).sort((a,b)=>String(a.player).localeCom
 // ===== tools45.js: slideshow on the wishlist =====
 {const _wv=wishView;wishView=function(){const h=_wv.apply(this,arguments);return Object.keys(OWN).some(id=>OWN[id].want)?h.replace('<h1>♥ Wishlist <b>&amp; goals</b></h1>','<h1>♥ Wishlist <b>&amp; goals</b></h1><p><button class="btn" data-slides="wish">▶ Slideshow of my wishlist</button></p>'):h}}
 
+// ===== tools46.js: Z to zoom in an open card, S for slideshow on pages that have one =====
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]")||SS)return;const k=e.key.toLowerCase();
+ const z=document.getElementById("zoomv");if(z&&!z.hidden)return;
+ if(k=="z"&&$("dlg").open){const big=$("dlg").querySelector(".pic .big");const src=big&&zoomSrc(big);if(src){e.preventDefault();zoomOpen(src,"Card")}}
+ else if(k=="s"&&!$("dlg").open){const b=document.querySelector("[data-slides]");if(b&&b.offsetParent!==null){e.preventDefault();b.click()}}});
+KEYS11.push(["In a card: Z","Zoom the picture"],["S","Start the slideshow on pages that have one"]);
+
 $("bkSave").addEventListener("click",()=>{const data=allData();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="my-cards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!d||d.app!="my-card-collections")throw 0;if(!confirm("Replace the cards saved in this browser with this backup?"))return;if(d.v>=2){applyData(d);alert("Backup restored.");return}CUST=cleanCust(d.custom);rebuild();OWN=clean(d.copies);BD=cleanBD(d.binders);CART=cleanCart(d.cart);saveLocal();try{localStorage.setItem("cc-binders",JSON.stringify(BD));localStorage.setItem("cc-cart",JSON.stringify(CART))}catch(x){}cartBadge();render();alert("Backup restored.")}catch(x){alert("That file isn't a backup from this site.")}});
 addEventListener("hashchange",route);
