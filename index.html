@@ -2376,6 +2376,18 @@ nav.top .nv-px img,nav.top .nv-px .ico{margin-right:4px}
 .px-mi{grid-row:1/3;font-size:24px;text-align:center}.px-m b{font-size:.88rem}.px-m small{font-size:.72rem;opacity:.8}
 .px-sell{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.6rem .8rem;margin:.6rem 0;border-radius:12px;background:var(--bg,#f6f7fb);border:1px solid var(--line,#ddd)}
 
+/* ===== tools86 ===== */
+.px-free{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.2rem 0 .6rem;font-size:.9rem}.px-free.done{opacity:.9}
+.px-free .btn{animation:pxPulse 1.6s ease-in-out infinite}@keyframes pxPulse{50%{box-shadow:0 3px 0 #1d2340,0 0 0 6px rgba(255,203,5,.35)}}
+body.noanim .px-free .btn{animation:none}
+.home-live{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.hl-t{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;border-radius:16px;text-decoration:none;color:#fff;border:2px solid #1d2340;box-shadow:0 4px 0 #1d2340;transition:transform .1s}
+.hl-t:hover{transform:translateY(-2px)}.hl-t.px{background:linear-gradient(135deg,#3b2a6b,#7a2a55)}.hl-t.sd{background:linear-gradient(135deg,#1f3b73,#2a75bb)}
+.hl-t b{display:block;font-size:1.05rem}.hl-t small{opacity:.9;font-size:.82rem}.hl-t em{font-style:normal;font-weight:800}.hl-t .up{color:#7dffa6}.hl-t .dn{color:#ff9a90}
+.hl-i{width:56px;height:56px;display:grid;place-items:center;background:rgba(255,255,255,.12);border-radius:12px;flex:none}
+.hl-tag{display:table;margin-top:.35rem;font-style:normal;font-size:.75rem;font-weight:800;background:#ffcb05;color:#1d2340;padding:1px 8px;border-radius:999px}
+@media(max-width:700px){.home-live{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body data-col="home">
@@ -7132,7 +7144,7 @@ const PXD=()=>{if(!PX84||typeof PX84!="object")PX84={packs:0,cards:0,spent:0,val
 function pxSave(){try{localStorage.setItem("cc-packs",JSON.stringify(PXD()))}catch(e){try{PX84.hist=PX84.hist.slice(0,150);localStorage.setItem("cc-packs",JSON.stringify(PX84))}catch(_){}}clearTimeout(pxSave.t);pxSave.t=setTimeout(()=>{try{persist()}catch(e){}},600)}
 {const _a=allData;allData=function(){const d=_a();d.packs=PXD();return d};const _p=applyData;applyData=function(d){if(d&&d.packs&&typeof d.packs=="object"&&!Array.isArray(d.packs)){PX84=d.packs;try{localStorage.setItem("cc-packs",JSON.stringify(PX84))}catch(e){}}return _p.apply(this,arguments)}}
 let PXT="shop",PXS=null,PXP=0,PXQ="",PXF="all";
-const pxCost=si=>{try{const m=packMkt(PSETS()[si]);return m&&typeof m[0]=="number"?m[0]:4.49}catch(e){return 4.49}};
+let pxCost=si=>{try{const m=packMkt(PSETS()[si]);return m&&typeof m[0]=="number"?m[0]:4.49}catch(e){return 4.49}};
 // record every opened pack (single and box)
 {const _c=pk2Count;pk2Count=function(p){_c(p);try{const X=PXD();const ids=p.cards.map(x=>x.id).filter(Boolean);const cost=pxCost(p.si);let v=0,hits=0;ids.forEach(id=>{X.own[id]=(X.own[id]||0)+1;v+=cval(PKBY[id])||0});p.cards.forEach(x=>{if(x.hit)hits++});
   X.packs++;X.cards+=ids.length;X.spent=Math.round((X.spent+cost)*100)/100;X.value=Math.round((X.value+v)*100)/100;X.hits+=hits;const S=X.sets[p.si]||(X.sets[p.si]={n:0,spent:0,value:0});S.n++;S.spent=Math.round((S.spent+cost)*100)/100;S.value=Math.round((S.value+v)*100)/100;
@@ -7152,7 +7164,7 @@ function pxDexHTML(){const X=PXD();const S=packSets2();const sc=setCards();
  const rows=S.map(([st0,si])=>{const lab=st0[0];const ids=(sc[si]||[]).filter(id=>PKBY[id]&&PKBY[id].l=="en");const got=ids.filter(id=>X.own[id]).length;return {lab,si,ids:ids.length,got,n:(X.sets[si]||{}).n||0}});
  const q=PXQ.toLowerCase();const L=rows.filter(r=>!q||r.lab.toLowerCase().includes(q)).sort((a,b)=>(b.n>0)-(a.n>0)||b.got/(b.ids||1)-a.got/(a.ids||1));
  return `<div class="px-panel"><div class="px-sh"><h2>Pack Dex</h2><input class="px-q" type="search" placeholder="Find a set…" value="${esc(PXQ)}" data-pxq></div><p class="st">Every card you pull from a set ticks it off here. Open a set to see what you still need.</p>
- <div class="px-sets">${L.map(r=>{const p=r.ids?r.got/r.ids:0;const art=packArtId(r.si);return `<button class="px-set${r.n?"":" none"}" data-pxset="${r.si}"><span class="px-sa">${art&&PKBY[art]?faceArt(PKBY[art]).html:""}</span><span class="px-si"><b>${esc(r.lab)}</b><small>${r.got} / ${r.ids} pulled · ${r.n} packs</small><span class="px-bar sm"><i style="width:${p*100}%"></i></span></span><em>${Math.round(p*100)}%</em></button>`}).join("")}</div></div>`}
+ <div class="px-sets">${L.map(r=>{const p=r.ids?r.got/r.ids:0;const art=packArtId(r.si);return `<button class="px-set${r.n?"":" none"}" data-pxset="${r.si}"><span class="px-sa">${art?faceArt(art).html:""}</span><span class="px-si"><b>${esc(r.lab)}</b><small>${r.got} / ${r.ids} pulled · ${r.n} packs</small><span class="px-bar sm"><i style="width:${p*100}%"></i></span></span><em>${Math.round(p*100)}%</em></button>`}).join("")}</div></div>`}
 // Pokédex of species pulled
 function pxMonsHTML(){const X=PXD();const by={};Object.keys(X.own).forEach(id=>{const c=PKBY[id];if(c&&c.dx)(by[c.dx]=by[c.dx]||[]).push(id)});const all=(PKENT&&PKENT.pk)||[];const got=all.filter(e=>by[e.dex]).length;
  const gens=[[1,151,"Kanto"],[152,251,"Johto"],[252,386,"Hoenn"],[387,493,"Sinnoh"],[494,649,"Unova"],[650,721,"Kalos"],[722,809,"Alola"],[810,905,"Galar"],[906,1025,"Paldea"]];
@@ -7204,6 +7216,24 @@ function pxSellHTML(si){const d=pxDups(si);const X=PXD();return `<div class="px-
 {const _d=pxDexHTML;pxDexHTML=function(){const h=_d();return PXS!=null?h.replace(`<div class="px-grid">`,()=>pxSellHTML(PXS)+`<div class="px-grid">`):h}}
 {const _s=pxSummary;pxSummary=function(){const X=PXD();let h=_s();if(X.sold)h=h.replace(`<div><small>Value pulled</small>`,()=>`<div><small>Sold duplicates</small><b>${pxMoney(X.sold)}</b></div><div><small>Value pulled</small>`).replace('class="px-sum"','class="px-sum s7"');return h}}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-pxsell]");if(!t)return;const si=t.dataset.pxsell===""?null:+t.dataset.pxsell;const d=pxDups(si);if(!d.n)return;if(!confirm(`Sell ${d.n} duplicate cards for ${pxMoney(d.v)}? You keep one of each.`))return;const r=pxSell(si);try{toast(`Sold ${r.n} duplicates for ${pxMoney(r.v)}`)}catch(e){}route()});
+// ===== tools86.js: free daily pack with a streak; home tiles for Packs and Showdown =====
+let PXFREE=false;
+const pxDay=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function pxDaily(){const X=PXD();X.daily=X.daily||{last:"",streak:0,n:0};return X.daily}
+const pxFreeReady=()=>pxDaily().last!=pxDay();
+{const _c=pxCost;pxCost=function(si){if(PXFREE)return 0;return _c(si)}}
+{const _c=pk2Count;pk2Count=function(p){_c(p);if(PXFREE){PXFREE=false;const D=pxDaily();const y=pxDay(new Date(Date.now()-864e5));D.streak=D.last==y?D.streak+1:1;D.last=pxDay();D.n=(D.n||0)+1;pxSave()}}}
+function pxFreeHTML(){const D=pxDaily();if(pxFreeReady())return `<div class="px-free"><button class="btn on" data-pxfree>🎁 Open today's free pack</button><span>${D.streak?`Streak: <b>${D.streak} day${D.streak>1?"s":""}</b> · come back tomorrow to keep it`:"One free pack a day from the set on the counter. It costs nothing."}</span></div>`;
+ const t=new Date();t.setHours(24,0,0,0);const h=Math.max(0,Math.ceil((t-Date.now())/36e5));return `<div class="px-free done"><span>✅ Free pack claimed today · streak <b>${D.streak} day${D.streak>1?"s":""}</b> · next one in about ${h} hour${h==1?"":"s"}</span></div>`}
+{const _h=pxHead;pxHead=function(){return _h().replace(`<nav class="px-tabs"`,()=>pxFreeHTML()+`<nav class="px-tabs"`)}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pxfree]");if(!t||!pxFreeReady())return;PXT="shop";PXFREE=true;pk2Open(1);PK2.stage="reveal";route();setTimeout(()=>{const p=document.querySelector(".pk2-stage,.pk2-pile");if(p)p.scrollIntoView({block:"center",behavior:"smooth"})},60)});
+PX_MS.push(["streak7","Daily habit","Claim the free pack 7 days in a row",X=>(X.daily&&X.daily.streak>=7)]);
+// home: two live tiles
+function homeLive86(){const X=PXD();const pl=X.value-X.spent;const L=(GM.sdl&&GM.sdl.gen9randombattle)||{r:1000,w:0,l:0};
+ return `<section class="home-live"><a class="hl-t px" href="#packs"><span class="hl-i">${ico("coupon",40)}</span><span><b>Pack Opening</b><small>${X.packs?`${X.packs.toLocaleString()} packs · ${Object.keys(X.own).length.toLocaleString()} different cards · <em class="${pl>=0?"up":"dn"}">${pl>=0?"+":""}${pxMoney(pl)}</em>`:"Open packs, fill your Pack Dex, track what you spend"}</small>${pxFreeReady()?`<i class="hl-tag">🎁 Free pack ready</i>`:""}</span></a>
+ <a class="hl-t sd" href="#showdown"><span class="hl-i">${sprx(25,48)}</span><span><b>Pokémon Showdown</b><small>Ladder rating ${L.r} · ${L.w} W / ${L.l} L · battle the computer or a friend</small></span></a></section>`}
+{const _h=home;home=function(){const h=_h.apply(this,arguments);if(typeof h!="string"||h.includes("home-live"))return h;const i=h.indexOf('<section class="home-chp');return i>=0?h.slice(0,i)+homeLive86()+h.slice(i):h}}
+
 addEventListener("hashchange",route);
 route();
 (async()=>{try{SAMPLE=await (window.claude?.use?.("sample"))||false}catch(e){SAMPLE=false}})();
