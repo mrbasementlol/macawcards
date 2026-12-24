@@ -1,0 +1,12 @@
+{
+  "name": "macawcards-showdown-server",
+  "private": true,
+  "description": "Your own Pokémon Showdown battle server (the official open-source server code).",
+  "scripts": {
+    "start": "pokemon-showdown start --no-security ${PORT:-8000}"
+  },
+  "dependencies": {
+    "pokemon-showdown": "latest"
+  },
+  "engines": { "node": ">=18" }
+}

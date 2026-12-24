@@ -1,0 +1,9 @@
+# One-click setup for Render (render.com): New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: macawcards-showdown
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
