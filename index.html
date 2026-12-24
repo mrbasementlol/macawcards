@@ -2388,6 +2388,31 @@ body.noanim .px-free .btn{animation:none}
 .hl-tag{display:table;margin-top:.35rem;font-style:normal;font-size:.75rem;font-weight:800;background:#ffcb05;color:#1d2340;padding:1px 8px;border-radius:999px}
 @media(max-width:700px){.home-live{grid-template-columns:1fr}}
 
+/* ===== tools87: Showdown tooltips ===== */
+.sd-tip{position:fixed;z-index:9999;max-width:320px;min-width:220px;background:#fdfdfd;color:#111;border:1px solid #888;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:7px 9px;font:11.5px/1.45 Verdana,"DejaVu Sans",sans-serif;pointer-events:none;letter-spacing:0}
+.sd-tip[hidden]{display:none}
+.sd-tip *{font-family:Verdana,"DejaVu Sans",sans-serif!important;letter-spacing:0!important}
+.sd-tip p{margin:3px 0}.sd-tip .tt-h{font-size:13px;border-bottom:1px solid #ddd;padding-bottom:3px;margin-bottom:3px}.sd-tip .tt-h small{color:#555}
+.tt-g.M{color:#1f62c9;font-style:normal}.tt-g.F{color:#d13a8a;font-style:normal}
+.tt-r{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:3px 0}
+.tt-ty{display:inline-block;min-width:44px;text-align:center;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6);background:var(--tc);border:1px solid rgba(0,0,0,.35);border-radius:3px;padding:0 4px;text-transform:uppercase}
+.tt-ty.tera{text-transform:none;box-shadow:0 0 0 1px #fff,0 0 6px var(--tc)}
+.tt-cat{font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;border:1px solid rgba(0,0,0,.3)}.tt-cat.physical{background:#f2a35b;color:#401b00}.tt-cat.special{background:#7aa2e3;color:#0d2147}.tt-cat.status{background:#cfcfcf;color:#333}
+.tt-eff{font-size:10px;color:#333;background:#f1f1f1;border:1px solid #ccc;border-radius:3px;padding:0 5px}
+.tt-k{color:#666;font-weight:700}.tt-dim{color:#777}
+.tt-st{font-size:9px;font-weight:700;padding:0 3px;border-radius:3px;background:var(--sc);color:#fff}
+.tt-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:4px 0;background:#f3f5f9;border:1px solid #dde2ea;border-radius:4px;padding:3px}
+.tt-stats span{text-align:center}.tt-stats small{display:block;color:#666;font-size:9.5px}.tt-stats b{font-size:12px}
+.sd-tip .up{color:#1a7f37}.sd-tip .dn{color:#c62828}
+.tt-spe{background:#f3f5f9;border:1px solid #dde2ea;border-radius:4px;padding:3px 5px}
+.tt-bl{display:flex;flex-wrap:wrap;gap:3px}.tt-b{font-size:10px;border-radius:3px;padding:0 4px;border:1px solid}.tt-b.up{background:#eef8ff;color:#1a4dbb;border-color:#93b7e6}.tt-b.dn{background:#fff0ee;color:#b22;border-color:#e8a19a}
+.tt-v{font-size:10px;border-radius:3px;padding:0 4px;background:#fff6d8;border:1px solid #e0c56a;color:#6a4b00}
+.tt-moves{list-style:none;margin:4px 0;padding:0;display:grid;gap:1px}.tt-moves li{display:flex;align-items:center;gap:5px;border-top:1px dotted #ddd;padding-top:1px}.tt-moves em{margin-left:auto;font-style:normal;color:#555;font-size:10.5px}
+.tt-mt{width:9px;height:9px;border-radius:2px;background:var(--tc);flex:none;border:1px solid rgba(0,0,0,.3)}
+.tt-base{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:4px;font-size:10px;color:#444}.tt-base span{display:grid;justify-items:center}.tt-base small{color:#777;font-size:9px}.tt-base i{display:block;width:100%;height:3px;background:#e5e7eb;position:relative}.tt-base i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#6aa84f}
+.tt-desc{color:#222}.tt-est{margin-top:5px;padding:4px 6px;background:#fff8e1;border:1px solid #f0d488;border-radius:4px}
+.sd81w .sd-ti{cursor:help}.sd81 .sd-mon .sd-sprw,.sd81 .sb{cursor:help}
+
 </style>
 </head>
 <body data-col="home">
@@ -7236,6 +7261,82 @@ function homeLive86(){const X=PXD();const pl=X.value-X.spent;const L=(GM.sdl&&GM
 {const _b=bnavDraw;bnavDraw=function(cur){_b(cur);const m=document.querySelector("#bmore .bm-in");if(m&&!m.querySelector('[href="#packs"]'))m.insertAdjacentHTML("afterbegin",`<a href="#packs" class="bm-px">🎁 Packs${pxFreeReady()?" · free pack ready":""}</a><a href="#showdown">⚔ Showdown</a>`);if(m){m.querySelectorAll('a[href="#packs"]:not(.bm-px)').forEach(x=>x.remove());m.querySelectorAll('a[href="#living"]').forEach(x=>{x.href="#cheapest";x.textContent="💲 Cheapest card of every Pokémon"})}}}
 function bm86(){const m=document.querySelector("#bmore .bm-in");if(!m)return;m.querySelectorAll('a[href="#packs"]:not(.bm-px)').forEach(x=>x.remove());m.querySelectorAll('a[href="#living"]').forEach(x=>{x.href="#cheapest";x.textContent="💲 Cheapest card of every Pokémon"})}
 {const _r=render;render=function(){_r.apply(this,arguments);try{bm86()}catch(e){}}}
+// ===== tools87.js: Showdown-style hover tooltips — Pokémon (stats, speed range, item, ability, moves with PP) and moves (power, accuracy, PP, effect, estimated damage) =====
+const SD87_ST={hp:"HP",atk:"Atk",def:"Def",spa:"SpA",spd:"SpD",spe:"Spe"};
+function sd87View(){if(!SDB)return null;const side=SDB.net?(SDB.net.role=="guest"?"p2":"p1"):SDB.cur;return SDB.views[side]||SDB.views.p1}
+const sd87Mul=n=>n>=0?(2+n)/2:2/(2-n);
+function sd87Stat(base,L,iv,ev,nat){return Math.floor(Math.floor((2*base+iv+Math.floor(ev/4))*L/100+5)*nat)}
+function sd87SpeRange(sp,L,gen){const b=sp.baseStats.spe;if(gen<=2){const mn=Math.floor((b*2)*L/100+5),mx=Math.floor((b*2+30+63)*L/100+5);return [mn,mx]}return [sd87Stat(b,L,0,0,.9),sd87Stat(b,L,31,252,1.1)]}
+function sd87Types(m,sp){if(m.terastallized)return [m.terastallized];const tc=m.volatiles&&m.volatiles.typechange;if(tc&&tc.apparentType)return String(tc.apparentType).split("/");return sp.exists?sp.types:[]}
+function sd87TypeTags(t){return t.map(x=>`<span class="tt-ty" style="--tc:${TYC[x]||"#888"}">${esc(x)}</span>`).join("")}
+function sd87ReqMon(v,ident){const r=v&&v.req;if(!r||!r.side)return null;return r.side.pokemon.find(p=>p.ident==ident||p.ident.split(": ")[1]==String(ident).split(": ")[1])||null}
+// tooltip for a Pokémon: from the battle client (what you can see) plus your request (your own team's full info)
+function sd87MonTip(v,m,req){const P=PSIM;const gen=v.b.gen?(v.b.gen.num||9):9;const spName=m?m.speciesForme:req.details.split(",")[0];const sp=P.Dex.species.get(spName);const L=m?m.level:+((/, L(\d+)/.exec(req.details)||[0,100])[1]);
+ const mine=!!req;const nm=m?m.name:req.ident.split(": ")[1];const types=m?sd87Types(m,sp):(sp.exists?sp.types:[]);
+ let hp="";if(req){const c=String(req.condition).split(" ")[0];const [a,b]=c.split("/").map(Number);hp=/fnt/.test(req.condition)?"Fainted":`${c} (${b?Math.round(a/b*100):0}%)`}else if(m){hp=m.fainted||m.hp<=0?"Fainted":`${Math.round(m.hp/m.maxhp*100)}%`}
+ const status=(m&&m.status)||(req&&(/ (brn|par|psn|tox|slp|frz)$/.exec(req.condition)||[])[1])||"";
+ const boosts=(m&&m.boosts)||{};
+ let abil="",item="";
+ if(req){abil=P.Dex.abilities.get(req.ability||req.baseAbility).name||"";item=req.item?P.Dex.items.get(req.item).name:"(no item)"}
+ else{const ab=m.ability||m.baseAbility;const poss=sp.exists?[...new Set(Object.values(sp.abilities))]:[];abil=ab?P.Dex.abilities.get(ab).name:(poss.length==1?poss[0]:`<span class="tt-dim">Possible: ${poss.map(esc).join(", ")}</span>`);
+  item=m.item?P.Dex.items.get(m.item).name+(m.itemEffect?` <span class="tt-dim">(${esc(m.itemEffect)})</span>`:""):m.lastItem?`<span class="tt-dim">(was ${esc(P.Dex.items.get(m.lastItem).name)})</span>`:`<span class="tt-dim">(unknown)</span>`}
+ let stats="";
+ if(req&&req.stats){const st=req.stats;stats=`<div class="tt-stats">${["atk","def","spa","spd","spe"].map(k=>{const b=boosts[k]||0;let val=st[k];if(b)val=Math.floor(val*sd87Mul(b));if(k=="spe"&&status=="par")val=Math.floor(val*(gen>=7?.5:.25));return `<span><small>${SD87_ST[k]}</small><b class="${b>0?"up":b<0?"dn":""}">${val}</b></span>`}).join("")}</div>`}
+ else if(sp.exists){const [mn,mx]=sd87SpeRange(sp,L,gen);const b=boosts.spe||0;const f=sd87Mul(b)*(status=="par"?(gen>=7?.5:.25):1);const lo=Math.floor(mn*f),hi=Math.floor(mx*f);
+  stats=`<p class="tt-spe">Spe <b>${lo}</b> to <b>${hi}</b> <span class="tt-dim">(before items/abilities/modifiers)</span></p>`}
+ const base=sp.exists?`<div class="tt-base">${Object.entries(sp.baseStats).map(([k,n])=>`<span title="Base ${SD87_ST[k]}"><small>${SD87_ST[k]}</small><i style="--w:${Math.min(100,n/2)}%"></i>${n}</span>`).join("")}</div>`:"";
+ let moves="";
+ if(req){moves=req.moves.map(id=>{const d=P.Dex.moves.get(id);let pp="";const act=req.active&&v.req.active&&v.req.active[0];if(act){const mm=v.req.active[0].moves.find(x=>x.id==id);if(mm&&mm.pp!=null)pp=`${mm.pp}/${mm.maxpp}`}if(!pp&&d.exists){const mx=Math.floor(d.pp*8/5);const used=m&&m.moveSlots?(m.moveSlots.find(s=>s.id==id)||{}).ppUsed||0:0;pp=`${Math.max(0,mx-used)}/${mx}`}return `<li><span class="tt-mt" style="--tc:${TYC[d.type]||"#888"}"></span>${esc(d.name||id)}<em>${pp}</em></li>`}).join("")}
+ else if(m&&m.moveSlots&&m.moveSlots.length){moves=m.moveSlots.map(s=>{const d=P.Dex.moves.get(s.id||s.name);const mx=d.exists?Math.floor(d.pp*8/5):0;return `<li><span class="tt-mt" style="--tc:${TYC[d.type]||"#888"}"></span>${esc(d.name||s.name)}<em>${mx?`${Math.max(0,mx-(s.ppUsed||0))}/${mx}`:""}</em></li>`}).join("")}
+ const tera=(m&&m.terastallized)?`<span class="tt-ty tera" style="--tc:${TYC[m.terastallized]||"#888"}">Tera ${esc(m.terastallized)}</span>`:(req&&req.teraType&&mine?`<span class="tt-dim">Tera type: ${esc(req.teraType)}</span>`:"");
+ const vol=m&&m.volatiles?Object.keys(m.volatiles).filter(k=>!/typechange|typeadd|formechange|itemremoved|stall|lockedmove|mustrecharge/i.test(k)).map(k=>cap(k.replace(/^move: /,""))).slice(0,6):[];
+ const bl=Object.entries(boosts).filter(([k,n])=>n).map(([k,n])=>`<span class="tt-b ${n>0?"up":"dn"}">${n>0?"+":""}${n} ${esc(SD87_ST[k]||cap(k))}</span>`).join("");
+ return `<div class="tt-h"><b>${esc(nm)}</b>${nm!=spName?` <span class="tt-dim">(${esc(spName)})</span>`:""} <small>L${L}</small>${m&&m.gender?` <i class="tt-g ${m.gender}">${m.gender=="M"?"♂":"♀"}</i>`:""}</div>
+  <div class="tt-r">${sd87TypeTags(types)} ${tera}</div>
+  <p><span class="tt-k">HP</span> ${hp}${status?` <span class="tt-st" style="--sc:${(typeof SD81_STC!="undefined"&&SD81_STC[status])||"#888"}">${status.toUpperCase()}</span>`:""}</p>
+  <p><span class="tt-k">Ability</span> ${abil||"<span class='tt-dim'>—</span>"} · <span class="tt-k">Item</span> ${item}</p>
+  ${stats}${bl||vol.length?`<p class="tt-bl">${bl}${vol.map(x=>`<span class="tt-v">${esc(x)}</span>`).join("")}</p>`:""}
+  ${moves?`<ul class="tt-moves">${moves}</ul>`:mine?"":`<p class="tt-dim">No moves seen yet</p>`}${base}`}
+// tooltip for one of your moves, with an estimated damage range against the opposing Pokémon
+function sd87MoveTip(v,n){const P=PSIM;const a=v.req&&v.req.active&&v.req.active[0];if(!a)return "";const m=a.moves[n-1];if(!m)return "";const d=P.Dex.moves.get(m.id||m.move);if(!d.exists)return `<div class="tt-h"><b>${esc(m.move)}</b></div>`;
+ const gen=v.b.gen?(v.b.gen.num||9):9;const acc=d.accuracy===true?"can't miss":d.accuracy+"%";const flags=[d.flags&&d.flags.contact?"Makes contact":"",d.flags&&d.flags.sound?"Sound":"",d.flags&&d.flags.punch?"Punch":"",d.flags&&d.flags.bite?"Bite":"",d.flags&&d.flags.slicing?"Slicing":"",d.flags&&d.flags.bullet?"Ballistic":""].filter(Boolean);
+ let est="";try{if(d.category!="Status"){const me=v.side,foe=me=="p1"?"p2":"p1";const F=v.b[foe]&&v.b[foe].active&&v.b[foe].active[0];const R=v.req.side.pokemon.find(p=>p.active);if(F&&R&&!F.fainted){const C=P.Calc;const g=new P.Generations(P.Dex).get(gen);const M=v.b[me].active[0];
+   const A=new C.Pokemon(g,R.details.split(",")[0],{level:+((/, L(\d+)/.exec(R.details)||[0,100])[1]),item:R.item?P.Dex.items.get(R.item).name:undefined,ability:P.Dex.abilities.get(R.ability||R.baseAbility).name||undefined,boosts:M?M.boosts:{},status:M?M.status||"":"",teraType:(v.tera&&a.canTerastallize)||(M&&M.terastallized)||undefined,evs:{hp:84,atk:84,def:84,spa:84,spd:84,spe:84}});
+   const fs=P.Dex.species.get(F.speciesForme);const D=new C.Pokemon(g,F.speciesForme,{level:F.level,item:F.item?P.Dex.items.get(F.item).name:undefined,ability:(F.ability||F.baseAbility)?P.Dex.abilities.get(F.ability||F.baseAbility).name:(fs.exists?Object.values(fs.abilities)[0]:undefined),boosts:F.boosts||{},status:F.status||"",teraType:F.terastallized||undefined,evs:{hp:84,atk:84,def:84,spa:84,spd:84,spe:84}});
+   const wx={RainDance:"Rain",SunnyDay:"Sun",Sandstorm:"Sand",Snowscape:"Snow",Snow:"Snow",Hail:"Hail"}[v.b.field&&v.b.field.weather];const r=C.calculate(g,A,D,new C.Move(g,d.name),new C.Field({weather:wx||undefined}));const [lo,hi]=r.range();const mhp=D.maxHP();
+   const eff=P.Dex.getEffectiveness?0:0;let ko="";try{ko=r.kochance().text}catch(_){}
+   est=`<div class="tt-est"><span class="tt-k">Vs ${esc(F.name)}</span> <b>${(lo/mhp*100).toFixed(1)}–${(hi/mhp*100).toFixed(1)}%</b>${ko?` <span class="tt-dim">${esc(ko)}</span>`:""}<br><span class="tt-dim">Estimate: assumes random-battle EVs and the foe's most likely ability.</span></div>`}}}catch(e){}
+ let eff="";try{const me=v.side,foe=me=="p1"?"p2":"p1";const F=v.b[foe].active[0];if(F&&d.category!="Status"){const ft=sd87Types(F,P.Dex.species.get(F.speciesForme));if(!P.Dex.getImmunity(d.type,ft))eff="No effect";else{const e=P.Dex.getEffectiveness(d.type,ft);eff=e>=2?"4× super effective":e==1?"Super effective":e==-1?"Not very effective":e<=-2?"¼× effective":"Neutral"}}}catch(e){}
+ return `<div class="tt-h"><b>${esc(d.name)}</b></div><div class="tt-r">${sd87TypeTags([d.type])}<span class="tt-cat ${d.category.toLowerCase()}">${d.category}</span>${eff?`<span class="tt-eff">${eff}</span>`:""}</div>
+  <p><span class="tt-k">Power</span> ${d.basePower||"—"} · <span class="tt-k">Accuracy</span> ${acc} · <span class="tt-k">PP</span> ${m.pp!=null?m.pp+"/"+m.maxpp:Math.floor(d.pp*8/5)}${d.priority?` · <span class="tt-k">Priority</span> ${d.priority>0?"+":""}${d.priority}`:""}</p>
+  <p class="tt-desc">${esc(d.shortDesc||d.desc||"")}</p>${flags.length?`<p class="tt-dim">${flags.join(" · ")}</p>`:""}${est}`}
+// find what's under the pointer, even disabled buttons
+function sd87Target(el){if(!el||!el.closest)return null;const b=el.closest("[data-sdmv],[data-sdsw],[data-sdtp],[data-sdm],.sd-ti[data-tt],.sb[data-sb]");if(!b||!b.closest(".sdx"))return null;return b}
+function sd87Html(t){const v=sd87View();if(!v||!window.PSIM)return "";try{
+ if(t.dataset.sdmv)return sd87MoveTip(v,+t.dataset.sdmv);
+ if(t.dataset.sdsw||t.dataset.sdtp){const n=+(t.dataset.sdsw||t.dataset.sdtp);const req=v.req&&v.req.side&&v.req.side.pokemon[n-1];if(!req)return "";const m=v.b[v.side].team.find(x=>x.ident==req.ident||x.name==req.ident.split(": ")[1]);return sd87MonTip(v,m||null,req)}
+ const sid=t.dataset.sdm||(t.closest("[data-sdm]")&&t.closest("[data-sdm]").dataset.sdm);if(sid){const m=v.b[sid]&&v.b[sid].active&&v.b[sid].active[0];if(!m)return "";const req=sid==v.side?sd87ReqMon(v,m.ident||(v.side+": "+m.name)):null;return sd87MonTip(v,m,req)}
+ if(t.dataset.tt){const [s,i]=t.dataset.tt.split(":");const m=v.b[s]&&v.b[s].team[+i];if(!m)return "";const req=s==v.side?sd87ReqMon(v,m.ident||(s+": "+m.name)):null;return sd87MonTip(v,m,req)}}catch(e){return ""}return ""}
+let SD87_T=null,SD87_EL=null;
+function sd87Show(t,x,y){const h=sd87Html(t);let tip=$("sdTip");if(!h){if(tip)tip.hidden=true;return}if(!tip){document.body.insertAdjacentHTML("beforeend",`<div id="sdTip" class="sd-tip" role="tooltip" hidden></div>`);tip=$("sdTip")}
+ tip.innerHTML=h;tip.hidden=false;const r=t.getBoundingClientRect();const tw=tip.offsetWidth,th=tip.offsetHeight;let left=r.right+10,top=r.top;if(left+tw>innerWidth-8)left=Math.max(8,r.left-tw-10);if(left<8||(r.left-tw-10<8&&r.right+10+tw>innerWidth-8)){left=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8);top=r.top-th-10;if(top<8)top=r.bottom+10}if(top+th>innerHeight-8)top=Math.max(8,innerHeight-th-8);tip.style.left=left+"px";tip.style.top=top+"px"}
+function sd87Hide(){const tip=$("sdTip");if(tip)tip.hidden=true;SD87_EL=null}
+document.addEventListener("mousemove",e=>{if(VIEW!="showdown"||SDX.view!="battle"){if(SD87_EL)sd87Hide();return}const t=sd87Target(document.elementFromPoint(e.clientX,e.clientY));if(t===SD87_EL)return;SD87_EL=t;clearTimeout(SD87_T);if(!t){sd87Hide();return}SD87_T=setTimeout(()=>{if(SD87_EL===t)sd87Show(t)},120)},{passive:true});
+document.addEventListener("focusin",e=>{if(VIEW!="showdown")return;const t=sd87Target(e.target);if(t){SD87_EL=t;sd87Show(t)}});
+document.addEventListener("focusout",()=>{setTimeout(()=>{if(!sd87Target(document.activeElement))sd87Hide()},0)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")sd87Hide()});
+// touch: press and hold to see the tooltip (like Showdown on phones)
+let SD87_LP=null,SD87_LPT=null;
+document.addEventListener("touchstart",e=>{if(VIEW!="showdown")return;const t=sd87Target(e.target);if(!t)return;clearTimeout(SD87_LPT);SD87_LPT=setTimeout(()=>{SD87_LP=t;sd87Show(t)},380)},{passive:true});
+document.addEventListener("touchend",()=>{clearTimeout(SD87_LPT);if(SD87_LP){setTimeout(()=>{sd87Hide();SD87_LP=null},1600)}},{passive:true});
+document.addEventListener("touchmove",()=>clearTimeout(SD87_LPT),{passive:true});
+document.addEventListener("click",e=>{if(SD87_LP&&sd87Target(e.target)===SD87_LP){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener("contextmenu",e=>{if(VIEW=="showdown"&&sd87Target(e.target))e.preventDefault()});
+// mark team icons so they can show tooltips too, and drop the plain browser titles
+{const _b=sd81Balls;sd81Balls=function(v,sideId){let i=-1;return _b(v,sideId).replace(/<span class="sd-ti([^"]*)" title="[^"]*"/g,(m,c)=>{i++;return `<span class="sd-ti${c}" data-tt="${sideId}:${i}" tabindex="0"`})}}
+{const _c=sd81Controls;sd81Controls=function(v){return _c(v).replace(/(<button class="sd-mv"[^>]*?) title="[^"]*"/g,"$1")}}
+{const _d=sdDraw;sdDraw=function(){_d.apply(this,arguments);if(SD87_EL&&!SD87_EL.isConnected)sd87Hide()}}
+
 addEventListener("hashchange",route);
 route();
 (async()=>{try{SAMPLE=await (window.claude?.use?.("sample"))||false}catch(e){SAMPLE=false}})();
