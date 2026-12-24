@@ -7233,7 +7233,9 @@ function homeLive86(){const X=PXD();const pl=X.value-X.spent;const L=(GM.sdl&&GM
  return `<section class="home-live"><a class="hl-t px" href="#packs"><span class="hl-i">${ico("coupon",40)}</span><span><b>Pack Opening</b><small>${X.packs?`${X.packs.toLocaleString()} packs · ${Object.keys(X.own).length.toLocaleString()} different cards · <em class="${pl>=0?"up":"dn"}">${pl>=0?"+":""}${pxMoney(pl)}</em>`:"Open packs, fill your Pack Dex, track what you spend"}</small>${pxFreeReady()?`<i class="hl-tag">🎁 Free pack ready</i>`:""}</span></a>
  <a class="hl-t sd" href="#showdown"><span class="hl-i">${sprx(25,48)}</span><span><b>Pokémon Showdown</b><small>Ladder rating ${L.r} · ${L.w} W / ${L.l} L · battle the computer or a friend</small></span></a></section>`}
 {const _h=home;home=function(){const h=_h.apply(this,arguments);if(typeof h!="string"||h.includes("home-live"))return h;const i=h.indexOf('<section class="home-chp');return i>=0?h.slice(0,i)+homeLive86()+h.slice(i):h}}
-
+{const _b=bnavDraw;bnavDraw=function(cur){_b(cur);const m=document.querySelector("#bmore .bm-in");if(m&&!m.querySelector('[href="#packs"]'))m.insertAdjacentHTML("afterbegin",`<a href="#packs" class="bm-px">🎁 Packs${pxFreeReady()?" · free pack ready":""}</a><a href="#showdown">⚔ Showdown</a>`);if(m){m.querySelectorAll('a[href="#packs"]:not(.bm-px)').forEach(x=>x.remove());m.querySelectorAll('a[href="#living"]').forEach(x=>{x.href="#cheapest";x.textContent="💲 Cheapest card of every Pokémon"})}}}
+function bm86(){const m=document.querySelector("#bmore .bm-in");if(!m)return;m.querySelectorAll('a[href="#packs"]:not(.bm-px)').forEach(x=>x.remove());m.querySelectorAll('a[href="#living"]').forEach(x=>{x.href="#cheapest";x.textContent="💲 Cheapest card of every Pokémon"})}
+{const _r=render;render=function(){_r.apply(this,arguments);try{bm86()}catch(e){}}}
 addEventListener("hashchange",route);
 route();
 (async()=>{try{SAMPLE=await (window.claude?.use?.("sample"))||false}catch(e){SAMPLE=false}})();
