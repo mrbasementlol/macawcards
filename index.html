@@ -1923,9 +1923,9 @@ body[data-cur=pixel],body[data-cur=pixel] *{cursor:url("data:image/svg+xml,%3Csv
 body[data-cur=pixel] :is(a[href],button,[role=button],summary,label,select,.btn,[data-open]),body[data-cur=pixel] :is(a[href],button,[role=button],summary,label,select,.btn,[data-open]) *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23ffcb05%22%20opacity%3D%220%22/%3E%3Cpath%20d%3D%22M1%201h2v2h2v2h2v2h2v2h2v2h2v2h-5v2h1v2h1v2h-2v1h-2v-2h-1v-2h-1v-2h-2v2h-2z%22%20fill%3D%22%23ffcb05%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.2%22%20shape-rendering%3D%22crispEdges%22/%3E%3C/svg%3E") 1 1,pointer}
 body[data-cur] :is(input[type=text],input[type=search],input:not([type]),input[type=number],textarea,[contenteditable]){cursor:text}
 /* ---- GB font ---- */
-body[data-gbf=ui] :is(h2,h3,.btn,button,.tile h2,.home-h,.seg button,.set-g h2,summary,th,.ldx-g b,.gb,.chip,.pill,.pk-ct b,.tb h2,.set-row>span>b,.dlg h2,.dlg h3,.g-tile b,.ac-screen b,.ent-bar b):not(.lg *):not(.ac-marquee *):not(.vh)
+body[data-gbf=ui] :is(h2,h3,.btn,.seg button,[role=tab],.sd-tab,.tile h2,.home-h,.seg button,.set-g h2,summary,th,.ldx-g b,.gb,.chip,.pill,.pk-ct b,.tb h2,.set-row>span>b,.dlg h2,.dlg h3,.g-tile b,.ac-screen b,.ent-bar b):not(.lg *):not(.ac-marquee *):not(.vh)
  {font-family:"PKMN GB","Press Start 2P",monospace!important;font-weight:400!important;letter-spacing:0!important;-webkit-font-smoothing:none;font-synthesis:none}
-body[data-gbf=ui] :is(.btn,button):not(.lg *){font-size:11px!important;line-height:1.3}
+body[data-gbf=ui] :is(.btn,.seg button,[role=tab]):not(.lg *){font-size:11px!important;line-height:1.3}
 body[data-gbf=ui] :is(h2,.home-h,.set-g h2,.dlg h2){font-size:16px!important;line-height:1.5}
 body[data-gbf=ui] :is(h3,summary,.pk-ct b,.tb h2,.tile h2,.g-tile b,.ac-screen b){font-size:13px!important;line-height:1.45}
 body[data-gbf=ui] :is(th,.set-row>span>b,.ldx-g b,.chip,.pill,.ent-bar b){font-size:11px!important}
@@ -2287,9 +2287,87 @@ body.noanim .fx-orb,body.noanim .fx-burst,body.noanim .fx-ball{display:none}
 /* ===== tools82 ===== */
 .sd-mv{position:relative}.sd-k{position:absolute;right:6px;bottom:4px;font:10px Verdana,sans-serif;color:#333;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.25);border-radius:3px;padding:0 4px;opacity:.75}
 .sd81w .sd-mv em{margin-bottom:12px}
-@media(max-width:1180px) and (min-width:861px){nav.top :is(a,button):not(.brand){padding-left:.32rem!important;padding-right:.32rem!important}body[data-gbf=ui] nav.top :is(a,button):not(.brand),body[data-gbf=ui] nav.top :is(a,button):not(.brand) *{font-size:8px!important}nav.top .ico{display:none}}
+@media(max-width:1440px) and (min-width:861px){nav.top :is(a,button):not(.brand){padding-left:.32rem!important;padding-right:.32rem!important}body[data-gbf=ui] nav.top :is(a,button):not(.brand),body[data-gbf=ui] nav.top :is(a,button):not(.brand) *{font-size:8px!important}nav.top .ico{display:none}}
 @media(max-width:860px){body.sd-inbattle :is(#botbtn,#selbar,#notedock,#totop){display:none!important}}
-
+/* ===== tools83: buttons that stand out + text-fit fixes for the GB font ===== */
+:root{--bink:#1d2340;--bface:#ffffff;--bhov:#fff4c2;--bpri:#ffcb05;--bpri2:#ffd93d}
+[data-theme=dark]{--bface:#f4f6fb}
+/* every regular button: solid face, dark outline, pixel-style raised edge */
+body .btn{background:var(--bface);color:var(--bink);border:2px solid var(--bink);box-shadow:0 3px 0 var(--bink),0 5px 10px -6px rgba(0,0,0,.45);border-radius:10px;font-weight:700;padding:0 14px;min-height:40px;transition:transform .08s,box-shadow .08s,background .12s;position:relative;white-space:nowrap}
+body .btn.sm{min-height:32px;padding:0 10px;box-shadow:0 2px 0 var(--bink),0 4px 8px -6px rgba(0,0,0,.45)}
+body .btn:hover:not(:disabled){background:var(--bhov);transform:translateY(-1px);box-shadow:0 4px 0 var(--bink),0 8px 14px -8px rgba(0,0,0,.5)}
+body .btn.sm:hover:not(:disabled){box-shadow:0 3px 0 var(--bink),0 6px 12px -8px rgba(0,0,0,.5)}
+body .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--bink)}
+body .btn.on,body .btn.pri{background:var(--bpri)!important;color:var(--bink)!important;border-color:var(--bink)!important}
+body .btn.on:hover:not(:disabled){background:var(--bpri2)!important}
+body .btn:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
+body .btn:focus-visible,body .chip:focus-visible,body .seg button:focus-visible{outline:3px solid #2a75bb;outline-offset:3px}
+body .btn.hov{background:var(--bhov)}
+/* chips and pill filters: clear outline so they read as buttons */
+body .chip{border:2px solid color-mix(in srgb,var(--bink) 70%,transparent);background:var(--bface);color:var(--bink);box-shadow:0 2px 0 color-mix(in srgb,var(--bink) 70%,transparent);font-weight:600;transition:transform .08s,box-shadow .08s,background .12s}
+body .chip:hover{background:var(--bhov);transform:translateY(-1px)}
+body .chip.on,body .chip[aria-pressed=true],body .chip[aria-current]{background:var(--bpri);border-color:var(--bink)}
+body .chip small{opacity:.75;margin-left:3px}
+/* segmented tabs */
+body .seg{gap:3px;padding:3px}body .seg button{border-radius:999px;transition:background .12s}
+body .seg button:hover:not(.on):not([aria-selected=true]){background:rgba(255,255,255,.18)}
+/* Showdown option cards and arcade-style pickers keep their looks but get a visible edge */
+body .sd-ob{border:2px solid rgba(255,255,255,.35);box-shadow:0 3px 0 rgba(0,0,0,.35)}body .sd-ob:hover{border-color:#ffcb05}
+body .sd-ob[aria-checked=true]{border-color:#ffcb05;background:rgba(255,203,5,.18)}
+body .sd-ob b{font-family:"PKMN GB",monospace;font-weight:400;font-size:11px;line-height:1.4}
+/* GB font fit: let long labels wrap instead of colliding, and keep small data text in the normal font */
+body[data-gbf=ui] .btn{white-space:normal;text-align:center;line-height:1.25!important;padding-top:4px;padding-bottom:4px}
+body[data-gbf=ui] .btn.sm{font-size:10px!important}
+body[data-gbf=ui] :is(.chip,.pill){line-height:1.4!important}
+body[data-gbf=ui] :is(h2,h3,.home-h){overflow-wrap:anywhere;word-break:normal}
+body[data-gbf=ui] .dd-v{font-size:10px!important}
+.botbtn{white-space:nowrap}
+body .gm.g7 .btn{border:2px solid #1d2340;box-shadow:0 3px 0 #1d2340;min-height:40px;font-size:12px}
+body .gm.g7 .btn:hover:not(:disabled){background:#fff4c2;transform:translateY(-1px)}
+/* ===== tools84: Pack Opening section ===== */
+.px-wrap{padding-top:1rem}
+.px-hero{background:linear-gradient(135deg,#1d2340,#3b2a6b 55%,#7a2a55);color:#fff;border-radius:18px;padding:1rem 1.2rem .3rem;margin:0 0 1rem;box-shadow:0 10px 30px -14px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.px-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% -20%,rgba(255,203,5,.35),transparent 50%);pointer-events:none}
+.px-ttl{display:flex;gap:.8rem;align-items:center}.px-ttl h1{margin:0;font-size:clamp(22px,3.4vw,34px);color:#ffcb05}.px-ttl p{margin:.2rem 0 0;opacity:.85;font-size:.9rem}
+.px-ic{width:64px;height:64px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:14px}.px-ic{overflow:hidden;flex:none}
+.px-sum{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:.9rem 0 .6rem}.px-sum.sm{grid-template-columns:repeat(5,1fr)}
+.px-sum>div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.45rem .6rem}.px-panel .px-sum>div{background:var(--paper,#fff);border-color:var(--line,#ddd)}
+.px-sum small{display:block;font-size:11px;opacity:.8}.px-sum b{font-size:1.25rem}.px-sum .up b,.up{color:#22a35a}.px-sum .dn b,.dn{color:#e0473a}.px-hero .px-sum .up b{color:#7dffa6}.px-hero .px-sum .dn b{color:#ff8a80}
+.px-tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.4rem}
+.px-tab{border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:12px 12px 0 0;padding:.55rem .9rem;font-weight:700;cursor:pointer;border-bottom-width:4px}
+.px-tab:hover{background:rgba(255,255,255,.18)}.px-tab.on{background:#ffcb05;color:#1d2340;border-color:#1d2340}
+.px-panel{background:var(--paper,#fff);color:var(--ink,#1d2340);border:1px solid var(--line,#ddd);border-radius:16px;padding:1rem 1.1rem;margin-bottom:1rem}
+.px-sh{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.px-sh h2{margin:.1rem 0}
+.px-pct{font-size:.95rem}.px-pct b{font-size:1.3rem}
+.px-bar{display:block;height:12px;border-radius:6px;background:rgba(0,0,0,.1);overflow:hidden;margin:.4rem 0}.px-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffcb05,#ff8a3d);border-radius:6px}.px-bar.sm{height:7px;margin:.25rem 0}
+.px-q{min-width:220px;padding:.45rem .7rem;border-radius:10px;border:2px solid var(--line,#ccc)}
+.px-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.6rem;margin-top:.7rem}
+.px-set{display:grid;grid-template-columns:54px 1fr auto;gap:.6rem;align-items:center;text-align:left;padding:.5rem .6rem;border-radius:12px;border:2px solid var(--line,#ccc);background:var(--bg,#f6f7fb);color:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(29,35,64,.25);transition:transform .08s}
+.px-set:hover{transform:translateY(-2px);border-color:#ffcb05}.px-set.none{opacity:.7}.px-set em{font-style:normal;font-weight:800}
+.px-sa{width:54px;aspect-ratio:63/88;overflow:hidden;border-radius:4px;display:block}.px-sa>*{width:100%!important;height:100%!important}
+.px-si b{display:block;font-size:.92rem}.px-si small{opacity:.75;font-size:.78rem}
+.px-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.55rem;margin-top:.6rem}.px-grid.sm{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.px-card{position:relative;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:63/88;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .1s}
+.px-card>*:not(.px-n){width:100%!important;height:100%!important}.px-card:hover{transform:translateY(-3px) scale(1.03)}
+.px-card.miss{filter:grayscale(1) brightness(1.1);opacity:.35}.px-card.hit{box-shadow:0 0 0 3px #ffcb05,0 0 14px rgba(255,203,5,.7)}
+.px-n{position:absolute;right:4px;top:4px;background:#1d2340;color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:1px 6px;z-index:2}
+.px-f{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.px-mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.4rem;padding:.5rem 0}
+.px-mon{position:relative;display:grid;justify-items:center;padding:.35rem .2rem;border-radius:10px;border:1px solid var(--line,#ddd);background:var(--bg,#f6f7fb);text-decoration:none;color:inherit}
+.px-mon small{font-size:10px;text-align:center;line-height:1.2}.px-mon.miss>:first-child{filter:brightness(0) opacity(.22)}.px-mon.miss small{opacity:.45}
+.px-mon .px-c{position:absolute;top:3px;right:5px;font-style:normal;font-size:10px;font-weight:800;background:#ffcb05;color:#1d2340;border-radius:6px;padding:0 4px}
+.px-mon:hover{border-color:#ffcb05;transform:translateY(-2px)}
+.px-gen summary small{opacity:.7;margin-left:.4rem}
+.px-pack{border:1px solid var(--line,#ddd);border-radius:12px;margin:.45rem 0;background:var(--bg,#f6f7fb)}.px-pack summary{display:grid;grid-template-columns:44px 1fr auto;gap:.6rem;align-items:center;padding:.45rem .6rem;cursor:pointer;list-style:none}
+.px-pack summary::-webkit-details-marker{display:none}.px-pack[open]{box-shadow:0 0 0 2px #ffcb05}.px-pack .px-grid{padding:0 .6rem .6rem}
+.px-pa{width:44px;aspect-ratio:63/88;overflow:hidden;border-radius:4px;display:block}.px-pa>*{width:100%!important;height:100%!important}
+.px-pi b{display:block}.px-pi small{opacity:.75}.px-pv{text-align:right}.px-pv small{display:block;opacity:.7;font-size:.75rem}
+.px-pg{display:flex;gap:.6rem;align-items:center;justify-content:center}
+.px-best{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}.px-best>div{display:grid;gap:2px;text-align:center}.px-best small{font-size:.75rem}
+.px-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.px-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:.5rem;align-items:center;font-size:.88rem;padding:.15rem 0}
+.px-reset{margin-top:1rem;text-align:right}
+nav.top .nv-px img,nav.top .nv-px .ico{margin-right:4px}
+@media(max-width:800px){.px-sum{grid-template-columns:repeat(3,1fr)}.px-sum.sm{grid-template-columns:repeat(2,1fr)}.px-2{grid-template-columns:1fr}.px-ic{width:46px;height:46px}.px-tab{padding:.45rem .6rem;font-size:12px}}
 </style>
 </head>
 <body data-col="home">
@@ -5248,7 +5326,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ss]");if(b
  slideOpen(ids,t)});
 document.addEventListener("keydown",e=>{if(!SS)return;if(e.key=="Escape"){e.preventDefault();e.stopPropagation();slideClose()}else if(e.key=="ArrowRight"){e.preventDefault();e.stopPropagation();slideGo(1);slideTimer()}else if(e.key=="ArrowLeft"){e.preventDefault();e.stopPropagation();slideGo(-1);slideTimer()}else if(e.key==" "){e.preventDefault();e.stopPropagation();SS.play=!SS.play;slideTimer();slideShow()}},true);
 addEventListener("hashchange",slideClose);
-const _fillMine38=fillMine;fillMine=function(){_fillMine38();const q=document.querySelector('[data-quickadd]');if(q&&!document.querySelector('[data-slides="mine"]'))q.insertAdjacentHTML("beforebegin",`<button class="btn" data-slides="mine">▶ Slideshow</button>`)};
+const _fillMine38=fillMine;fillMine=function(){_fillMine38();const q=document.querySelector('#app [data-quickadd]');if(q&&!document.querySelector('[data-slides="mine"]'))q.insertAdjacentHTML("beforebegin",`<button class="btn" data-slides="mine">▶ Slideshow</button>`)};
 const _favsView38=favsView;favsView=function(){return _favsView38().replace('<h2>★ Favourite cards</h2>',`<h2>★ Favourite cards</h2>${(XD11.fav||[]).length?`<button class="btn sm" data-slides="favs">▶ Slideshow</button>`:""}`)};if(typeof XV11!="undefined")XV11.favs=favsView;
 
 // ===== tools39.js: import a CSV / text file into the paste-a-list box =====
@@ -7038,6 +7116,64 @@ document.addEventListener("keydown",e=>{if(VIEW!="showdown"||SDX.view!="battle"|
 {const _home=sdHomeHTML;sdHomeHTML=function(){return _home().replace(`<label class="sd-chk"><input type="checkbox" id="sdFx"`,`<label class="sd-chk"><input type="checkbox" id="sdSfx"${SDX81.sfx?" checked":""}> Battle sounds</label><p class="st">Keys in battle: 1–4 use a move, Shift+1–6 switch, T toggles Terastallize.</p><label class="sd-chk"><input type="checkbox" id="sdFx"`)}}
 document.addEventListener("change",e=>{if(e.target.id=="sdSfx"){SDX81.sfx=e.target.checked;sd81Save();if(SDX81.sfx)SD82_SND.in()}});
 {const _r=render;render=function(){_r.apply(this,arguments);try{document.body.dataset.view=VIEW;document.body.classList.toggle("sd-inbattle",VIEW=="showdown"&&SDX.view=="battle")}catch(e){}}}
+
+
+// ===== tools84.js: Pack Opening as its own section — Pack Dex per set, Pokédex of pulls, every pack's history, money spent vs value pulled, stats =====
+const PXD=()=>{const X=XD11.px||(XD11.px={packs:0,cards:0,spent:0,value:0,hits:0,own:{},hist:[],sets:{},t0:Date.now()});X.own=X.own||{};X.hist=X.hist||[];X.sets=X.sets||{};return X};
+let PXT="shop",PXS=null,PXP=0,PXQ="",PXF="all";
+const pxCost=si=>{try{const m=packMkt(PSETS()[si]);return m&&typeof m[0]=="number"?m[0]:4.49}catch(e){return 4.49}};
+// record every opened pack (single and box)
+{const _c=pk2Count;pk2Count=function(p){_c(p);try{const X=PXD();const ids=p.cards.map(x=>x.id).filter(Boolean);const cost=pxCost(p.si);let v=0,hits=0;ids.forEach(id=>{X.own[id]=(X.own[id]||0)+1;v+=cval(PKBY[id])||0});p.cards.forEach(x=>{if(x.hit)hits++});
+  X.packs++;X.cards+=ids.length;X.spent=Math.round((X.spent+cost)*100)/100;X.value=Math.round((X.value+v)*100)/100;X.hits+=hits;const S=X.sets[p.si]||(X.sets[p.si]={n:0,spent:0,value:0});S.n++;S.spent=Math.round((S.spent+cost)*100)/100;S.value=Math.round((S.value+v)*100)/100;
+  X.hist.unshift({t:Date.now(),si:p.si,c:cost,v:Math.round(v*100)/100,ids:ids.join(","),h:p.cards.filter(x=>x.hit).map(x=>x.id).join(",")});if(X.hist.length>500)X.hist.length=500;xSave()}catch(e){}}}
+const pxMoney=n=>(n<0?"−":"")+"$"+Math.abs(n||0).toFixed(2);
+function pxThumb(id,n,cls){const c=PKBY[id];if(!c)return "";const f=faceArt(c);return `<button class="px-card${cls?" "+cls:""}${n?"":" miss"}" data-open="${esc(id)}" title="${esc(c.player)} · ${esc(c.prarity||"")}${n?` · pulled ${n}×`:" · not pulled yet"}">${f.html}${n>1?`<span class="px-n">×${n}</span>`:""}</button>`}
+function pxSummary(){const X=PXD();const pl=X.value-X.spent;const uniq=Object.keys(X.own).length;
+ return `<div class="px-sum"><div><small>Packs opened</small><b>${X.packs.toLocaleString()}</b></div><div><small>Cards pulled</small><b>${X.cards.toLocaleString()}</b></div><div><small>Different cards</small><b>${uniq.toLocaleString()}</b></div><div><small>Money spent</small><b>${pxMoney(X.spent)}</b></div><div><small>Value pulled</small><b>${pxMoney(X.value)}</b></div><div class="${pl>=0?"up":"dn"}"><small>${pl>=0?"Profit":"Loss"}</small><b>${pl>=0?"+":""}${pxMoney(pl)}</b></div></div>`}
+function pxTabs(){return `<nav class="px-tabs" role="tablist">${[["shop","🛒 Open packs"],["dex","📘 Pack Dex"],["mons","🔴 Pokédex"],["hist","🧾 History"],["stats","📊 Stats"]].map(([k,t])=>`<button role="tab" class="px-tab${PXT==k?" on":""}" aria-selected="${PXT==k}" data-pxt="${k}">${t}</button>`).join("")}</nav>`}
+function pxHead(){return `<header class="px-hero"><div class="px-ttl"><span class="px-ic">${sprx(25,56)}</span><div><h1>Pack Opening</h1><p>Your own pack collection: every card you pull is kept here, apart from your real collection.</p></div></div>${pxSummary()}${pxTabs()}</header>`}
+// Pack Dex: completion for every set you can open
+function pxDexHTML(){const X=PXD();const S=packSets2();const sc=setCards();
+ if(PXS!=null){const si=PXS;const st=PSETS()[si]||[];const ids=(sc[si]||[]).filter(id=>PKBY[id]&&PKBY[id].l=="en");const got=ids.filter(id=>X.own[id]);const show=ids.filter(id=>PXF=="all"||(PXF=="have"?X.own[id]:!X.own[id]));const ss=X.sets[si]||{n:0,spent:0,value:0};
+  return `<div class="px-panel"><p><button class="btn sm" data-pxset="">← All sets</button></p><div class="px-sh"><h2>${esc(st[0]||"Set")}</h2><span class="px-pct"><b>${got.length}</b> / ${ids.length} · ${ids.length?Math.round(got.length/ids.length*100):0}%</span></div><div class="px-bar"><i style="width:${ids.length?got.length/ids.length*100:0}%"></i></div>
+  <p class="st">${ss.n} packs opened · spent ${pxMoney(ss.spent)} · pulled ${pxMoney(ss.value)}</p><p class="px-f">${[["all","All"],["have","Pulled"],["need","Still need"]].map(([k,t])=>`<button class="chip${PXF==k?" on":""}" data-pxf="${k}">${t}</button>`).join("")} <button class="btn sm on" data-pxopen="${si}">Open this set's packs</button></p>
+  <div class="px-grid">${show.map(id=>pxThumb(id,X.own[id]||0)).join("")||`<p class="st">Nothing here.</p>`}</div></div>`}
+ const rows=S.map(([st0,si])=>{const lab=st0[0];const ids=(sc[si]||[]).filter(id=>PKBY[id]&&PKBY[id].l=="en");const got=ids.filter(id=>X.own[id]).length;return {lab,si,ids:ids.length,got,n:(X.sets[si]||{}).n||0}});
+ const q=PXQ.toLowerCase();const L=rows.filter(r=>!q||r.lab.toLowerCase().includes(q)).sort((a,b)=>(b.n>0)-(a.n>0)||b.got/(b.ids||1)-a.got/(a.ids||1));
+ return `<div class="px-panel"><div class="px-sh"><h2>Pack Dex</h2><input class="px-q" type="search" placeholder="Find a set…" value="${esc(PXQ)}" data-pxq></div><p class="st">Every card you pull from a set ticks it off here. Open a set to see what you still need.</p>
+ <div class="px-sets">${L.map(r=>{const p=r.ids?r.got/r.ids:0;const art=packArtId(r.si);return `<button class="px-set${r.n?"":" none"}" data-pxset="${r.si}"><span class="px-sa">${art&&PKBY[art]?faceArt(PKBY[art]).html:""}</span><span class="px-si"><b>${esc(r.lab)}</b><small>${r.got} / ${r.ids} pulled · ${r.n} packs</small><span class="px-bar sm"><i style="width:${p*100}%"></i></span></span><em>${Math.round(p*100)}%</em></button>`}).join("")}</div></div>`}
+// Pokédex of species pulled
+function pxMonsHTML(){const X=PXD();const by={};Object.keys(X.own).forEach(id=>{const c=PKBY[id];if(c&&c.dx)(by[c.dx]=by[c.dx]||[]).push(id)});const all=(PKENT&&PKENT.pk)||[];const got=all.filter(e=>by[e.dex]).length;
+ const gens=[[1,151,"Kanto"],[152,251,"Johto"],[252,386,"Hoenn"],[387,493,"Sinnoh"],[494,649,"Unova"],[650,721,"Kalos"],[722,809,"Alola"],[810,905,"Galar"],[906,1025,"Paldea"]];
+ return `<div class="px-panel"><div class="px-sh"><h2>Pokédex of pulls</h2><span class="px-pct"><b>${got}</b> / ${all.length} Pokémon pulled</span></div><div class="px-bar"><i style="width:${all.length?got/all.length*100:0}%"></i></div><p class="st">A Pokémon counts once you pull any card named after it. Tap one to see its page.</p>
+ ${gens.map(([a,b,n])=>{const L=all.filter(e=>e.dex>=a&&e.dex<=b);const g=L.filter(e=>by[e.dex]).length;return `<details class="clp px-gen"${g?" open":""}><summary>${n} <small>${g} / ${L.length}</small></summary><div class="px-mons">${L.map(e=>`<a class="px-mon${by[e.dex]?"":" miss"}" href="#${e.slug}" title="#${String(e.dex).padStart(4,"0")} ${esc(e.name)}${by[e.dex]?` · ${by[e.dex].length} different cards pulled`:""}">${sprx(e.dex,56)}<small>${esc(e.name)}</small>${by[e.dex]?`<em class="px-c">${by[e.dex].reduce((s,id)=>s+X.own[id],0)}</em>`:""}</a>`).join("")}</div></details>`}).join("")}</div>`}
+// history: every pack
+function pxHistHTML(){const X=PXD();const H=X.hist;const per=25;const pages=Math.max(1,Math.ceil(H.length/per));PXP=Math.min(PXP,pages-1);const L=H.slice(PXP*per,PXP*per+per);
+ return `<div class="px-panel"><div class="px-sh"><h2>Every pack</h2><span class="st">${H.length} saved${X.packs>H.length?` (your last 500 of ${X.packs})`:""}</span></div>
+ ${L.length?L.map((h,i)=>{const st=PSETS()[h.si]||[];const ids=h.ids?h.ids.split(","):[];const hits=new Set(h.h?h.h.split(","):[]);const best=ids.slice().sort((a,b)=>(cval(PKBY[b])||0)-(cval(PKBY[a])||0))[0];const pl=h.v-h.c;
+  return `<details class="px-pack"><summary><span class="px-pa">${best&&PKBY[best]?faceArt(PKBY[best]).html:""}</span><span class="px-pi"><b>${esc(st[0]||"Pack")}</b><small>${new Date(h.t).toLocaleString()} · ${ids.length} cards${hits.size?` · ${hits.size} hit${hits.size>1?"s":""}`:""}</small></span><span class="px-pv"><small>cost ${pxMoney(h.c)}</small><b class="${pl>=0?"up":"dn"}">${pxMoney(h.v)}</b></span></summary><div class="px-grid sm">${ids.map(id=>pxThumb(id,1,hits.has(id)?"hit":"")).join("")}</div></details>`}).join(""):`<p class="st">No packs yet. Open one from the shop.</p>`}
+ ${pages>1?`<p class="px-pg"><button class="btn sm" data-pxpg="${PXP-1}"${PXP?"":" disabled"}>← Newer</button> <span>Page ${PXP+1} of ${pages}</span> <button class="btn sm" data-pxpg="${PXP+1}"${PXP<pages-1?"":" disabled"}>Older →</button></p>`:""}</div>`}
+// stats
+function pxStatsHTML(){const X=PXD();const ids=Object.keys(X.own);const dup=ids.reduce((s,id)=>s+Math.max(0,X.own[id]-1),0);const rar={};ids.forEach(id=>{const r=(PKBY[id]&&PKBY[id].prarity)||"Other";rar[r]=(rar[r]||0)+X.own[id]});
+ const best=ids.filter(id=>PKBY[id]).sort((a,b)=>(cval(PKBY[b])||0)-(cval(PKBY[a])||0)).slice(0,12);const top=Object.entries(X.sets).sort((a,b)=>b[1].n-a[1].n).slice(0,8);const rl=Object.entries(rar).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rl.map(x=>x[1]));
+ const avg=X.packs?X.value/X.packs:0,avgc=X.packs?X.spent/X.packs:0;
+ return `<div class="px-panel"><h2>Stats</h2><div class="px-sum sm"><div><small>Hits per pack</small><b>${X.packs?(X.hits/X.packs).toFixed(2):"0"}</b></div><div><small>Average pack value</small><b>${pxMoney(avg)}</b></div><div><small>Average pack cost</small><b>${pxMoney(avgc)}</b></div><div><small>Duplicates</small><b>${dup.toLocaleString()}</b></div><div><small>Since</small><b>${new Date(X.t0||Date.now()).toLocaleDateString()}</b></div></div>
+ <h3>Best pulls</h3>${best.length?`<div class="px-best">${best.map(id=>`<div>${pxThumb(id,X.own[id])}<small>${esc(PKBY[id].player)}</small><b>${pxMoney(cval(PKBY[id])||0)}</b></div>`).join("")}</div>`:`<p class="st">Open some packs first.</p>`}
+ <div class="px-2"><div><h3>By rarity</h3>${rl.map(([r,n])=>`<div class="px-row"><span>${esc(r)}</span><span class="px-bar sm"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join("")||`<p class="st">—</p>`}</div>
+ <div><h3>Most opened sets</h3>${top.map(([si,s])=>`<div class="px-row"><span>${esc((PSETS()[si]||[])[0]||"Set")}</span><small>${s.n} packs</small><b class="${s.value>=s.spent?"up":"dn"}">${s.value>=s.spent?"+":""}${pxMoney(s.value-s.spent)}</b></div>`).join("")||`<p class="st">—</p>`}</div></div>
+ <p class="px-reset"><button class="btn sm" data-pxreset>Reset my pack collection</button></p></div>`}
+// the section page
+{const _pv=XV11.packs;XV11.packs=function(){if(!PKD)return _pv();const head=pxHead();if(PXT=="shop"){const h=_pv();const hd=`<div class="wrap px-wrap">${head}</div>`;return /<main[^>]*>/.test(h)?h.replace(/(<main[^>]*>)/,"$1"+hd):hd+h}
+ const body=PXT=="dex"?pxDexHTML():PXT=="mons"?pxMonsHTML():PXT=="hist"?pxHistHTML():pxStatsHTML();return `<main class="band px-page"><div class="wrap px-wrap">${head}${body}</div></main>`}}
+ARCV.delete("packs");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pxt],[data-pxset],[data-pxf],[data-pxpg],[data-pxopen],[data-pxreset]");if(!t)return;
+ if(t.dataset.pxt){PXT=t.dataset.pxt;PXS=null;route();scrollTo(0,0);return}if(t.dataset.pxset!=null){PXS=t.dataset.pxset===""?null:+t.dataset.pxset;PXF="all";route();scrollTo(0,0);return}if(t.dataset.pxf){PXF=t.dataset.pxf;route();return}
+ if(t.dataset.pxpg!=null){PXP=Math.max(0,+t.dataset.pxpg);route();return}if(t.dataset.pxopen!=null){PK2.si=+t.dataset.pxopen;PK2.stage="idle";PXT="shop";route();scrollTo(0,0);return}
+ if(t.dataset.pxreset!=null){if(confirm("Reset your pack collection? This clears your Pack Dex, history and money totals. Your real collection isn't touched.")){XD11.px=null;PXD();xSave();route()}}});
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.pxq!=null){PXQ=e.target.value;clearTimeout(PXQ.t);const pos=e.target.selectionStart;setTimeout(()=>{route();const q=document.querySelector("[data-pxq]");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}},250)}});
+// its own top-menu link (the Arcade still has its cabinet)
+{const _nv=nav;nav=function(cur){_nv(cur);const n=$("nav");if(!n)return;let a=n.querySelector(".nv-px");if(!a){const g=n.querySelector(".nv-games");a=document.createElement("a");a.href="#packs";a.className="nv-px";a.innerHTML=ico("coupon",20)+"Packs";g?g.before(a):n.appendChild(a)}if(VIEW=="packs"||cur=="packs"){n.querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page")}else a.removeAttribute("aria-current")}}
+PAGES11.push(["#packs","Pack Opening: Pack Dex, history and money spent","🎁"]);
 
 addEventListener("hashchange",route);
 route();
