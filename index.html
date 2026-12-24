@@ -1929,8 +1929,8 @@ body[data-gbf=ui] :is(.btn,button):not(.lg *){font-size:11px!important;line-heig
 body[data-gbf=ui] :is(h2,.home-h,.set-g h2,.dlg h2){font-size:16px!important;line-height:1.5}
 body[data-gbf=ui] :is(h3,summary,.pk-ct b,.tb h2,.tile h2,.g-tile b,.ac-screen b){font-size:13px!important;line-height:1.45}
 body[data-gbf=ui] :is(th,.set-row>span>b,.ldx-g b,.chip,.pill,.ent-bar b){font-size:11px!important}
-body[data-gbf=ui] nav.top :is(a,button):not(.brand),body[data-gbf=ui] nav.top :is(a,button):not(.brand) *{font-family:"PKMN GB",monospace!important;font-size:8px!important;line-height:1.2!important;font-weight:400!important;-webkit-font-smoothing:none;letter-spacing:0!important}
-body[data-gbf=ui] nav.top .brand{font-family:"PKMN GB",monospace!important;font-size:8px!important;font-weight:400!important;-webkit-font-smoothing:none;line-height:1.3}
+body[data-gbf=ui] nav.top :is(a,button):not(.brand),body[data-gbf=ui] nav.top :is(a,button):not(.brand) *{font-family:"PKMN GB",monospace!important;font-size:10px!important;line-height:1.2!important;font-weight:400!important;-webkit-font-smoothing:none;letter-spacing:0!important}
+body[data-gbf=ui] nav.top .brand{font-family:"PKMN GB",monospace!important;font-size:10px!important;font-weight:400!important;-webkit-font-smoothing:none;line-height:1.3}
 body[data-gbf=ui]:not([data-sport=pokemon]) .hero h1:not(.vh){font-family:"PKMN GB",monospace;font-weight:400;font-size:clamp(22px,4vw,40px);line-height:1.35;letter-spacing:0}
 body[data-gbf=all],body[data-gbf=all] *:not(.lg *):not(.ac-marquee *){font-family:"PKMN GB","Press Start 2P",monospace!important;font-weight:400!important;letter-spacing:0!important;-webkit-font-smoothing:none}
 body[data-gbf=all]{font-size:12px}body[data-gbf=all] :is(h1){font-size:28px!important}body[data-gbf=all] :is(h2){font-size:16px!important}body[data-gbf=all] .btn{font-size:10px!important}
@@ -1951,8 +1951,8 @@ body:not(.nohfx):not(.noanim) :is(.tile,.g-tile,.ac-cab,.pk-card,.pk-name,.home-
 body:not(.nohfx):not(.noanim) :is(.tile,.g-tile,.pk-card,.pk-name,a.game,button.game):is(:hover,.hov,:focus-within){transform:translateY(-4px);box-shadow:0 18px 34px -16px rgba(20,25,45,.55);filter:saturate(1.08)}
 body:not(.nohfx):not(.noanim) .ac-cab:is(:hover,.hov){transform:translateY(-6px) rotate(-.6deg);filter:brightness(1.08)}
 body:not(.nohfx):not(.noanim) :is(.mchip,.evo-m,.ldx-g):is(:hover,.hov){transform:translateY(-3px) scale(1.03)}
-body:not(.nohfx) a.nmlink,body:not(.nohfx) .pdb a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s;text-decoration:none}
-body:not(.nohfx) a.nmlink:hover,body:not(.nohfx) .pdb a:hover{background-size:100% 2px}
+body:not(.nohfx) a.nmlink,body:not(.nohfx) .pdb a:not([class]){background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s;text-decoration:none}
+body:not(.nohfx) a.nmlink:hover,body:not(.nohfx) .pdb a:not([class]):hover{background-size:100% 2px}
 a.nmlink{color:var(--acc,#2a75bb);font-weight:700}
 body.kbnav :focus-visible{outline:3px solid #ffcb05!important;outline-offset:3px;box-shadow:0 0 0 7px rgba(42,117,187,.35)!important;border-radius:10px}
 @keyframes uiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -2143,6 +2143,7 @@ body.pknopr .pk2-pr{display:none}
 .pk2-mi .pk2-nm{font-size:.68rem}.pk2-mi .pk2-tag{font-size:.6rem}.pk2-mi em{display:none}
 @media(max-width:860px){.pk2-stage.rv{grid-template-columns:1fr}.pk2-stage.rv .pk2-left{display:none}.pk2-side{align-items:center;text-align:center}}
 
+.g7-top li.st{display:block!important;grid-column:1/-1;text-align:center;padding:.6rem}
 </style>
 </head>
 <body data-col="home">
@@ -6403,7 +6404,8 @@ let SDL=null;function sdLoad(){if(window.PSIM)return Promise.resolve(window.PSIM
 let SDAI=null;const SDUC={};function sdU(p){const m=/pk\/sd\/(spr|bg)\/(.+)\.png$/.exec(p);if(!m)return p;if(SDUC[p])return SDUC[p];const A=window.SDAT,e=A&&A[m[1]][1][m[2]],im=e&&SDAI&&SDAI[m[1]][e[0]];if(!e||!im||!im.complete||!im.naturalWidth)return p;try{const c=document.createElement("canvas");c.width=e[3];c.height=e[4];c.getContext("2d").drawImage(im,e[1],e[2],e[3],e[4],0,0,e[3],e[4]);return SDUC[p]=c.toDataURL()}catch(_){return p}}
 const sdId=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function sdSpr(species,back){const P=window.PSIM;let id=sdId(species),base=id;if(P){const sp=P.Dex.species.get(species);if(sp&&sp.exists){id=sp.spriteid;base=P.Dex.species.get(sp.baseSpecies).spriteid}}return {src:sdU(`pk/sd/spr/${id}${back?"-b":""}.png`),raw:`pk/sd/spr/${id}${back?"-b":""}.png`,alt:[`pk/sd/spr/${base}${back?"-b":""}.png`,`pk/sd/spr/${id}.png`,`pk/sd/spr/${base}.png`].map(sdU)}}
-function sdImg(species,back,cls){const s=sdSpr(species,back);return `<img class="${cls||""}" src="${s.src}" data-sdp="${s.raw}" data-alt="${s.alt.join("|")}" alt="${esc(species)}" draggable="false" onerror="sdImgErr(this)">`}
+function sdImg(species,back,cls){const s=sdSpr(species,back);return `<img class="${cls||""}" src="${s.src}" data-sdp="${s.raw}" data-alt="${s.alt.join("|")}" alt="${esc(species)}" draggable="false" onload="sdFit(this)" onerror="sdImgErr(this)">`}
+window.sdFit=function(im){const f=im.closest(".sd-mon");if(!f||!im.naturalWidth)return;const me=f.classList.contains("me");const k=me?2.3:1.75,cap=me?"34vw":"26vw";im.style.width=`min(${Math.round(im.naturalWidth*k)}px,${cap})`};
 window.sdImgErr=function(im){const a=(im.dataset.alt||"").split("|").filter(Boolean);if(!a.length){im.onerror=null;im.style.visibility="hidden";return}const n=a.shift();im.dataset.alt=a.join("|");if(/-b\.png$/.test(im.getAttribute("src"))&&!/-b\.png$/.test(n))im.classList.add("flipx");im.src=n};
 const sdHTML=s=>esc(s).replace(/\|\|([^|]*)\|\|([^|]*)\|\|/g,"$2").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/__(.+?)__/g,"<i>$1</i>").replace(/\n/g,"<br>");
 const TYC={Normal:"#a8a878",Fire:"#f08030",Water:"#6890f0",Electric:"#f8d030",Grass:"#78c850",Ice:"#98d8d8",Fighting:"#c03028",Poison:"#a040a0",Ground:"#e0c068",Flying:"#a890f0",Psychic:"#f85888",Bug:"#a8b820",Rock:"#b8a038",Ghost:"#705898",Dragon:"#7038f8",Dark:"#705848",Steel:"#b8b8d0",Fairy:"#ee99ac",Stellar:"#40b5a5","???":"#68a090"};
@@ -6586,6 +6588,10 @@ function pk2Dots(){const L=PK2.pack?PK2.pack.cards:[];return L.map((x,i)=>`<i cl
 setInterval(()=>{if(VIEW!="packs"||PK2.stage!="reveal"||SET.packAuto=="off"||$("dlg").open)return;const now=Date.now();const gap=(+SET.packAuto||2)*1000;if(!pk2Next.t||now-pk2Next.t>=gap){pk2Next.t=now;if(pk2Next.armed)pk2Next();pk2Next.armed=true}},250);
 addEventListener("hashchange",()=>{pk2Next.armed=false;document.body.classList.add("pgin");clearTimeout(window.__pgin);window.__pgin=setTimeout(()=>document.body.classList.remove("pgin"),500)});
 {const _r=render;render=function(){_r.apply(this,arguments);if(VIEW=="packs"&&PK2.stage=="reveal"&&PK2.pack){document.querySelectorAll(".pk2-tray .pk2-mini").forEach((el,i)=>{const c=PK2.pack.cards[i];if(!c||el.querySelector(".pk2-mi"))return;if(c.hit)el.classList.add("hit");el.insertAdjacentHTML("beforeend",`<span class="pk2-mi">${pk2Info(c)}</span>`)})}}}
+
+// ===== tools80.js: energy in packs gets a real card picture ----------
+const EN80={};function en80(nm){if(nm in EN80)return EN80[nm];let best=null;for(const id in PKBY){const c=PKBY[id];if(c.player!==nm||!c.photo||c.l!="en")continue;const sc=(/sve/i.test(c.setLabel)||/Energies/.test(c.setLabel)?0:1)*1e4-(+String(c.sdate||"0").slice(0,4)||0);if(!best||sc<best[1])best=[id,sc]}return EN80[nm]=best?best[0]:null}
+{const _r=packRoll;packRoll=function(){const p=_r.apply(this,arguments);try{(p.cards||[]).forEach((x,i)=>{if(x&&x.e){const t=ENTY[Math.floor(Math.random()*ENTY.length)];const r=en80(`Basic ${ENN[t]} Energy`);if(r)p.cards[i]={id:r,t:"E",en:1};return}if(!x||!x.id)return;const c=PKBY[x.id];if(c&&!c.photo&&/^Basic \w+ Energy$/.test(c.player)){const r=en80(c.player);if(r)x.id=r}})}catch(_){}return p}}
 
 addEventListener("hashchange",route);
 route();
