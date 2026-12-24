@@ -6742,9 +6742,9 @@ const sdGenN=f=>+((/^gen(\d)/.exec(f||"")||[0,9])[1]);
 // ---------- animated Gen 5 sprites, packed into 8 files; fetched by byte range ----------
 let SDAI81=null;const SDAU={},SDAP={},SDAW={};
 function sdAniIdx(){if(SDAI81)return SDAI81;SDAI81=new Promise(ok=>{if(window.SDANI)return ok(window.SDANI);const s=document.createElement("script");s.src="pk/sd/ani/idx.js?v=81";s.onload=()=>ok(window.SDANI||{});s.onerror=()=>ok({});document.head.appendChild(s)});return SDAI81}
-async function sdPack(i){if(SDAP[i])return SDAP[i];SDAP[i]=fetch(`pk/sd/ani/a${i}.bin`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);return SDAP[i]}
+async function sdPack(i){if(SDAP[i])return SDAP[i];SDAP[i]=fetch(`pk/sd/ani/a${i}.gif`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);return SDAP[i]}
 async function sdAniLoad(key){if(key in SDAU)return SDAU[key];if(SDAW[key])return SDAW[key];SDAW[key]=(async()=>{const I=await sdAniIdx();const e=I[key];if(!e)return SDAU[key]=null;const [p,off,len]=e;let buf=null;
-  if(!SDAP[p]){try{const r=await fetch(`pk/sd/ani/a${p}.bin`,{headers:{Range:`bytes=${off}-${off+len-1}`}});if(r.status==206){buf=await r.arrayBuffer()}else if(r.ok){const all=await r.arrayBuffer();SDAP[p]=Promise.resolve(all);buf=all.slice(off,off+len)}}catch(_){}}
+  if(!SDAP[p]){try{const r=await fetch(`pk/sd/ani/a${p}.gif`,{headers:{Range:`bytes=${off}-${off+len-1}`}});if(r.status==206){buf=await r.arrayBuffer()}else if(r.ok){const all=await r.arrayBuffer();SDAP[p]=Promise.resolve(all);buf=all.slice(off,off+len)}}catch(_){}}
   if(!buf){const all=await sdPack(p);if(all)buf=all.slice(off,off+len)}
   if(!buf||buf.byteLength!=len)return SDAU[key]=null;return SDAU[key]=URL.createObjectURL(new Blob([buf],{type:"image/gif"}))})();return SDAW[key]}
 function sdAniKey(species,back,gender){const P=window.PSIM;let id=sdId(species);if(P){const sp=P.Dex.species.get(species);if(sp&&sp.exists)id=sp.spriteid}const I=window.SDANI||{};const k=id+(back?"-b":"");if(gender=="F"&&I[k+"-f"])return k+"-f";if(I[k])return k;if(P){const sp=P.Dex.species.get(species);if(sp&&sp.exists){const b=P.Dex.species.get(sp.baseSpecies).spriteid+(back?"-b":"");if(I[b]&&!/-(mega|gmax|primal)/.test(id))return b}}return k}
