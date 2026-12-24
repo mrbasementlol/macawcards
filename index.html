@@ -2284,6 +2284,12 @@ body.noanim .fx-orb,body.noanim .fx-burst,body.noanim .fx-ball{display:none}
 .sdc-side :is(input,select),.sd-setin :is(input,select),.sd-evs input,.sdc-field select{color:#111;background:#fff;border:1px solid #9aa6b8;border-radius:6px;padding:.3rem .45rem;font:13px Verdana,sans-serif}
 .sd-ob small{font-family:Verdana,sans-serif!important;font-size:11px!important;letter-spacing:0!important;line-height:1.3}
 
+/* ===== tools82 ===== */
+.sd-mv{position:relative}.sd-k{position:absolute;right:6px;bottom:4px;font:10px Verdana,sans-serif;color:#333;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.25);border-radius:3px;padding:0 4px;opacity:.75}
+.sd81w .sd-mv em{margin-bottom:12px}
+@media(max-width:1180px) and (min-width:861px){nav.top :is(a,button):not(.brand){padding-left:.32rem!important;padding-right:.32rem!important}body[data-gbf=ui] nav.top :is(a,button):not(.brand),body[data-gbf=ui] nav.top :is(a,button):not(.brand) *{font-size:8px!important}nav.top .ico{display:none}}
+@media(max-width:860px){body.sd-inbattle :is(#botbtn,#selbar,#notedock,#totop){display:none!important}}
+
 </style>
 </head>
 <body data-col="home">
@@ -7001,6 +7007,37 @@ document.addEventListener("click",async e=>{if(VIEW!="showdown")return;const t=e
  if(k=="calcswap"){[SDC.a,SDC.d]=[SDC.d,SDC.a];[SDC.al,SDC.dl]=[SDC.dl,SDC.al];[SDC.ai,SDC.di]=[SDC.di,SDC.ai];[SDC.aa,SDC.da]=[SDC.da,SDC.aa];[SDC.an,SDC.dn]=[SDC.dn,SDC.an];[SDC.aev,SDC.dev]=[SDC.dev,SDC.aev];sdcSave();route();return}
  if(k=="slotclear"&&SDX.edit){const P=PSIM;const sets=sdSetsOf(SDX.edit.text);sets.splice(SDX.slot||0,1);SDX.edit.text=P.Teams.export(sets).trim();route();return}},true);
 window.sdMakeAI81=sdMakeAI81;
+
+// ===== tools82.js: Showdown battle sounds, number-key controls, nav fit =====
+if(SDX81.sfx==null)SDX81.sfx=true;
+let SDAC=null;
+function sdTone(o){if(!SDX81.sfx)return;try{SDAC=SDAC||new (window.AudioContext||window.webkitAudioContext)();const A=SDAC;const t=A.currentTime+(o.at||0);const g=A.createGain();g.connect(A.destination);const vol=(o.v||.12)*(SET.sounds===false?0:1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+(o.d||.15));
+ if(o.noise){const n=A.createBuffer(1,A.sampleRate*(o.d||.15),A.sampleRate);const ch=n.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const s=A.createBufferSource();s.buffer=n;const f=A.createBiquadFilter();f.type=o.ft||"lowpass";f.frequency.setValueAtTime(o.f||1200,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.15));s.connect(f);f.connect(g);s.start(t);s.stop(t+(o.d||.15)+.02);return}
+ const os=A.createOscillator();os.type=o.w||"square";os.frequency.setValueAtTime(o.f||440,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.15));os.connect(g);os.start(t);os.stop(t+(o.d||.15)+.02)}catch(e){}}
+const SD82_SND={hit:()=>{sdTone({noise:1,f:2200,f2:300,d:.18,v:.18});sdTone({w:"square",f:180,f2:70,d:.12,v:.06})},
+ se:()=>{sdTone({noise:1,f:3500,f2:500,d:.22,v:.22});sdTone({w:"sawtooth",f:260,f2:90,d:.2,v:.08})},
+ nve:()=>{sdTone({noise:1,f:800,f2:200,d:.14,v:.12})},
+ move:t=>{const base={Fire:300,Water:520,Electric:880,Grass:400,Ice:1200,Psychic:660,Ghost:180,Dragon:220,Dark:150,Fairy:990,Steel:700,Rock:120,Ground:100,Poison:250,Bug:600,Flying:780,Fighting:200,Normal:440}[t]||440;sdTone({w:"triangle",f:base,f2:base*1.8,d:.18,v:.08});sdTone({noise:1,ft:"bandpass",f:base*2,d:.2,v:.05,at:.05})},
+ status:()=>{[660,880,660].forEach((f,i)=>sdTone({w:"square",f,d:.07,v:.06,at:i*.07}))},
+ faint:()=>{sdTone({w:"square",f:520,f2:60,d:.7,v:.09})},
+ in:()=>{sdTone({noise:1,ft:"highpass",f:3000,d:.12,v:.08});sdTone({w:"square",f:880,f2:1320,d:.08,v:.06,at:.08})},
+ heal:()=>{[523,659,784,1046].forEach((f,i)=>sdTone({w:"triangle",f,d:.12,v:.07,at:i*.06}))},
+ up:()=>{[440,554,659,880].forEach((f,i)=>sdTone({w:"square",f,d:.06,v:.05,at:i*.05}))},
+ down:()=>{[880,659,554,440].forEach((f,i)=>sdTone({w:"square",f,d:.06,v:.05,at:i*.05}))},
+ crit:()=>{sdTone({w:"square",f:1500,f2:1800,d:.08,v:.06})},
+ win:()=>{[523,659,784,1046,784,1046].forEach((f,i)=>sdTone({w:"square",f,d:.14,v:.07,at:i*.13}))},
+ lose:()=>{[392,349,311,262].forEach((f,i)=>sdTone({w:"triangle",f,d:.22,v:.07,at:i*.2}))}};
+{const _p=sd81Play;sd81Play=function(field,v,fx){_p(field,v,fx);if(!SDX81.sfx||SDX.speed=="instant")return;let se=null;fx.forEach(x=>{const k=x[0];if(k=="float"){if(/Super/.test(x[2]))se="se";else if(/Not very/.test(x[2]))se=se||"nve";else if(/Critical/.test(x[2]))SD82_SND.crit()}});
+ fx.forEach(x=>{const k=x[0];if(k=="move")SD82_SND.move(x[2]);else if(k=="hit")(SD82_SND[se||"hit"])();else if(k=="faint")SD82_SND.faint();else if(k=="in")SD82_SND.in();else if(k=="heal")SD82_SND.heal();else if(k=="up")SD82_SND.up();else if(k=="down")SD82_SND.down();else if(k=="status")SD82_SND.status()})}}
+{const _e=sdEnd;sdEnd=function(v){const first=SDB&&!SDB.endDone&&!SDB.replay;const r=_e(v);if(first&&SDX81.sfx){const me=SDB.views.p1;(v.ended&&v.ended==(SDB.names&&SDB.names.p1))?SD82_SND.win():SD82_SND.lose()}return r}}
+// number keys: 1-4 moves, Shift+1-6 switch, T Terastallize
+document.addEventListener("keydown",e=>{if(VIEW!="showdown"||SDX.view!="battle"||!SDB)return;if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const d=/^Digit([1-6])$/.exec(e.code);if(d){const n=+d[1];const b=e.shiftKey?document.querySelector(`.sd-ctlw [data-sdsw="${n}"]:not([disabled]),.sd-ctlw [data-sdtp="${n}"]`):n<=4?document.querySelector(`.sd-ctlw [data-sdmv="${n}"]:not([disabled])`):document.querySelector(`.sd-ctlw [data-sdsw="${n}"]:not([disabled])`);if(b){e.preventDefault();b.click()}return}
+ if(e.key=="t"||e.key=="T"){const c=document.querySelector('.sd-ctlw [data-sdx="tera"]');if(c){e.preventDefault();c.click()}}});
+{const _c=sd81Controls;sd81Controls=function(v){let h=_c(v);if(/data-sdmv/.test(h))h=h.replace(/(<button class="sd-mv"[^>]*data-sdmv="(\d)"[^>]*>)/g,'$1<kbd class="sd-k">$2</kbd>');return h}}
+{const _home=sdHomeHTML;sdHomeHTML=function(){return _home().replace(`<label class="sd-chk"><input type="checkbox" id="sdFx"`,`<label class="sd-chk"><input type="checkbox" id="sdSfx"${SDX81.sfx?" checked":""}> Battle sounds</label><p class="st">Keys in battle: 1–4 use a move, Shift+1–6 switch, T toggles Terastallize.</p><label class="sd-chk"><input type="checkbox" id="sdFx"`)}}
+document.addEventListener("change",e=>{if(e.target.id=="sdSfx"){SDX81.sfx=e.target.checked;sd81Save();if(SDX81.sfx)SD82_SND.in()}});
+{const _r=render;render=function(){_r.apply(this,arguments);try{document.body.dataset.view=VIEW;document.body.classList.toggle("sd-inbattle",VIEW=="showdown"&&SDX.view=="battle")}catch(e){}}}
 
 addEventListener("hashchange",route);
 route();
