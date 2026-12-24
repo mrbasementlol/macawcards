@@ -7337,6 +7337,17 @@ document.addEventListener("contextmenu",e=>{if(VIEW=="showdown"&&sd87Target(e.ta
 {const _c=sd81Controls;sd81Controls=function(v){return _c(v).replace(/(<button class="sd-mv"[^>]*?) title="[^"]*"/g,"$1")}}
 {const _d=sdDraw;sdDraw=function(){_d.apply(this,arguments);if(SD87_EL&&!SD87_EL.isConnected)sd87Hide()}}
 
+// ===== tools88.js: character / Pokémon pages start with no filters, and say when filters hide cards =====
+let PK88_LAST="";
+function pk88Reset(){Object.assign(PKUI,{kind:"all",ownf:"all",form:"all",lang:"all",art:"all",ctype:"all",page:1});PKUI.f={}}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(/^(pk|tr)-/.test(h)&&h!=PK88_LAST){PK88_LAST=h;pk88Reset()}},true);
+{const h=location.hash.slice(1);if(/^(pk|tr)-/.test(h))PK88_LAST=h}
+{const _r=render;render=function(){_r.apply(this,arguments);try{const h=location.hash.slice(1);if(!/^(pk|tr)-/.test(h))return;const p=[...document.querySelectorAll(".bar .st")].find(x=>/^\d[\d,]* shown$/.test(x.textContent.trim()));if(!p)return;
+ const n=+p.textContent.replace(/[^\d]/g,"");const tot=+((document.querySelector(".stat .v")||{}).textContent||"").replace(/[^\d]/g,"")||0;
+ const active=PKUI.kind!="all"||PKUI.ownf!="all"||PKUI.form!="all"||PKUI.lang!="all"||PKUI.art!="all"||PKUI.ctype!="all"||Object.values(PKUI.f||{}).some(v=>v&&v!="all");
+ if(active&&tot&&n<tot){p.innerHTML=`Showing <b>${n}</b> of ${tot} cards · filters are hiding ${tot-n} <button class="btn sm" data-pk88clear>Show all ${tot}</button>`}}catch(e){}}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-pk88clear]")){pk88Reset();render()}});
+
 addEventListener("hashchange",route);
 route();
 (async()=>{try{SAMPLE=await (window.claude?.use?.("sample"))||false}catch(e){SAMPLE=false}})();
