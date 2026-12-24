@@ -2368,6 +2368,14 @@ body .gm.g7 .btn:hover:not(:disabled){background:#fff4c2;transform:translateY(-1
 .px-reset{margin-top:1rem;text-align:right}
 nav.top .nv-px img,nav.top .nv-px .ico{margin-right:4px}
 @media(max-width:800px){.px-sum{grid-template-columns:repeat(3,1fr)}.px-sum.sm{grid-template-columns:repeat(2,1fr)}.px-2{grid-template-columns:1fr}.px-ic{width:46px;height:46px}.px-tab{padding:.45rem .6rem;font-size:12px}}
+/* ===== tools85 ===== */
+.px-sum.s7{grid-template-columns:repeat(7,1fr)}@media(max-width:800px){.px-sum.s7{grid-template-columns:repeat(3,1fr)}}
+.px-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;margin:.4rem 0 1rem}
+.px-m{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:.5rem;align-items:center;padding:.5rem .6rem;border-radius:12px;border:2px dashed var(--line,#ccc);opacity:.6}
+.px-m.on{opacity:1;border:2px solid #1d2340;background:linear-gradient(135deg,#fff7cf,#ffe38a);color:#1d2340;box-shadow:0 3px 0 #1d2340}
+.px-mi{grid-row:1/3;font-size:24px;text-align:center}.px-m b{font-size:.88rem}.px-m small{font-size:.72rem;opacity:.8}
+.px-sell{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.6rem .8rem;margin:.6rem 0;border-radius:12px;background:var(--bg,#f6f7fb);border:1px solid var(--line,#ddd)}
+
 </style>
 </head>
 <body data-col="home">
@@ -7119,13 +7127,16 @@ document.addEventListener("change",e=>{if(e.target.id=="sdSfx"){SDX81.sfx=e.targ
 
 
 // ===== tools84.js: Pack Opening as its own section — Pack Dex per set, Pokédex of pulls, every pack's history, money spent vs value pulled, stats =====
-const PXD=()=>{const X=XD11.px||(XD11.px={packs:0,cards:0,spent:0,value:0,hits:0,own:{},hist:[],sets:{},t0:Date.now()});X.own=X.own||{};X.hist=X.hist||[];X.sets=X.sets||{};return X};
+let PX84=null;try{PX84=JSON.parse(localStorage.getItem("cc-packs")||"null")}catch(e){}
+const PXD=()=>{if(!PX84||typeof PX84!="object")PX84={packs:0,cards:0,spent:0,value:0,hits:0,own:{},hist:[],sets:{},t0:Date.now()};const X=PX84;X.own=X.own||{};X.hist=Array.isArray(X.hist)?X.hist:[];X.sets=X.sets||{};["packs","cards","spent","value","hits","sold"].forEach(k=>X[k]=+X[k]||0);return X};
+function pxSave(){try{localStorage.setItem("cc-packs",JSON.stringify(PXD()))}catch(e){try{PX84.hist=PX84.hist.slice(0,150);localStorage.setItem("cc-packs",JSON.stringify(PX84))}catch(_){}}clearTimeout(pxSave.t);pxSave.t=setTimeout(()=>{try{persist()}catch(e){}},600)}
+{const _a=allData;allData=function(){const d=_a();d.packs=PXD();return d};const _p=applyData;applyData=function(d){if(d&&d.packs&&typeof d.packs=="object"&&!Array.isArray(d.packs)){PX84=d.packs;try{localStorage.setItem("cc-packs",JSON.stringify(PX84))}catch(e){}}return _p.apply(this,arguments)}}
 let PXT="shop",PXS=null,PXP=0,PXQ="",PXF="all";
 const pxCost=si=>{try{const m=packMkt(PSETS()[si]);return m&&typeof m[0]=="number"?m[0]:4.49}catch(e){return 4.49}};
 // record every opened pack (single and box)
 {const _c=pk2Count;pk2Count=function(p){_c(p);try{const X=PXD();const ids=p.cards.map(x=>x.id).filter(Boolean);const cost=pxCost(p.si);let v=0,hits=0;ids.forEach(id=>{X.own[id]=(X.own[id]||0)+1;v+=cval(PKBY[id])||0});p.cards.forEach(x=>{if(x.hit)hits++});
   X.packs++;X.cards+=ids.length;X.spent=Math.round((X.spent+cost)*100)/100;X.value=Math.round((X.value+v)*100)/100;X.hits+=hits;const S=X.sets[p.si]||(X.sets[p.si]={n:0,spent:0,value:0});S.n++;S.spent=Math.round((S.spent+cost)*100)/100;S.value=Math.round((S.value+v)*100)/100;
-  X.hist.unshift({t:Date.now(),si:p.si,c:cost,v:Math.round(v*100)/100,ids:ids.join(","),h:p.cards.filter(x=>x.hit).map(x=>x.id).join(",")});if(X.hist.length>500)X.hist.length=500;xSave()}catch(e){}}}
+  X.hist.unshift({t:Date.now(),si:p.si,c:cost,v:Math.round(v*100)/100,ids:ids.join(","),h:p.cards.filter(x=>x.hit).map(x=>x.id).join(",")});if(X.hist.length>500)X.hist.length=500;pxSave()}catch(e){}}}
 const pxMoney=n=>(n<0?"−":"")+"$"+Math.abs(n||0).toFixed(2);
 function pxThumb(id,n,cls){const c=PKBY[id];if(!c)return "";const f=faceArt(c);return `<button class="px-card${cls?" "+cls:""}${n?"":" miss"}" data-open="${esc(id)}" title="${esc(c.player)} · ${esc(c.prarity||"")}${n?` · pulled ${n}×`:" · not pulled yet"}">${f.html}${n>1?`<span class="px-n">×${n}</span>`:""}</button>`}
 function pxSummary(){const X=PXD();const pl=X.value-X.spent;const uniq=Object.keys(X.own).length;
@@ -7163,18 +7174,36 @@ function pxStatsHTML(){const X=PXD();const ids=Object.keys(X.own);const dup=ids.
  <div><h3>Most opened sets</h3>${top.map(([si,s])=>`<div class="px-row"><span>${esc((PSETS()[si]||[])[0]||"Set")}</span><small>${s.n} packs</small><b class="${s.value>=s.spent?"up":"dn"}">${s.value>=s.spent?"+":""}${pxMoney(s.value-s.spent)}</b></div>`).join("")||`<p class="st">—</p>`}</div></div>
  <p class="px-reset"><button class="btn sm" data-pxreset>Reset my pack collection</button></p></div>`}
 // the section page
-{const _pv=XV11.packs;XV11.packs=function(){if(!PKD)return _pv();const head=pxHead();if(PXT=="shop"){const h=_pv();const hd=`<div class="wrap px-wrap">${head}</div>`;return /<main[^>]*>/.test(h)?h.replace(/(<main[^>]*>)/,"$1"+hd):hd+h}
+{const _pv=XV11.packs;XV11.packs=function(){if(!PKD)return _pv();const head=pxHead();if(PXT=="shop"){const h=_pv();const hd=`<div class="wrap px-wrap">${head}</div>`;return /<main[^>]*>/.test(h)?h.replace(/(<main[^>]*>)/,m=>m+hd):hd+h}
  const body=PXT=="dex"?pxDexHTML():PXT=="mons"?pxMonsHTML():PXT=="hist"?pxHistHTML():pxStatsHTML();return `<main class="band px-page"><div class="wrap px-wrap">${head}${body}</div></main>`}}
 ARCV.delete("packs");
 document.addEventListener("click",e=>{const t=e.target.closest("[data-pxt],[data-pxset],[data-pxf],[data-pxpg],[data-pxopen],[data-pxreset]");if(!t)return;
  if(t.dataset.pxt){PXT=t.dataset.pxt;PXS=null;route();scrollTo(0,0);return}if(t.dataset.pxset!=null){PXS=t.dataset.pxset===""?null:+t.dataset.pxset;PXF="all";route();scrollTo(0,0);return}if(t.dataset.pxf){PXF=t.dataset.pxf;route();return}
  if(t.dataset.pxpg!=null){PXP=Math.max(0,+t.dataset.pxpg);route();return}if(t.dataset.pxopen!=null){PK2.si=+t.dataset.pxopen;PK2.stage="idle";PXT="shop";route();scrollTo(0,0);return}
- if(t.dataset.pxreset!=null){if(confirm("Reset your pack collection? This clears your Pack Dex, history and money totals. Your real collection isn't touched.")){XD11.px=null;PXD();xSave();route()}}});
+ if(t.dataset.pxreset!=null){if(confirm("Reset your pack collection? This clears your Pack Dex, history and money totals. Your real collection isn't touched.")){PX84=null;PXD();pxSave();route()}}});
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.pxq!=null){PXQ=e.target.value;clearTimeout(PXQ.t);const pos=e.target.selectionStart;setTimeout(()=>{route();const q=document.querySelector("[data-pxq]");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}},250)}});
 // its own top-menu link (the Arcade still has its cabinet)
 {const _nv=nav;nav=function(cur){_nv(cur);const n=$("nav");if(!n)return;let a=n.querySelector(".nv-px");if(!a){const g=n.querySelector(".nv-games");a=document.createElement("a");a.href="#packs";a.className="nv-px";a.innerHTML=ico("coupon",20)+"Packs";g?g.before(a):n.appendChild(a)}if(VIEW=="packs"||cur=="packs"){n.querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page")}else a.removeAttribute("aria-current")}}
 PAGES11.push(["#packs","Pack Opening: Pack Dex, history and money spent","🎁"]);
-
+// ===== tools85.js: Packs — milestones and selling duplicates =====
+const PX_MS=[["first","First pack","Open your first pack",X=>X.packs>=1],["p10","Regular","Open 10 packs",X=>X.packs>=10],["p50","Pack fiend","Open 50 packs",X=>X.packs>=50],["p100","Century","Open 100 packs",X=>X.packs>=100],["p500","Box breaker","Open 500 packs",X=>X.packs>=500],
+ ["hit","Shiny!","Pull your first hit",X=>X.hits>=1],["c20","Big money","Pull a card worth $20 or more",X=>Object.keys(X.own).some(id=>(cval(PKBY[id])||0)>=20)],["c100","Chase card","Pull a card worth $100 or more",X=>Object.keys(X.own).some(id=>(cval(PKBY[id])||0)>=100)],
+ ["u100","Collector","Own 100 different cards",X=>Object.keys(X.own).length>=100],["u1000","Archivist","Own 1,000 different cards",X=>Object.keys(X.own).length>=1000],
+ ["half","Halfway there","Pull half of any set",X=>pxSetBest(X)>=.5],["set","Master of a set","Pull every card in a set",X=>pxSetBest(X)>=1],
+ ["kanto","Kanto complete","Pull a card of all 151 Kanto Pokémon",X=>pxDexCount(X,1,151)>=151],["mons100","Gotta catch 'em","Pull 100 different Pokémon",X=>pxDexCount(X,1,1025)>=100],
+ ["profit","In the green","Be in profit after 20+ packs",X=>X.packs>=20&&X.value>X.spent],["sell","Trader","Sell your duplicates once",X=>(X.sold||0)>0]];
+function pxSetBest(X){const sc=setCards();let best=0;Object.keys(X.sets).forEach(si=>{const ids=(sc[si]||[]).filter(id=>PKBY[id]&&PKBY[id].l=="en");if(ids.length<30)return;const g=ids.filter(id=>X.own[id]).length/ids.length;if(g>best)best=g});return best}
+function pxDexCount(X,a,b){const s=new Set();Object.keys(X.own).forEach(id=>{const c=PKBY[id];if(c&&c.dx>=a&&c.dx<=b)s.add(c.dx)});return s.size}
+function pxMsCheck(){const X=PXD();X.ms=X.ms||{};const nw=[];PX_MS.forEach(([k,t,,f])=>{if(!X.ms[k]){let ok=false;try{ok=f(X)}catch(e){}if(ok){X.ms[k]=Date.now();nw.push(t)}}});if(nw.length){pxSave();try{toast("🏅 Milestone: "+nw.join(", "))}catch(e){}try{SFX.right&&SFX.right()}catch(e){}}}
+{const _c=pk2Count;pk2Count=function(p){_c(p);setTimeout(pxMsCheck,50)}}
+function pxDups(si){const X=PXD();const sc=setCards();const only=si!=null?new Set(sc[si]||[]):null;let n=0,v=0;Object.entries(X.own).forEach(([id,c])=>{if(c>1&&(!only||only.has(id))){n+=c-1;v+=(c-1)*(cval(PKBY[id])||0)}});return {n,v:Math.round(v*100)/100}}
+function pxSell(si){const X=PXD();const sc=setCards();const only=si!=null?new Set(sc[si]||[]):null;let n=0,v=0;Object.entries(X.own).forEach(([id,c])=>{if(c>1&&(!only||only.has(id))){n+=c-1;v+=(c-1)*(cval(PKBY[id])||0);X.own[id]=1}});X.sold=Math.round(((X.sold||0)+v)*100)/100;X.soldN=(X.soldN||0)+n;pxSave();pxMsCheck();return {n,v}}
+function pxMsHTML(){const X=PXD();X.ms=X.ms||{};const got=PX_MS.filter(m=>X.ms[m[0]]).length;return `<h3>Milestones <small class="st">${got} / ${PX_MS.length}</small></h3><div class="px-ms">${PX_MS.map(([k,t,d])=>`<div class="px-m${X.ms[k]?" on":""}" title="${esc(d)}${X.ms[k]?" · "+new Date(X.ms[k]).toLocaleDateString():""}"><span class="px-mi">${X.ms[k]?"🏅":"🔒"}</span><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join("")}</div>`}
+function pxSellHTML(si){const d=pxDups(si);const X=PXD();return `<div class="px-sell"><div><b>Duplicates${si!=null?" in this set":""}:</b> ${d.n.toLocaleString()} cards worth about ${pxMoney(d.v)}${X.sold?` <small class="st">· sold so far ${pxMoney(X.sold)} (${(X.soldN||0).toLocaleString()} cards)</small>`:""}</div><button class="btn sm${d.n?" on":""}" data-pxsell="${si==null?"":si}"${d.n?"":" disabled"}>Sell duplicates at market price</button></div>`}
+{const _s=pxStatsHTML;pxStatsHTML=function(){return _s().replace(`<h3>Best pulls</h3>`,()=>pxSellHTML(null)+pxMsHTML()+`<h3>Best pulls</h3>`)}}
+{const _d=pxDexHTML;pxDexHTML=function(){const h=_d();return PXS!=null?h.replace(`<div class="px-grid">`,()=>pxSellHTML(PXS)+`<div class="px-grid">`):h}}
+{const _s=pxSummary;pxSummary=function(){const X=PXD();let h=_s();if(X.sold)h=h.replace(`<div><small>Value pulled</small>`,()=>`<div><small>Sold duplicates</small><b>${pxMoney(X.sold)}</b></div><div><small>Value pulled</small>`).replace('class="px-sum"','class="px-sum s7"');return h}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pxsell]");if(!t)return;const si=t.dataset.pxsell===""?null:+t.dataset.pxsell;const d=pxDups(si);if(!d.n)return;if(!confirm(`Sell ${d.n} duplicate cards for ${pxMoney(d.v)}? You keep one of each.`))return;const r=pxSell(si);try{toast(`Sold ${r.n} duplicates for ${pxMoney(r.v)}`)}catch(e){}route()});
 addEventListener("hashchange",route);
 route();
 (async()=>{try{SAMPLE=await (window.claude?.use?.("sample"))||false}catch(e){SAMPLE=false}})();
