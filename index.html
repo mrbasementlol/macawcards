@@ -6424,7 +6424,7 @@ function sprCell(url,cols,rows,i,cls,label,big){const c=i%cols,r=Math.floor(i/co
 function pkSprHTML(dex,name,style,big){const i=dex-1,k=Math.floor(i/256),j=i%256,last=k==4,rows=last?1:16;
  if(style=="home")return sprCell(`pk/spr/home-${k}.webp`,16,rows,j,"art-home",name+" 3D model",big);
  return sprCell(`pk/spr/g5u-${k}.webp`,16,rows,j,"art-px",name+" sprite",big)}
-const TRUNKF=new Set(["Bebe", "Bonnie", "Canari", "Carmen", "Cassiopeia", "Copycat", "Dot", "Felicity", "Gwynn", "Honey", "Jett", "Kali", "Mary", "Roseanne", "Sird"]);function trSprHTML(e,big){const cell=TRSPR[e.name]??(TRUNKF.has(e.name)?TRSPR.__unknown_f:TRSPR.__unknown_m);return sprCell("pk/spr/tr6-0.webp",16,TRSPR_R,cell,"art-px art-trpx"+(TRSPR[e.name]==null?" art-unk":""),e.name+(TRSPR[e.name]==null?" (no sprite yet)":" sprite"),big)}
+const TRUNKF=new Set(["Bebe", "Bonnie", "Canari", "Carmen", "Cassiopeia", "Copycat", "Dot", "Felicity", "Gwynn", "Honey", "Jett", "Kali", "Mary", "Roseanne", "Sird"]);function trSprHTML(e,big){const cell=TRSPR[e.name]??(TRUNKF.has(e.name)?TRSPR.__unknown_f:TRSPR.__unknown_m);return sprCell("pk/spr/tr7-0.webp",16,TRSPR_R,cell,"art-px art-trpx"+(TRSPR[e.name]==null?" art-unk":""),e.name+(TRSPR[e.name]==null?" (no sprite yet)":" sprite"),big)}
 {const _a=artHTML;artHTML=function(e,big){if(!e)return "";
  if(e.kind=="pk"&&e.dex>=1&&e.dex<=1025&&(SET.pkArt=="pixel"||SET.pkArt=="home"))return pkSprHTML(e.dex,e.name,SET.pkArt,big);
  if(e.kind=="tr"&&SET.trArt=="pixel")return trSprHTML(e,big);
